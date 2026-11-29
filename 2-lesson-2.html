@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>الدرس 2 - الثعبان</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#12161f;color:#fff;font-family:system-ui,Arial,sans-serif;padding:10px;max-width:480px;margin:auto}
+h1{font-size:20px;margin:6px 0;color:#ffd23f;text-align:center}
+p{font-size:14px;line-height:1.6;margin:6px 0;color:#cfd6e4}
+canvas{display:block;width:100%;background:#1e2635;border:2px solid #ffd23f;border-radius:10px;touch-action:none}
+.pad{direction:ltr;display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,56px);gap:6px;justify-content:center;margin:10px 0}
+.pad button{font-size:24px;border:0;border-radius:12px;background:#2f6fed;color:#fff;touch-action:none;user-select:none}
+.pad button:active{background:#ffd23f;color:#000}
+.up{grid-column:2;grid-row:1}.left{grid-column:1;grid-row:2}.down{grid-column:2;grid-row:2}.right{grid-column:3;grid-row:2}
+textarea{width:100%;height:430px;direction:ltr;text-align:left;background:#0b0e14;color:#9fe39f;border:1px solid #394155;border-radius:10px;padding:8px;font:13px/1.5 monospace;white-space:pre;overflow:auto}
+.run{width:100%;padding:12px;font-size:18px;border:0;border-radius:12px;background:#22b455;color:#fff;margin:8px 0}
+.reset{width:100%;padding:8px;font-size:14px;border:0;border-radius:12px;background:#394155;color:#fff}
+#err{color:#ff7b7b;font-size:13px;min-height:18px;direction:ltr;text-align:left}
+.try{background:#1b2130;border-radius:10px;padding:8px 12px}
+</style>
+</head>
+<body>
+<h1>الدرس 2: الثعبان 🐍</h1>
+<p>المربع بقى ثعبان! وجّهه بالأسهم عشان ياكل الأكل الأحمر ويكبر. بعدين غيّر الكود تحت واضغط <b>شغّل</b>.</p>
+<canvas id="c" width="320" height="220"></canvas>
+<div class="pad">
+<button class="up" data-k="up">▲</button>
+<button class="left" data-k="left">◀</button>
+<button class="down" data-k="down">▼</button>
+<button class="right" data-k="right">▶</button>
+</div>
+<p><b>الكود (تقدر تعدله):</b></p>
+<textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+<div id="err"></div>
+<button class="run" id="run">▶ شغّل</button>
+<button class="reset" id="reset">رجّع الكود الأصلي</button>
+<div class="try"><p>جرّب تغير:<br>1) <code>delay = 10</code> خليها 4 (أسرع).<br>2) <code>color = "orange"</code> خليها "lime" أو "deepskyblue".<br>3) غيّر مكان الأكل في <code>food</code>.</p></div>
+<script>
+var ORIGINAL =
+`// ===== الخطوة 1: الثعبان =====
+// حجم كل مربع (الشاشة 16 مربع في 11)
+let cell = 20;
+// الثعبان قايمة مربعات، أول واحد هو الراس
+let snake = [ {x: 5, y: 5}, {x: 4, y: 5}, {x: 3, y: 5} ];
+// الاتجاه الحالي
+let dir = "right";
+// الأكل: مكانه x و y
+let food = {x: 10, y: 5};
+// السرعة: رقم أكبر يعني أبطأ (جرب 4)
+let delay = 10;
+// لون الثعبان (جرب "lime")
+let color = "orange";
+// عداد داخلي بنعد بيه الوقت
+let timer = 0;
+
+// ===== الخطوة 2: الحركة =====
+// الدالة دي بتتنفذ كل لحظة
+function update() {
+  // لو الزرار اتضغط نغير الاتجاه (ممنوع تلف عكس نفسك)
+  let k = keys.last;
+  if (k == "left"  && dir != "right") dir = "left";
+  if (k == "right" && dir != "left")  dir = "right";
+  if (k == "up"    && dir != "down")  dir = "up";
+  if (k == "down"  && dir != "up")    dir = "down";
+
+  // نستنى لحد ما العداد يوصل للسرعة
+  timer = timer + 1;
+  if (timer < delay) return;
+  timer = 0;
+
+  // الراس الجديدة قدام الراس القديمة
+  let head = {x: snake[0].x, y: snake[0].y};
+  if (dir == "left")  head.x = head.x - 1;
+  if (dir == "right") head.x = head.x + 1;
+  if (dir == "up")    head.y = head.y - 1;
+  if (dir == "down")  head.y = head.y + 1;
+
+  // لو خبط في الحيطة أو في نفسه يبدأ من الأول
+  let w = canvas.width / cell;
+  let h = canvas.height / cell;
+  let hitSelf = snake.some(p => p.x == head.x && p.y == head.y);
+  if (head.x < 0 || head.y < 0 || head.x >= w || head.y >= h || hitSelf) {
+    snake = [ {x: 5, y: 5}, {x: 4, y: 5}, {x: 3, y: 5} ];
+    dir = "right";
+    return;
+  }
+
+  // نحط الراس الجديدة في الأول
+  snake.unshift(head);
+
+  // لو أكل الأكل يكبر ويظهر أكل جديد
+  if (head.x == food.x && head.y == food.y) {
+    food = { x: Math.floor(Math.random() * w), y: Math.floor(Math.random() * h) };
+  } else {
+    // لو ما أكلش نشيل الديل (عشان ما يكبرش)
+    snake.pop();
+  }
+}
+
+// ===== الخطوة 3: الرسم =====
+function draw() {
+  // امسح الشاشة
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  // ارسم الأكل أحمر
+  ctx.fillStyle = "red";
+  ctx.fillRect(food.x * cell, food.y * cell, cell - 2, cell - 2);
+  // ارسم كل مربع في الثعبان
+  ctx.fillStyle = color;
+  for (let p of snake) {
+    ctx.fillRect(p.x * cell, p.y * cell, cell - 2, cell - 2);
+  }
+}
+`;
+var code=document.getElementById('code'), err=document.getElementById('err');
+var canvas=document.getElementById('c'), ctx=canvas.getContext('2d');
+var keys={left:false,right:false,up:false,down:false,last:'right'};
+var game=null;
+code.value=ORIGINAL;
+function run(){
+  err.textContent='';
+  try{
+    var f=new Function('canvas','ctx','keys', code.value+'\nreturn {update:update,draw:draw};');
+    game=f(canvas,ctx,keys);
+    game.update(); game.draw();
+  }catch(e){game=null;err.textContent='فيه غلط في الكود: '+e.message;}
+}
+function loop(){
+  if(game){try{game.update();game.draw();}catch(e){err.textContent='فيه غلط في الكود: '+e.message;game=null;}}
+  requestAnimationFrame(loop);
+}
+document.querySelectorAll('.pad button').forEach(function(b){
+  var k=b.dataset.k;
+  function on(e){e.preventDefault();keys[k]=true;keys.last=k;}
+  function off(e){e.preventDefault();keys[k]=false;}
+  b.addEventListener('touchstart',on,{passive:false});
+  b.addEventListener('touchend',off,{passive:false});
+  b.addEventListener('touchcancel',off,{passive:false});
+  b.addEventListener('mousedown',on);b.addEventListener('mouseup',off);b.addEventListener('mouseleave',off);
+});
+var map={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down'};
+window.addEventListener('keydown',function(e){if(map[e.key]&&document.activeElement!==code){keys[map[e.key]]=true;keys.last=map[e.key];e.preventDefault();}});
+window.addEventListener('keyup',function(e){if(map[e.key])keys[map[e.key]]=false;});
+document.getElementById('run').onclick=run;
+document.getElementById('reset').onclick=function(){code.value=ORIGINAL;run();};
+run();loop();
+</script>
+</body>
+</html>
