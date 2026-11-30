@@ -1,0 +1,113 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>moemn tank trouble</title>
+<style>html,body{margin:0;height:100%;background:#1d1538;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;font-family:system-ui,Tahoma,sans-serif;color:#fff}
+#c{display:block;width:100%;height:100%}
+#ui{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:8px 14px;font-size:17px;font-weight:bold;pointer-events:none}
+#m{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#1d1538ee;text-align:center;gap:12px;padding:20px;line-height:1.7}
+button{font-size:24px;padding:12px 36px;border:0;border-radius:14px;background:#3ddc84;color:#05311a;font-weight:bold}
+small{opacity:.7}</style></head><body>
+<canvas id="c"></canvas><div id="ui"><span id="s"></span><span id="l"></span></div>
+<div id="m"><h1 style="color:#ffd23c;margin:0">moemn tank trouble 💥</h1><div id="t">دبابتك ضد دبابات الأعداء في المتاهة!<br>حرّك الدبابة بالعصاية الشمال، وادوس زرار النار اليمين.<br>الطلقات بترتد من الحيطان، خلي بالك ممكن ترجعلك! 😄</div><button id="b">ابدأ اللعب ▶</button><small>صنع بواسطة مؤمن</small></div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+let W,H,cols,rows,s,u,ox,oy,T,R,B,rects=[],P,E=[],bl=[],pt=[];
+let state='menu',lvl=1,lives=3,score=0,tm=0,best=+localStorage.mtt||0;
+const COLS=['#ff5252','#4aa3ff','#ff5252','#4aa3ff'];
+const keys={};let jx=0,jy=0,fireHeld=false,jid=null,fid=null,jbx=0,jby=0,jcx=0,jcy=0;
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight;jbx=Math.min(95,W*.22);jby=H-80;jcx=jbx;jcy=jby}
+rs();addEventListener('resize',rs);
+function layout(){const ah=H-150-40,aw=W,a=aw/ah;if(a<1){cols=7;rows=9}else{cols=11;rows=7}
+s=Math.floor(Math.min(aw/cols,ah/rows));u=s/50;ox=Math.floor((W-cols*s)/2);oy=40+Math.floor((ah-rows*s)/2);T=Math.max(5,s*.1)}
+function maze(){R=[...Array(cols)].map(()=>Array(rows).fill(1));B=[...Array(cols)].map(()=>Array(rows).fill(1));
+const v=[...Array(cols)].map(()=>Array(rows).fill(0));const st=[[0,0]];v[0][0]=1;
+while(st.length){const[a,b]=st[st.length-1];const n=[];
+if(a<cols-1&&!v[a+1][b])n.push([a+1,b,1]);if(a>0&&!v[a-1][b])n.push([a-1,b,2]);
+if(b<rows-1&&!v[a][b+1])n.push([a,b+1,3]);if(b>0&&!v[a][b-1])n.push([a,b-1,4]);
+if(!n.length){st.pop();continue}
+const[q,w,d]=n[Math.random()*n.length|0];
+if(d==1)R[a][b]=0;else if(d==2)R[q][b]=0;else if(d==3)B[a][b]=0;else B[a][w]=0;
+v[q][w]=1;st.push([q,w])}
+for(let a=0;a<cols;a++)for(let b=0;b<rows;b++){if(a<cols-1&&Math.random()<.25)R[a][b]=0;if(b<rows-1&&Math.random()<.25)B[a][b]=0}
+rects=[];const W2=cols*s,H2=rows*s;
+rects.push({x:-T/2,y:-T/2,w:W2+T,h:T},{x:-T/2,y:H2-T/2,w:W2+T,h:T},{x:-T/2,y:-T/2,w:T,h:H2+T},{x:W2-T/2,y:-T/2,w:T,h:H2+T});
+for(let a=0;a<cols;a++)for(let b=0;b<rows;b++){
+if(a<cols-1&&R[a][b])rects.push({x:(a+1)*s-T/2,y:b*s-T/2,w:T,h:s+T});
+if(b<rows-1&&B[a][b])rects.push({x:a*s-T/2,y:(b+1)*s-T/2,w:s+T,h:T})}}
+function hit(px,py,r){for(const q of rects){const cx=Math.max(q.x,Math.min(px,q.x+q.w)),cy=Math.max(q.y,Math.min(py,q.y+q.h));if((px-cx)**2+(py-cy)**2<r*r)return true}return false}
+function mk(cx,cy,col,pl){return{x:(cx+.5)*s,y:(cy+.5)*s,a:Math.random()*6.28,r:14*u,col,pl,alive:1,cd:0,ta:0,tt:0}}
+function newLevel(keep){layout();if(!keep||!rects.length)maze();E=[];bl=[];pt=[];
+const pc=[Math.random()*cols|0,Math.random()*rows|0];P=mk(pc[0],pc[1],'#3ddc84',1);P.a=-Math.PI/2;
+const n=Math.min(4,1+(lvl>>1));const used=[pc];let g=0;
+while(E.length<n&&g++<500){const a=Math.random()*cols|0,b=Math.random()*rows|0;
+if(Math.abs(a-pc[0])+Math.abs(b-pc[1])<Math.min(cols,rows)-1)continue;if(used.some(q=>q[0]==a&&q[1]==b))continue;
+used.push([a,b]);const e=mk(a,b,COLS[E.length%4],0);e.cd=60;E.push(e)}
+while(E.length<n){const e=mk(Math.random()*cols|0,0,COLS[E.length%4],0);e.cd=60;E.push(e)}
+state='play';tm=0;hud()}
+function hud(){s_.textContent='النقاط: '+score+' | مرحلة '+lvl;l_.textContent='❤️'.repeat(Math.max(lives,0))}
+const s_=document.getElementById('s'),l_=document.getElementById('l'),m=document.getElementById('m'),b_=document.getElementById('b');
+b_.onclick=()=>{lvl=1;lives=3;score=0;m.style.display='none';rects=[];newLevel(0)};
+function cnt(t){let n=0;for(const q of bl)if(q.o===t)n++;return n}
+function fire(t){if(t.cd>0||!t.alive)return;if(cnt(t)>=(t.pl?5:2))return;
+let bx=t.x+Math.cos(t.a)*24*u,by=t.y+Math.sin(t.a)*24*u;if(hit(bx,by,3)){bx=t.x;by=t.y}
+bl.push({x:bx,y:by,vx:Math.cos(t.a)*4.6*u,vy:Math.sin(t.a)*4.6*u,life:420,age:0,o:t});t.cd=t.pl?14:Math.max(45,95-lvl*6)}
+function mv(t,sp){const dx=Math.cos(t.a)*sp,dy=Math.sin(t.a)*sp;t.blocked=0;
+if(!hit(t.x+dx,t.y,t.r))t.x+=dx;else t.blocked=1;if(!hit(t.x,t.y+dy,t.r))t.y+=dy;else t.blocked=1}
+function nd(a){while(a>Math.PI)a-=6.283185;while(a<-Math.PI)a+=6.283185;return a}
+function los(a,b){const d=Math.hypot(b.x-a.x,b.y-a.y),n=Math.ceil(d/6);for(let i=1;i<n;i++){if(hit(a.x+(b.x-a.x)*i/n,a.y+(b.y-a.y)*i/n,2))return false}return true}
+function boom(t){for(let i=0;i<22;i++){const an=Math.random()*6.28,sp=(1+Math.random()*3)*u;pt.push({x:t.x,y:t.y,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp,l:36,col:i%2?'#ffd23c':t.col})}pt.push({x:t.x,y:t.y,vx:0,vy:0,l:30,e:1});if(navigator.vibrate&&t.pl)navigator.vibrate(120)}
+function upd(){tm++;
+let ix=jx,iy=jy;if(keys.ArrowLeft||keys.a)ix-=1;if(keys.ArrowRight||keys.d)ix+=1;if(keys.ArrowUp||keys.w)iy-=1;if(keys.ArrowDown||keys.s)iy+=1;
+const mg=Math.min(1,Math.hypot(ix,iy));
+if(state=='play'||state=='won'){if(P.alive&&mg>.2){const d=nd(Math.atan2(iy,ix)-P.a);P.a+=Math.max(-.14,Math.min(.14,d));if(Math.abs(d)<1.3)mv(P,2.3*u*mg)}
+if(P.alive&&(fireHeld||keys[' ']))fire(P);}
+P.cd--;
+for(const e of E){if(!e.alive)continue;e.cd--;
+if(state!='play'||!P.alive){continue}
+const sees=los(e,P)&&Math.hypot(P.x-e.x,P.y-e.y)<12*s;
+if(sees){const d=nd(Math.atan2(P.y-e.y,P.x-e.x)-e.a);e.a+=Math.max(-.07,Math.min(.07,d));if(Math.abs(d)<.12)fire(e);if(Math.hypot(P.x-e.x,P.y-e.y)>4*s)mv(e,(1.1+lvl*.08)*u)}
+else{e.tt--;if(e.tt<=0||e.blocked){e.tt=50+Math.random()*100;e.ta=Math.random()<.5?Math.atan2(P.y-e.y,P.x-e.x)+(Math.random()-.5)*1.6:Math.random()*6.28;e.blocked=0}
+const d=nd(e.ta-e.a);e.a+=Math.max(-.06,Math.min(.06,d));if(Math.abs(d)<1)mv(e,(1.3+lvl*.08)*u)}}
+for(const q of bl){q.age++;q.life--;
+let nx=q.x+q.vx;if(hit(nx,q.y,3))q.vx=-q.vx;else q.x=nx;
+let ny=q.y+q.vy;if(hit(q.x,ny,3))q.vy=-q.vy;else q.y=ny;
+for(const t of [P,...E])if(t.alive&&!q.dead&&(q.age>6||q.o!==t)&&Math.hypot(t.x-q.x,t.y-q.y)<t.r+3){q.dead=1;t.alive=0;boom(t);if(!t.pl){score+=100;hud()}}}
+bl=bl.filter(q=>!q.dead&&q.life>0);
+for(const p of pt){p.x+=p.vx;p.y+=p.vy;p.l--}pt=pt.filter(p=>p.l>0);
+if(state=='play'){
+if(!P.alive){state='dead';tm=0}
+else if(E.every(e=>!e.alive)){state='won';tm=0;score+=50;hud()}}
+else if(state=='won'&&tm>90){lvl++;newLevel(0)}
+else if(state=='dead'&&tm>80){lives--;hud();if(lives<=0)over();else newLevel(1)}}
+function over(){state='over';best=Math.max(best,score);localStorage.mtt=best;m.style.display='flex';document.getElementById('t').innerHTML='خلصت اللعبة! 😅<br>نقاطك: '+score+' | وصلت مرحلة '+lvl+'<br>أفضل نتيجة: '+best;b_.textContent='العب تاني ▶'}
+function tank(t){x.save();x.translate(t.x,t.y);x.rotate(t.a);
+x.fillStyle='#222';x.fillRect(-17*u,-14*u,34*u,7*u);x.fillRect(-17*u,7*u,34*u,7*u);
+x.fillStyle=t.col;x.fillRect(-16*u,-10*u,32*u,20*u);
+x.fillStyle='#fff6';x.fillRect(-16*u,-10*u,32*u,5*u);
+x.fillStyle='#333';x.fillRect(2*u,-3*u,23*u,6*u);
+x.fillStyle=t.col;x.beginPath();x.arc(0,0,9*u,0,7);x.fill();x.strokeStyle='#0006';x.lineWidth=2;x.stroke();
+x.fillStyle='#fff';x.beginPath();x.arc(3*u,-3*u,2.2*u,0,7);x.arc(3*u,3*u,2.2*u,0,7);x.fill();
+x.fillStyle='#000';x.beginPath();x.arc(4*u,-3*u,1*u,0,7);x.arc(4*u,3*u,1*u,0,7);x.fill();x.restore()}
+function draw(){x.clearRect(0,0,W,H);
+x.save();x.translate(ox,oy);
+x.fillStyle='#2b2250';x.fillRect(0,0,cols*s,rows*s);
+x.fillStyle='#8a7bd8';for(const q of rects)x.fillRect(q.x,q.y,q.w,q.h);
+x.fillStyle='#ffe066';for(const q of bl){x.beginPath();x.arc(q.x,q.y,3.2*Math.max(u,.8),0,7);x.fill()}
+for(const e of E)if(e.alive)tank(e);if(P.alive)tank(P);
+for(const p of pt){if(p.e){x.font=(40*u)+'px serif';x.textAlign='center';x.fillText('💥',p.x,p.y+14*u)}else{x.fillStyle=p.col;x.globalAlpha=p.l/36;x.fillRect(p.x-3,p.y-3,6,6);x.globalAlpha=1}}
+x.restore();
+x.textAlign='center';x.font='bold 30px system-ui';
+if(state=='won'){x.fillStyle='#ffd23c';x.fillText('برافو! المرحلة خلصت 🎉',W/2,oy+rows*s/2)}
+if(state=='dead'){x.fillStyle='#ff6b6b';x.fillText('اتضربت! 💥',W/2,oy+rows*s/2)}
+// controls
+x.globalAlpha=.35;x.fillStyle='#fff';x.beginPath();x.arc(jcx,jcy,52,0,7);x.fill();
+x.globalAlpha=.6;x.beginPath();x.arc(jcx+jx*40,jcy+jy*40,24,0,7);x.fill();
+x.globalAlpha=fireHeld?.8:.45;x.fillStyle='#ff5252';x.beginPath();x.arc(W-Math.min(95,W*.22),H-80,46,0,7);x.fill();
+x.globalAlpha=1;x.fillStyle='#fff';x.font='bold 22px system-ui';x.fillText('نار',W-Math.min(95,W*.22),H-72)}
+function loop(){if(state!='menu'&&state!='over'||P){if(P)upd()}if(P)draw();requestAnimationFrame(loop)}
+function pd(e){if(state=='menu'||state=='over')return;if(e.clientX<W/2){if(jid===null){jid=e.pointerId;jcx=e.clientX;jcy=Math.max(e.clientY,H-130);jx=jy=0}}else{if(fid===null){fid=e.pointerId;fireHeld=true}}}
+function pm(e){if(e.pointerId===jid){let dx=e.clientX-jcx,dy=e.clientY-jcy;const d=Math.hypot(dx,dy);if(d>50){dx*=50/d;dy*=50/d}jx=dx/50;jy=dy/50}}
+function pu(e){if(e.pointerId===jid){jid=null;jx=jy=0;jcx=jbx;jcy=jby}if(e.pointerId===fid){fid=null;fireHeld=false}}
+addEventListener('pointerdown',pd);addEventListener('pointermove',pm);addEventListener('pointerup',pu);addEventListener('pointercancel',pu);
+addEventListener('keydown',e=>{keys[e.key]=true;if(e.key==' ')e.preventDefault()});addEventListener('keyup',e=>{keys[e.key]=false});
+document.addEventListener('contextmenu',e=>e.preventDefault());
+layout();loop();
+</script></body></html>
