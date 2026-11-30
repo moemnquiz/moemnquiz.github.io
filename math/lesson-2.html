@@ -80,6 +80,17 @@
   .aud.hidden{display:none}
   .aud{width:100%;margin:6px 0 10px;height:40px}
   .aud.hidden{display:none}
+
+  .bn{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;font-weight:800;font-size:20px;flex:0 0 auto;margin-inline-end:8px;vertical-align:middle;padding:0 6px}
+  .bn.sm{min-width:24px;height:24px;font-size:14px;border-radius:7px;margin-inline-end:6px}
+  .law .n{flex:0 0 38px;height:38px;border-radius:11px;background:var(--brand);color:#fff;font-size:21px;font-weight:800;margin-top:2px}
+  .warn.wn{display:flex;gap:6px;align-items:flex-start}
+  .warn.wn .bn{background:#c0392b}
+  .warn.wn .wb{flex:1;min-width:0}
+  .acard{background:#fff7e6;border:1.5px solid #f3d9a4;border-radius:14px;padding:10px 12px;margin:10px 0}
+  .acard .at{font-size:16px;line-height:1.7;margin-bottom:4px}
+  .acard .at small{display:block;color:var(--muted);font-size:13.5px}
+  .acard .aud{margin:4px 0 0}
 </style>
 </head>
 <body>
@@ -92,7 +103,6 @@
 
   <div class="card">
     <h2>هنعمل إيه في الدرس؟</h2>
-    <audio class="aud" controls preload="none" src="audio/5-1-2-a.mp3" onerror="this.classList.add('hidden')"></audio>
     <p>١) نفهم يعني إيه معادلة أسية.</p>
     <p>٢) نتعلم القاعدة الذهبية: <b>لو الأساسات متساوية يبقى الأسس متساوية</b>.</p>
     <p>٣) نتعلم نوحّد الأساسات لو مختلفة، ونحل مسائل خطوة بخطوة، وبعدين نتحدى نفسنا.</p>
@@ -100,6 +110,7 @@
 
   <div class="card">
     <h2>١) يعني إيه معادلة أسية؟</h2>
+    <div class="acard"><div class="at"><span class="bn sm">١</span><b>المقطع الصوتي ١</b> — التعريف + القاعدة الذهبية + الخطوات الأربعة<small>القسم ١ والقسم ٢ (الخطوات ١ إلى ٤)</small></div><audio class="aud" controls preload="none" src="audio/5-1-2-a.mp3" onerror="this.classList.add('hidden')"></audio></div>
     <p>هي معادلة <b>المجهول فيها في الأس</b>. زي:</p>
     <div class="formula"><span class="num">2<sup>x</sup> = 32</span></div>
     <p>بنسأل: اتنين مضروب في نفسه كام مرة يدّي ٣٢؟ جرّب: 2، 4، 8، 16، 32. ده خمس مرات. يبقى <span class="num">x = 5</span>.</p>
@@ -120,55 +131,55 @@
   </div>
 
   <div class="card">
-    <audio class="aud" controls preload="none" src="audio/6-1-2-b.mp3" onerror="this.classList.add('hidden')"></audio>
     <h2>٣) أمثلة محلولة</h2>
-    <h3>مثال ١: أساس واضح</h3>
+    <div class="acard"><div class="at"><span class="bn sm">٢</span><b>المقطع الصوتي ٢</b> — الأمثلة ١ و٢ و٣<small>القسم ٣</small></div><audio class="aud" controls preload="none" src="audio/6-1-2-b.mp3" onerror="this.classList.add('hidden')"></audio></div>
+    <h3><span class="bn">١</span>مثال ١: أساس واضح</h3>
     <div class="steps" id="s1">
       <div class="st"><span class="lbl">المطلوب</span><span class="num">3<sup>x+1</sup> = 81</span></div>
-      <div class="st hide"><span class="lbl">الخطوة ١: حلّل ٨١</span><span class="num">81 = 3<sup>4</sup></span></div>
-      <div class="st hide"><span class="lbl">الخطوة ٢: نساوي الأسس</span><span class="num">x + 1 = 4</span></div>
-      <div class="st hide"><span class="lbl">الخطوة ٣: نحل</span><span class="num">x = 3</span> ✓ (3<sup>4</sup> = 81)</div>
+      <div class="st hide"><span class="lbl"><span class="bn sm">١</span>الخطوة ١: حلّل ٨١</span><span class="num">81 = 3<sup>4</sup></span></div>
+      <div class="st hide"><span class="lbl"><span class="bn sm">٢</span>الخطوة ٢: نساوي الأسس</span><span class="num">x + 1 = 4</span></div>
+      <div class="st hide"><span class="lbl"><span class="bn sm">٣</span>الخطوة ٣: نحل</span><span class="num">x = 3</span> ✓ (3<sup>4</sup> = 81)</div>
     </div>
     <div class="row"><button class="btn-main" onclick="nxt('s1',this)">الخطوة اللي بعدها</button><button onclick="rst('s1',this.previousElementSibling)">من الأول</button></div>
 
-    <h3>مثال ٢: أساسات مختلفة (نوحّدها)</h3>
+    <h3><span class="bn">٢</span>مثال ٢: أساسات مختلفة (نوحّدها)</h3>
     <div class="steps" id="s2">
       <div class="st"><span class="lbl">المطلوب</span><span class="num">4<sup>x</sup> = 8</span></div>
-      <div class="st hide"><span class="lbl">الخطوة ١: نكتب كل حاجة أساسها 2</span><span class="num">4 = 2<sup>2</sup> ، 8 = 2<sup>3</sup></span></div>
-      <div class="st hide"><span class="lbl">الخطوة ٢: نعوّض</span><span class="num">(2<sup>2</sup>)<sup>x</sup> = 2<sup>3</sup></span> يعني <span class="num">2<sup>2x</sup> = 2<sup>3</sup></span> (قوة القوة: نضرب الأسس)</div>
-      <div class="st hide"><span class="lbl">الخطوة ٣: نساوي الأسس</span><span class="num">2x = 3</span> ← <span class="num">x = 3/2</span> ✓</div>
+      <div class="st hide"><span class="lbl"><span class="bn sm">١</span>الخطوة ١: نكتب كل حاجة أساسها 2</span><span class="num">4 = 2<sup>2</sup> ، 8 = 2<sup>3</sup></span></div>
+      <div class="st hide"><span class="lbl"><span class="bn sm">٢</span>الخطوة ٢: نعوّض</span><span class="num">(2<sup>2</sup>)<sup>x</sup> = 2<sup>3</sup></span> يعني <span class="num">2<sup>2x</sup> = 2<sup>3</sup></span> (قوة القوة: نضرب الأسس)</div>
+      <div class="st hide"><span class="lbl"><span class="bn sm">٣</span>الخطوة ٣: نساوي الأسس</span><span class="num">2x = 3</span> ← <span class="num">x = 3/2</span> ✓</div>
     </div>
     <div class="row"><button class="btn-main" onclick="nxt('s2',this)">الخطوة اللي بعدها</button><button onclick="rst('s2',this.previousElementSibling)">من الأول</button></div>
 
-    <h3>مثال ٣: كسر وأس سالب</h3>
+    <h3><span class="bn">٣</span>مثال ٣: كسر وأس سالب</h3>
     <div class="steps" id="s3">
       <div class="st"><span class="lbl">المطلوب</span><span class="num">2<sup>x</sup> = 1/8</span></div>
-      <div class="st hide"><span class="lbl">الخطوة ١</span><span class="num">1/8 = 1/2<sup>3</sup> = 2<sup>−3</sup></span> (الأس السالب = مقلوب)</div>
-      <div class="st hide"><span class="lbl">الخطوة ٢</span><span class="num">2<sup>x</sup> = 2<sup>−3</sup></span> ← <span class="num">x = −3</span> ✓</div>
+      <div class="st hide"><span class="lbl"><span class="bn sm">١</span>الخطوة ١</span><span class="num">1/8 = 1/2<sup>3</sup> = 2<sup>−3</sup></span> (الأس السالب = مقلوب)</div>
+      <div class="st hide"><span class="lbl"><span class="bn sm">٢</span>الخطوة ٢</span><span class="num">2<sup>x</sup> = 2<sup>−3</sup></span> ← <span class="num">x = −3</span> ✓</div>
     </div>
     <div class="row"><button class="btn-main" onclick="nxt('s3',this)">الخطوة اللي بعدها</button><button onclick="rst('s3',this.previousElementSibling)">من الأول</button></div>
 
-    <h3>مثال ٤: أساسين مختلفين في الطرفين</h3>
+    <div class="acard"><div class="at"><span class="bn sm">٣</span><b>المقطع الصوتي ٣</b> — المثال ٤ والمثال ٥ + التحدي<small>المثال ٤ ، المثال ٥ ، وبعدهم القسم ٤</small></div><audio class="aud" controls preload="none" src="audio/7-1-2-c.mp3" onerror="this.classList.add('hidden')"></audio></div>
+    <h3><span class="bn">٤</span>مثال ٤: أساسين مختلفين في الطرفين</h3>
     <div class="steps" id="s4">
       <div class="st"><span class="lbl">المطلوب</span><span class="num">9<sup>x</sup> = 27<sup>x−1</sup></span></div>
-      <div class="st hide"><span class="lbl">الخطوة ١: كله أساسه 3</span><span class="num">(3<sup>2</sup>)<sup>x</sup> = (3<sup>3</sup>)<sup>x−1</sup></span></div>
-      <div class="st hide"><span class="lbl">الخطوة ٢: نضرب الأسس</span><span class="num">3<sup>2x</sup> = 3<sup>3x−3</sup></span></div>
-      <div class="st hide"><span class="lbl">الخطوة ٣: نساوي</span><span class="num">2x = 3x − 3</span> ← <span class="num">x = 3</span> ✓</div>
+      <div class="st hide"><span class="lbl"><span class="bn sm">١</span>الخطوة ١: كله أساسه 3</span><span class="num">(3<sup>2</sup>)<sup>x</sup> = (3<sup>3</sup>)<sup>x−1</sup></span></div>
+      <div class="st hide"><span class="lbl"><span class="bn sm">٢</span>الخطوة ٢: نضرب الأسس</span><span class="num">3<sup>2x</sup> = 3<sup>3x−3</sup></span></div>
+      <div class="st hide"><span class="lbl"><span class="bn sm">٣</span>الخطوة ٣: نساوي</span><span class="num">2x = 3x − 3</span> ← <span class="num">x = 3</span> ✓</div>
     </div>
     <div class="row"><button class="btn-main" onclick="nxt('s4',this)">الخطوة اللي بعدها</button><button onclick="rst('s4',this.previousElementSibling)">من الأول</button></div>
 
-    <h3>مثال ٥: لما فيه جمع (نخرج عامل مشترك)</h3>
+    <h3><span class="bn">٥</span>مثال ٥: لما فيه جمع (نخرج عامل مشترك)</h3>
     <div class="steps" id="s5">
       <div class="st"><span class="lbl">المطلوب</span><span class="num">2<sup>x+2</sup> + 2<sup>x</sup> = 20</span></div>
-      <div class="st hide"><span class="lbl">الخطوة ١: نفك القوة</span><span class="num">2<sup>x+2</sup> = 2<sup>x</sup> × 2<sup>2</sup> = 4 × 2<sup>x</sup></span></div>
-      <div class="st hide"><span class="lbl">الخطوة ٢: نخرج 2<sup>x</sup> عامل مشترك</span><span class="num">2<sup>x</sup> (4 + 1) = 20</span> ← <span class="num">5 × 2<sup>x</sup> = 20</span></div>
-      <div class="st hide"><span class="lbl">الخطوة ٣</span><span class="num">2<sup>x</sup> = 4 = 2<sup>2</sup></span> ← <span class="num">x = 2</span> ✓</div>
+      <div class="st hide"><span class="lbl"><span class="bn sm">١</span>الخطوة ١: نفك القوة</span><span class="num">2<sup>x+2</sup> = 2<sup>x</sup> × 2<sup>2</sup> = 4 × 2<sup>x</sup></span></div>
+      <div class="st hide"><span class="lbl"><span class="bn sm">٢</span>الخطوة ٢: نخرج 2<sup>x</sup> عامل مشترك</span><span class="num">2<sup>x</sup> (4 + 1) = 20</span> ← <span class="num">5 × 2<sup>x</sup> = 20</span></div>
+      <div class="st hide"><span class="lbl"><span class="bn sm">٣</span>الخطوة ٣</span><span class="num">2<sup>x</sup> = 4 = 2<sup>2</sup></span> ← <span class="num">x = 2</span> ✓</div>
     </div>
     <div class="row"><button class="btn-main" onclick="nxt('s5',this)">الخطوة اللي بعدها</button><button onclick="rst('s5',this.previousElementSibling)">من الأول</button></div>
   </div>
 
   <div class="card">
-    <audio class="aud" controls preload="none" src="audio/7-1-2-c.mp3" onerror="this.classList.add('hidden')"></audio>
     <h2>٤) تحدّي المعادلة — جرّب بنفسك</h2>
     <div class="tool">
       <div class="out" id="chq"></div>
@@ -180,20 +191,20 @@
 
   <div class="card">
     <h2>٥) تدريب سريع (٥ أسئلة)</h2>
+    <div class="acard"><div class="at"><span class="bn sm">٤</span><b>المقطع الصوتي ٤</b> — التدريب + الأخطاء الشائعة + الملخص<small>القسم ٥ والقسم ٦ والملخص</small></div><audio class="aud" controls preload="none" src="audio/8-1-2-d.mp3" onerror="this.classList.add('hidden')"></audio></div>
     <div id="quiz"></div>
     <div class="out" id="score"></div>
   </div>
 
   <div class="card">
     <h2>٦) أخطاء شائعة — خلّي بالك</h2>
-    <div class="warn"><b>١)</b> تساوي الأسس <b>قبل</b> ما توحّد الأساسات: <span class="num">4<sup>x</sup> = 2<sup>3</sup></span> مش معناها x = 3.</div>
-    <div class="warn" style="margin-top:8px"><b>٢)</b> <span class="num">(2<sup>2</sup>)<sup>x</sup> = 2<sup>2+x</sup></span> غلط. الصح <span class="num">2<sup>2x</sup></span> (نضرب).</div>
-    <div class="warn" style="margin-top:8px"><b>٣)</b> <span class="num">2<sup>x</sup> + 2<sup>x</sup> ≠ 4<sup>x</sup></span>. الصح: <span class="num">2 × 2<sup>x</sup> = 2<sup>x+1</sup></span>.</div>
-    <div class="warn" style="margin-top:8px"><b>٤)</b> انسى تتأكد: عوّض دايماً في المعادلة الأصلية.</div>
+    <div class="warn wn"><span class="bn">١</span><div class="wb"> تساوي الأسس <b>قبل</b> ما توحّد الأساسات: <span class="num">4<sup>x</sup> = 2<sup>3</sup></span> مش معناها x = 3.</div></div>
+    <div class="warn wn" style="margin-top:8px"><span class="bn">٢</span><div class="wb"> <span class="num">(2<sup>2</sup>)<sup>x</sup> = 2<sup>2+x</sup></span> غلط. الصح <span class="num">2<sup>2x</sup></span> (نضرب).</div></div>
+    <div class="warn wn" style="margin-top:8px"><span class="bn">٣</span><div class="wb"> <span class="num">2<sup>x</sup> + 2<sup>x</sup> ≠ 4<sup>x</sup></span>. الصح: <span class="num">2 × 2<sup>x</sup> = 2<sup>x+1</sup></span>.</div></div>
+    <div class="warn wn" style="margin-top:8px"><span class="bn">٤</span><div class="wb"> انسى تتأكد: عوّض دايماً في المعادلة الأصلية.</div></div>
   </div>
 
   <div class="card">
-    <audio class="aud" controls preload="none" src="audio/8-1-2-d.mp3" onerror="this.classList.add('hidden')"></audio>
     <h2>ملخص الدرس</h2>
     <div class="note">معادلة أسية = المجهول في الأس. الأساسات لازم تتوحّد، وبعدين نساوي الأسس. لو فيه جمع: نخرج عامل مشترك.</div>
   </div>
