@@ -1,0 +1,42 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>moemn tank</title>
+<style>html,body{margin:0;height:100%;background:#2a1a4a;overflow:hidden;touch-action:none;font-family:sans-serif;color:#fff}
+#c{display:block;width:100%;height:100%}
+#ui{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:8px 14px;font-size:19px;font-weight:bold;pointer-events:none}
+#m{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#2a1a4aee;text-align:center;gap:10px;padding:20px}
+button{font-size:24px;padding:12px 36px;border:0;border-radius:14px;background:#ff5e9c;color:#fff;font-weight:bold}
+small{opacity:.7}</style></head><body>
+<canvas id="c"></canvas><div id="ui"><span id="s"></span><span id="l"></span></div>
+<div id="m"><h1 style="color:#ffd23c;margin:0">moemn tank 🍬</h1><div id="t">دبابتك ضد جيش الحلويات! 🍭<br>اسحب صباعك يمين وشمال عشان تحرك الدبابة، وهي بتضرب لوحدها.<br>متخليش الحلويات توصل لتحت!</div><button id="b">ابدأ المعركة ▶</button><small>صنع بواسطة مؤمن</small></div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');let W,H;
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+let px=0,en=[],bl=[],eb=[],sc=0,lv=3,run=0,t=0,wave=1,best=+localStorage.mt||0,boss=null;
+function tx(e){px=(e.touches?e.touches[0].clientX:e.clientX)}
+['touchstart','touchmove','mousemove'].forEach(n=>addEventListener(n,tx,{passive:true}));
+function hud(){s.textContent='النقاط: '+sc+' | موجة '+wave;l.textContent='❤️'.repeat(Math.max(lv,0))}
+function start(){px=W/2;en=[];bl=[];eb=[];sc=0;lv=3;t=0;wave=1;boss=null;run=1;m.style.display='none';hud()}
+b.onclick=start;
+function end(win){run=0;best=Math.max(best,sc);localStorage.mt=best;m.style.display='flex';document.getElementById('t').innerHTML=(win?'كسبت! 🏆 جيش الحلويات اتهزم!':'الحلويات كسبت المرة دي! 😅')+'<br>نقاطك: '+sc+' | أفضل نتيجة: '+best;b.textContent='العب تاني ▶'}
+function hit(){lv--;hud();if(navigator.vibrate)navigator.vibrate(80);if(lv<=0)end(0)}
+const sk=['🍬','🍭','🍩','🧁'];
+function loop(){x.clearRect(0,0,W,H);x.textAlign='center';
+if(run){t++;wave=1+Math.floor(sc/15);
+if(wave>=5&&!boss&&sc>=60){boss={x:W/2,y:70,hp:40,d:1}}
+if(!boss&&t%Math.max(20,55-wave*6)==0)en.push({x:30+Math.random()*(W-60),y:-30,e:sk[Math.random()*4|0],hp:1,sp:1.2+wave*.3});
+if(t%12==0)bl.push({x:px,y:H-80});
+for(const q of bl)q.y-=9;
+for(const q of en){q.y+=q.sp;if(Math.random()<.002*wave)eb.push({x:q.x,y:q.y})}
+if(boss){boss.x+=boss.d*2;if(boss.x>W-50||boss.x<50)boss.d*=-1;if(t%40==0)eb.push({x:boss.x,y:boss.y+30})}
+for(const q of eb)q.y+=4;
+for(const q of bl)for(const e of en)if(!q.dead&&!e.dead&&Math.abs(q.x-e.x)<28&&Math.abs(q.y-e.y)<28){q.dead=e.dead=1;sc++;hud()}
+if(boss)for(const q of bl)if(!q.dead&&Math.abs(q.x-boss.x)<50&&Math.abs(q.y-boss.y)<45){q.dead=1;boss.hp--;if(boss.hp<=0){sc+=20;boss=null;hud();end(1)}}
+for(const e of en)if(!e.dead&&e.y>H-60){e.dead=1;hit()}
+for(const q of eb)if(!q.dead&&q.y>H-75&&q.y<H-20&&Math.abs(q.x-px)<30){q.dead=1;hit()}
+bl=bl.filter(q=>!q.dead&&q.y>-20);en=en.filter(e=>!e.dead);eb=eb.filter(q=>!q.dead&&q.y<H)}
+x.fillStyle='#ffe066';for(const q of bl)x.fillRect(q.x-3,q.y,6,14);
+x.fillStyle='#ff5e9c';for(const q of eb){x.beginPath();x.arc(q.x,q.y,6,0,7);x.fill()}
+x.font='34px serif';for(const e of en)x.fillText(e.e,e.x,e.y);
+if(boss){x.font='90px serif';x.fillText('🎂',boss.x,boss.y+30);x.fillStyle='#444';x.fillRect(W/2-60,H*0+8+32,120,8);x.fillStyle='#ff5e9c';x.fillRect(W/2-60,40,120*boss.hp/40,8)}
+x.fillStyle='#3ddc84';x.fillRect(px-26,H-48,52,22);x.fillStyle='#2bb36a';x.fillRect(px-16,H-62,32,16);x.fillStyle='#1f8a50';x.fillRect(px-4,H-82,8,24);x.fillStyle='#222';x.fillRect(px-30,H-30,60,10);x.fillStyle='#555';for(let i=-24;i<=24;i+=16){x.beginPath();x.arc(px+i,H-25,6,0,7);x.fill()}
+requestAnimationFrame(loop)}hud();loop();
+</script></body></html>
