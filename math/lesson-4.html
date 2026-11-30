@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس 2 من الوحدة 2: أصفار دوال كثيرات الحدود — رياضيات 3 إعدادي</title>
+<style>
+  :root{
+    --ink:#15213b; --muted:#5b6b8c; --line:#dfe5f2;
+    --brand:#2a3f7e; --brand2:#3f5fb0;
+    --gold:#f5a524; --gold-bg:#fff8e6;
+    --green:#1f8a4c; --green-bg:#e9f7ee;
+    --red:#c0392b; --red-bg:#fdecea;
+    --bg:#eef2fa; --card:#ffffff;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI","Tahoma",system-ui,-apple-system,"Noto Naskh Arabic",sans-serif;
+    font-size:17px; line-height:1.85; padding:14px 12px 40px;
+  }
+  .wrap{max-width:680px;margin:0 auto}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 18px;margin:0 0 14px;box-shadow:0 2px 10px rgba(20,35,80,.05)}
+  h1{font-size:23px;line-height:1.5;margin:6px 0 6px}
+  h2{font-size:19px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+  h3{font-size:17px;margin:14px 0 6px}
+  p{margin:8px 0}
+  .top{background:linear-gradient(160deg,#2a3f7e,#3f5fb0);color:#fff;border:none}
+  .top .kicker{font-size:13px;opacity:.9;letter-spacing:.2px}
+  .top h1{color:#fff;margin-top:8px}
+  .top .sub{font-size:14px;opacity:.92;margin-top:4px}
+  .badge{display:inline-block;background:var(--gold);color:#3a2a00;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-inline-start:6px;vertical-align:middle}
+  .voicebar{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  button{font-family:inherit;font-size:15px;cursor:pointer;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 14px}
+  button:active{transform:scale(.98)}
+  .btn-main{background:var(--gold);border-color:var(--gold);color:#3a2a00;font-weight:700}
+  .btn-ghost{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.45);color:#fff}
+  .spk{background:#eef2fa;border:1px solid var(--line);border-radius:10px;padding:2px 9px;font-size:14px;margin-inline-start:6px}
+  .num{font-family:"Cambria","Georgia",serif;font-weight:700;letter-spacing:.5px;white-space:nowrap;direction:ltr;display:inline-block;unicode-bidi:isolate}
+  .formula{background:var(--gold-bg);border:1px solid #f3d9a4;border-radius:14px;padding:12px;margin:10px 0;text-align:center;font-size:20px}
+  .law{display:flex;gap:10px;align-items:flex-start;border-bottom:1px dashed var(--line);padding:11px 0}
+  .law:last-child{border-bottom:none}
+  .law .n{flex:0 0 26px;height:26px;border-radius:8px;background:#eef2fa;color:var(--brand);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:4px}
+  .law .body{flex:1;min-width:0}
+  .law .rule{font-size:19px}
+  .law .why{color:var(--muted);font-size:14.5px}
+  .law .ex{font-size:15px;color:var(--brand)}
+  .note{background:var(--green-bg);border:1px solid #bfe6cd;border-radius:12px;padding:10px 12px;font-size:15.5px}
+  .warn{background:var(--red-bg);border:1px solid #f3c3bd;border-radius:12px;padding:10px 12px;font-size:15.5px}
+  .steps .st{background:#f7f9fe;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:16px}
+  .steps .st.hide{display:none}
+  .steps .st .lbl{color:var(--muted);font-size:13px;display:block}
+  .tool{background:#f7f9fe;border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .tabs button{font-size:14px;padding:7px 12px}
+  .tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+  .row label{font-size:14.5px;color:var(--muted)}
+  .row input[type=number]{width:74px;font-size:17px;padding:7px;border:1px solid var(--line);border-radius:10px;text-align:center;font-family:inherit}
+  .out{margin-top:10px;font-size:17px;min-height:28px}
+  .out .big{font-size:21px}
+  .q{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:#fff}
+  .q .qt{font-size:17px;margin-bottom:8px}
+  .opts{display:flex;flex-direction:column;gap:8px}
+  .opts button{text-align:right;font-size:16.5px;padding:10px 12px}
+  .opts button.ok{background:var(--green-bg);border-color:var(--green);color:#14603a;font-weight:700}
+  .opts button.no{background:var(--red-bg);border-color:var(--red);color:#8e2418}
+  .fb{font-size:15px;margin-top:8px;color:var(--muted)}
+  ul.plan{list-style:none;padding:0;margin:8px 0}
+  ul.plan li{padding:7px 0;border-bottom:1px dashed var(--line);font-size:15.5px}
+  ul.plan li:last-child{border-bottom:none}
+  ul.plan li .u{color:var(--muted);font-size:13px}
+  ul.plan li.now{background:var(--gold-bg);border-radius:10px;padding-inline:8px}
+  .tag{font-size:12px;background:var(--brand);color:#fff;border-radius:999px;padding:2px 8px;margin-inline-start:6px}
+  .foot{text-align:center;color:var(--muted);font-size:14px;margin-top:18px}
+  .vnote{display:none;font-size:13.5px;color:#8e2418;background:var(--red-bg);border-radius:10px;padding:8px 10px;margin-top:8px}
+  @media(min-width:720px){ body{font-size:18px;padding:24px} h1{font-size:27px} }
+  .aud{width:100%;margin:6px 0 10px;height:40px}
+  .aud.hidden{display:none}
+  canvas{width:100%;max-width:420px;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;display:block;margin:8px auto}
+  input[type=range]{width:100%}
+
+  .bn{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;font-weight:800;font-size:20px;flex:0 0 auto;margin-inline-end:8px;vertical-align:middle;padding:0 6px}
+  .bn.sm{min-width:24px;height:24px;font-size:14px;border-radius:7px;margin-inline-end:6px}
+  .law .n{flex:0 0 38px;height:38px;border-radius:11px;background:var(--brand);color:#fff;font-size:21px;font-weight:800;margin-top:2px}
+  .warn.wn{display:flex;gap:6px;align-items:flex-start}
+  .warn.wn .bn{background:#c0392b}
+  .warn.wn .wb{flex:1;min-width:0}
+  .acard{background:#fff7e6;border:1.5px solid #f3d9a4;border-radius:14px;padding:10px 12px;margin:10px 0}
+  .acard .at{font-size:16px;line-height:1.7;margin-bottom:4px}
+  .acard .at small{display:block;color:var(--muted);font-size:13.5px}
+  .acard .aud{margin:4px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card top">
+    <div class="kicker">الرياضيات • الصف الثالث الإعدادي • الترم الأول</div>
+    <h1>الدرس 2 من الوحدة 2: مجموعة الأصفار الحقيقية لدوال كثيرات الحدود</h1>
+    <div class="sub">الوحدة الثانية: الجبر — المنهج الجديد 2026/2027</div>
+  </div>
+
+  <div class="card">
+    <h2>هنعمل إيه في الدرس؟</h2>
+    <p>١) نعرف يعني إيه «صفر الدالة» وإزاي نكتب مجموعة الأصفار.</p>
+    <p>٢) نتعلم طرق الإيجاد: التحليل والقانون العام والمميز Δ.</p>
+    <p>٣) نحل أمثلة خطوة بخطوة، ونجرب حاسبة المميز بنفسنا.</p>
+  </div>
+
+  <div class="card">
+    <h2>١) يعني إيه صفر الدالة؟</h2>
+    <div class="acard"><div class="at"><span class="bn sm">١</span><b>المقطع الصوتي ١</b> — تعريف صفر الدالة + طرق الإيجاد الأربعة<small>القسم ١ والقسم ٢ (الطرق ١ إلى ٤)</small></div><audio class="aud" controls preload="none" src="audio/1-2-2-a.mp3" onerror="this.classList.add('hidden')"></audio></div>
+    <p><b>صفر الدالة</b> هو أي قيمة لـ x تخلي الدالة تساوي صفر، يعني <span class="num" dir="ltr">f(x) = 0</span>.</p>
+    <p>في الرسم، الأصفار هي النقط اللي المنحنى بيقطع فيها <b>محور السينات</b>.</p>
+    <div class="formula"><span class="num" dir="ltr">f(x) = x − 3</span> ← الصفر هو <span class="num" dir="ltr">3</span> ← مجموعة الأصفار <span class="num" dir="ltr">{3}</span></div>
+    <div class="note">لو مفيش ولا قيمة حقيقية بتحقق <span class="num" dir="ltr">f(x) = 0</span> بنكتب مجموعة الأصفار <b>المجموعة الخالية</b> <span class="num" dir="ltr">∅</span>.</div>
+  </div>
+
+  <div class="card">
+    <h2>٢) طرق إيجاد الأصفار</h2>
+    <div class="law"><div class="n">1</div><div class="body"><div class="rule">ساوي الدالة بصفر</div><div class="why">اكتب <span class="num" dir="ltr">f(x) = 0</span> وده بقى معادلة نحلها.</div></div></div><div class="law"><div class="n">2</div><div class="body"><div class="rule">التحليل</div><div class="why">حلّل لعوامل، وبعدين ساوي كل عامل بصفر. (لو حاصل ضرب = صفر يبقى واحد منهم = صفر).</div><div class="ex"><span class="num" dir="ltr">x<sup>2</sup> − 5x + 6 = (x − 2)(x − 3)</span></div></div></div><div class="law"><div class="n">3</div><div class="body"><div class="rule">القانون العام (لو التحليل صعب)</div><div class="why">لو المعادلة <span class="num" dir="ltr">ax<sup>2</sup> + bx + c = 0</span></div><div class="ex"><span class="num" dir="ltr">x = (−b ± √Δ) / 2a</span></div></div></div><div class="law"><div class="n">4</div><div class="body"><div class="rule">المميز Δ بيقولنا كام صفر</div><div class="why">أول حاجة احسب <span class="num" dir="ltr">Δ = b<sup>2</sup> − 4ac</span>. لو <span class="num" dir="ltr">Δ &gt; 0</span> يبقى <b>صفرين مختلفين</b>. لو <span class="num" dir="ltr">Δ = 0</span> يبقى <b>صفر واحد</b>. لو <span class="num" dir="ltr">Δ &lt; 0</span> يبقى <b>مفيش أصفار حقيقية</b> <span class="num" dir="ltr">∅</span>.</div></div></div>
+  </div>
+
+  <div class="card">
+    <h2>٣) أمثلة محلولة</h2>
+    <div class="acard"><div class="at"><span class="bn sm">٢</span><b>المقطع الصوتي ٢</b> — الأمثلة ١ إلى ٥<small>القسم ٣</small></div><audio class="aud" controls preload="none" src="audio/2-2-2-b.mp3" onerror="this.classList.add('hidden')"></audio></div>
+    <h3><span class="bn">١</span>مثال ١: <span class="num" dir="ltr">f(x) = x<sup>2</sup> − 5x + 6</span></h3>
+    <div class="steps" id="s1"><div class="st"><span class="lbl">المطلوب</span>نوجد مجموعة الأصفار.</div><div class="st hide"><span class="lbl"><span class="bn sm">١</span>الخطوة ١: نساوي بصفر</span><span class="num" dir="ltr">x<sup>2</sup> − 5x + 6 = 0</span></div><div class="st hide"><span class="lbl"><span class="bn sm">٢</span>الخطوة ٢: نحلل</span><span class="num" dir="ltr">(x − 2)(x − 3) = 0</span></div><div class="st hide"><span class="lbl"><span class="bn sm">٣</span>الخطوة ٣: كل عامل بصفر</span><span class="num" dir="ltr">x = 2</span> أو <span class="num" dir="ltr">x = 3</span> ← مجموعة الأصفار <span class="num" dir="ltr">{2 , 3}</span></div></div><div class="row"><button class="btn-main" onclick="nxt('s1',this)">الخطوة اللي بعدها</button><button onclick="rst('s1',this.previousElementSibling)">من الأول</button></div>
+    <h3><span class="bn">٢</span>مثال ٢: <span class="num" dir="ltr">f(x) = x<sup>3</sup> − 4x</span></h3>
+    <div class="steps" id="s2"><div class="st"><span class="lbl">المطلوب</span>نوجد مجموعة الأصفار.</div><div class="st hide"><span class="lbl"><span class="bn sm">١</span>الخطوة ١: نساوي بصفر</span><span class="num" dir="ltr">x<sup>3</sup> − 4x = 0</span></div><div class="st hide"><span class="lbl"><span class="bn sm">٢</span>الخطوة ٢: عامل مشترك</span><span class="num" dir="ltr">x(x<sup>2</sup> − 4) = 0</span> (ما نقسمش على x عشان ما نضيّعش الصفر)</div><div class="st hide"><span class="lbl"><span class="bn sm">٣</span>الخطوة ٣: فرق بين مربعين</span><span class="num" dir="ltr">x(x − 2)(x + 2) = 0</span></div><div class="st hide"><span class="lbl"><span class="bn sm">٤</span>الخطوة ٤: الأصفار</span><span class="num" dir="ltr">x = 0</span> أو <span class="num" dir="ltr">x = 2</span> أو <span class="num" dir="ltr">x = −2</span> ← <span class="num" dir="ltr">{0 , 2 , −2}</span></div></div><div class="row"><button class="btn-main" onclick="nxt('s2',this)">الخطوة اللي بعدها</button><button onclick="rst('s2',this.previousElementSibling)">من الأول</button></div>
+    <h3><span class="bn">٣</span>مثال ٣: <span class="num" dir="ltr">f(x) = 2x<sup>2</sup> − 3x − 2</span></h3>
+    <div class="steps" id="s3"><div class="st"><span class="lbl">المطلوب</span>نوجد الأصفار بالقانون العام.</div><div class="st hide"><span class="lbl"><span class="bn sm">١</span>الخطوة ١: نحدد المعاملات</span><span class="num" dir="ltr">a = 2 , b = −3 , c = −2</span></div><div class="st hide"><span class="lbl"><span class="bn sm">٢</span>الخطوة ٢: المميز</span><span class="num" dir="ltr">Δ = (−3)<sup>2</sup> − 4(2)(−2) = 9 + 16 = 25</span> ← موجب يعني صفرين</div><div class="st hide"><span class="lbl"><span class="bn sm">٣</span>الخطوة ٣: القانون العام</span><span class="num" dir="ltr">x = (3 ± 5) / 4</span></div><div class="st hide"><span class="lbl"><span class="bn sm">٤</span>الخطوة ٤: الأصفار</span><span class="num" dir="ltr">x = 8/4 = 2</span> أو <span class="num" dir="ltr">x = −2/4 = −1/2</span> ← <span class="num" dir="ltr">{2 , −1/2}</span></div></div><div class="row"><button class="btn-main" onclick="nxt('s3',this)">الخطوة اللي بعدها</button><button onclick="rst('s3',this.previousElementSibling)">من الأول</button></div>
+    <h3><span class="bn">٤</span>مثال ٤: <span class="num" dir="ltr">f(x) = x<sup>2</sup> + 2x + 5</span></h3>
+    <div class="steps" id="s4"><div class="st"><span class="lbl">المطلوب</span>هل ليها أصفار حقيقية؟</div><div class="st hide"><span class="lbl"><span class="bn sm">١</span>الخطوة ١: المميز</span><span class="num" dir="ltr">Δ = 2<sup>2</sup> − 4(1)(5) = 4 − 20 = −16</span></div><div class="st hide"><span class="lbl"><span class="bn sm">٢</span>الخطوة ٢: الحكم</span>المميز سالب، يعني الجذر التربيعي مش حقيقي ← مفيش أصفار حقيقية ← <span class="num" dir="ltr">∅</span> (المنحنى مش بيقطع محور السينات).</div></div><div class="row"><button class="btn-main" onclick="nxt('s4',this)">الخطوة اللي بعدها</button><button onclick="rst('s4',this.previousElementSibling)">من الأول</button></div>
+    <h3><span class="bn">٥</span>مثال ٥: <span class="num" dir="ltr">f(x) = x<sup>2</sup> − 6x + 9</span></h3>
+    <div class="steps" id="s5"><div class="st"><span class="lbl">المطلوب</span>نوجد مجموعة الأصفار.</div><div class="st hide"><span class="lbl"><span class="bn sm">١</span>الخطوة ١: المميز</span><span class="num" dir="ltr">Δ = 36 − 36 = 0</span> ← صفر واحد</div><div class="st hide"><span class="lbl"><span class="bn sm">٢</span>الخطوة ٢: نحل</span><span class="num" dir="ltr">x = 6/2 = 3</span> (أو <span class="num" dir="ltr">(x − 3)<sup>2</sup> = 0</span>) ← <span class="num" dir="ltr">{3}</span></div></div><div class="row"><button class="btn-main" onclick="nxt('s5',this)">الخطوة اللي بعدها</button><button onclick="rst('s5',this.previousElementSibling)">من الأول</button></div>
+  </div>
+
+  <div class="card">
+    <h2>٤) حاسبة المميز — جرّب بنفسك</h2>
+    <div class="acard"><div class="at"><span class="bn sm">٣</span><b>المقطع الصوتي ٣</b> — حاسبة المميز<small>القسم ٤</small></div><audio class="aud" controls preload="none" src="audio/3-2-2-c.mp3" onerror="this.classList.add('hidden')"></audio></div>
+    <p>اكتب المعاملات <span class="num" dir="ltr">a , b , c</span> للدالة <span class="num" dir="ltr">ax<sup>2</sup> + bx + c</span> واضغط احسب.</p>
+    <div class="row"><label>a <input id="ca" type="number" value="1" style="width:70px;font-size:17px" dir="ltr"></label> <label>b <input id="cb" type="number" value="-5" style="width:70px;font-size:17px" dir="ltr"></label> <label>c <input id="cc" type="number" value="6" style="width:70px;font-size:17px" dir="ltr"></label></div>
+    <div class="row"><button class="btn-main" onclick="calc()">احسب</button> <button onclick="rnd()">مثال عشوائي</button></div>
+    <div class="out" id="cout"></div>
+  </div>
+
+  <div class="card">
+    <h2>٥) تدريب سريع (٥ أسئلة)</h2>
+    <div class="acard"><div class="at"><span class="bn sm">٤</span><b>المقطع الصوتي ٤</b> — التدريب + الأخطاء الشائعة + الملخص<small>القسم ٥ والقسم ٦ والملخص</small></div><audio class="aud" controls preload="none" src="audio/4-2-2-d.mp3" onerror="this.classList.add('hidden')"></audio></div>
+    <div id="quiz"></div>
+    <div class="out" id="score"></div>
+  </div>
+
+  <div class="card">
+    <h2>٦) أخطاء شائعة</h2>
+    <div class="warn wn"><span class="bn">١</span><div class="wb"> تنسى الإشارة ± : <span class="num" dir="ltr">x<sup>2</sup> = 9</span> يبقى <span class="num" dir="ltr">x = ±3</span> يعني صفرين، مش بس 3.</div></div>
+    <div class="warn wn" style="margin-top:8px"><span class="bn">٢</span><div class="wb"> في المميز <span class="num" dir="ltr">b<sup>2</sup></span> دايماً موجبة: <span class="num" dir="ltr">(−3)<sup>2</sup> = 9</span> مش −9.</div></div>
+    <div class="warn wn" style="margin-top:8px"><span class="bn">٣</span><div class="wb"> تقسم الطرفين على x وتضيّع الصفر: <span class="num" dir="ltr">x<sup>3</sup> = 4x</span> ما نقسمش على x، نحلل ونطلع <span class="num" dir="ltr">{0 , 2 , −2}</span>.</div></div>
+    <div class="warn wn" style="margin-top:8px"><span class="bn">٤</span><div class="wb"> لما <span class="num" dir="ltr">Δ &lt; 0</span> مش معناها إن مفيش دالة، معناها مفيش أصفار <b>حقيقية</b> (المنحنى مش بيقطع محور السينات).</div></div>
+  </div>
+
+  <div class="card">
+    <h2>ملخص الدرس</h2>
+    <div class="note">صفر الدالة: <span class="num" dir="ltr">f(x) = 0</span>. بنحل بالتحليل أو بالقانون العام <span class="num" dir="ltr">x = (−b ± √Δ)/2a</span>. المميز <span class="num" dir="ltr">Δ = b<sup>2</sup> − 4ac</span>: موجب صفرين، صفر واحد، سالب مفيش (<span class="num" dir="ltr">∅</span>).</div>
+  </div>
+
+  <div class="card">
+    <h2>خطة الكورس (الترم الأول كله)</h2>
+    <ul class="plan">
+      <li><span class="u">الوحدة ١: الأعداد والعمليات عليها</span><br><a href="lesson-1.html">قوى القوى</a></li>
+      <li><span class="u">الوحدة ١</span><br><a href="lesson-2.html">المعادلات الأسية</a></li>
+      <li><span class="u">الوحدة ٢: الجبر</span><br><a href="lesson-3.html">الدالة التربيعية</a></li>
+      <li class="now"><span class="u">الوحدة ٢</span><br>مجموعة الأصفار الحقيقية لدوال كثيرات الحدود <span class="tag">دلوقتي</span></li>
+      <li><span class="u">الوحدة ٢</span><br>دوال الكسور الجبرية النسبية</li>
+      <li><span class="u">الوحدة ٢</span><br>المجال المشترك وتساوي دوال الكسور الجبرية النسبية</li>
+      <li><span class="u">الوحدة ٢</span><br>العمليات على الكسور الجبرية النسبية</li>
+      <li><span class="u">الوحدة ٣: الهندسة</span><br>تشابه المضلعات</li>
+      <li><span class="u">الوحدة ٣</span><br>تشابه المثلثات</li>
+      <li><span class="u">الوحدة ٣</span><br>التمدد</li>
+      <li><span class="u">الوحدة ٣</span><br>النسب المثلثية للزاوية الحادة</li>
+      <li><span class="u">الوحدة ٣</span><br>النسب المثلثية لبعض الزوايا الخاصة</li>
+      <li><span class="u">الوحدة ٣</span><br>العلاقة بين ميلي المستقيمين المتوازيين والمتعامدين</li>
+      <li><span class="u">الوحدة ٣</span><br>معادلة الخط المستقيم</li>
+      <li><span class="u">الوحدة ٤: الإحصاء</span><br>مقاييس التشتت</li>
+    </ul>
+  </div>
+</div>
+<script>
+function nxt(id,btn){var b=document.querySelectorAll('#'+id+' .st.hide');if(b.length){b[0].classList.remove('hide');}if(b.length<=1){btn.textContent='خلصت ✓';}}
+function rst(id,btn){document.querySelectorAll('#'+id+' .st').forEach(function(x,i){if(i>0)x.classList.add('hide');});btn.textContent='الخطوة اللي بعدها';}
+
+function fmt(v){var r=Math.round(v*100)/100;return String(r).replace('-','−');}
+function calc(){var a=parseFloat(document.getElementById('ca').value),b=parseFloat(document.getElementById('cb').value),c=parseFloat(document.getElementById('cc').value),o=document.getElementById('cout');
+ if(isNaN(a)||isNaN(b)||isNaN(c)){o.innerHTML='اكتب الأرقام الثلاثة.';return;}
+ if(a===0){o.innerHTML='a لازم ما تبقاش صفر (دي مش دالة تربيعية).';return;}
+ var d=b*b-4*a*c,h='<div>المميز: <span class="num" dir="ltr">Δ = '+fmt(b)+'² − 4×'+fmt(a)+'×'+fmt(c)+' = '+fmt(d)+'</span></div>';
+ if(d>0){var r1=(-b+Math.sqrt(d))/(2*a),r2=(-b-Math.sqrt(d))/(2*a);h+='<div>Δ موجب ← صفرين مختلفين</div><div class="big num" dir="ltr">{ '+fmt(Math.min(r1,r2))+' , '+fmt(Math.max(r1,r2))+' }</div>';}
+ else if(d===0){h+='<div>Δ = صفر ← صفر واحد</div><div class="big num" dir="ltr">{ '+fmt(-b/(2*a))+' }</div>';}
+ else{h+='<div>Δ سالب ← مفيش أصفار حقيقية</div><div class="big num" dir="ltr">∅</div>';}
+ o.innerHTML=h;}
+function rnd(){var a=[1,1,2,-1][Math.floor(Math.random()*4)],b=Math.floor(Math.random()*13)-6,c=Math.floor(Math.random()*13)-6;document.getElementById('ca').value=a;document.getElementById('cb').value=b;document.getElementById('cc').value=c;calc();}
+calc();
+var QS=[
+ {q:'<span class="num" dir="ltr">f(x) = x<sup>2</sup> − 9</span> مجموعة أصفارها؟',o:['{3}','{−3}','{3 , −3}','∅'],c:2,w:'x² = 9 يبقى x = 3 أو x = −3.'},
+ {q:'المميز للدالة <span class="num" dir="ltr">x<sup>2</sup> − 4x + 4</span> يساوي؟',o:['0','8','16','−8'],c:0,w:'Δ = 16 − 16 = 0 (يعني صفر واحد).'},
+ {q:'مجموعة أصفار <span class="num" dir="ltr">f(x) = x<sup>2</sup> + 1</span>؟',o:['∅','{1}','{−1}','{1 , −1}'],c:0,w:'x² = −1 مستحيل في الأعداد الحقيقية، يبقى ∅.'},
+ {q:'مجموعة أصفار <span class="num" dir="ltr">x<sup>2</sup> − 7x + 10</span>؟',o:['{−2 , −5}','{2 , 5}','{1 , 10}','{−2 , 5}'],c:1,w:'(x − 2)(x − 5) = 0 ← 2 أو 5.'},
+ {q:'لو Δ = 0 يبقى عدد الأصفار الحقيقية؟',o:['صفرين مختلفين','صفر واحد','مفيش','تلاتة'],c:1,w:'Δ = 0 ← جذر مكرر واحد.'}
+];
+var done=[],right=0;
+(function(){var host=document.getElementById('quiz');
+QS.forEach(function(item,i){var d=document.createElement('div');d.className='q';
+var opts=item.o.map(function(t,j){return '<button data-i="'+i+'" data-j="'+j+'">'+(/[؀-ۿ]/.test(t)?t:'<bdo dir="ltr">'+t+'</bdo>')+'</button>'}).join('');
+d.innerHTML='<div class="qt">'+(i+1)+') '+item.q+'</div><div class="opts">'+opts+'</div><div class="fb"></div>';host.appendChild(d);});
+host.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+var i=+b.getAttribute('data-i'),j=+b.getAttribute('data-j');if(done[i])return;
+var item=QS[i],box=b.closest('.q'),fb=box.querySelector('.fb');
+if(j===item.c){b.classList.add('ok');done[i]=1;right++;fb.textContent='صح ✓ '+item.w;}
+else{b.classList.add('no');fb.textContent='غلط، جرّب تاني.';}
+document.getElementById('score').textContent='نتيجتك: '+right+' من '+QS.length;});})();
+</script>
+</body>
+</html>
