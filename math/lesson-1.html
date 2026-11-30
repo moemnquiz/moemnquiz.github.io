@@ -92,7 +92,7 @@
       <button class="btn-main" onclick="readIntro()">🔊 اسمع الشرح</button>
       <button class="btn-ghost" onclick="stopVoice()">⏹ وقف الصوت</button>
     </div>
-    <div class="vnote" id="vnote">جهازك مفيهوش صوت عربي متاح، جرّب تفتح الصفحة في Chrome.</div>
+    <div class="vnote" id="vnote">الصوت العربي مش متاح على الجهاز ده — افتح الصفحة في Chrome، أو اسمع الرسالة الصوتية اللي بعتهالك.</div>
   </div>
 
   <div class="card" data-say="في الدرس ده هنتعلم إزاي نتعامل مع القوى. إيه معنى الأساس والأس، وإيه قوانين القوى، وإزاي نستخدمها في حل المسائل. والدرس اسمه قوى القوى، يعني قوة مرفوعة لقوة تانية.">
@@ -244,15 +244,17 @@ function pickVoice(){
   var any=vs.filter(function(v){return /^ar/i.test(v.lang)});
   VOICE=eg[0]||any[0]||null;
   AR=!!VOICE;
-  if(!AR && vs.length) document.getElementById('vnote').style.display='block';
 }
 if('speechSynthesis' in window){
   pickVoice();
   speechSynthesis.onvoiceschanged=function(){pickVoice();};
 }
 function say(text){
-  if(!('speechSynthesis' in window)) {document.getElementById('vnote').style.display='block';return;}
-  if(!AR){document.getElementById('vnote').style.display='block';return;}
+  var note=document.getElementById('vnote');
+  if(!('speechSynthesis' in window) || !AR){
+    note.textContent='الصوت العربي مش متاح على الجهاز ده — افتح الصفحة في Chrome، أو اسمع الرسالة الصوتية اللي بعتهالك.';
+    note.style.display='block'; return;
+  }
   speechSynthesis.cancel();
   var u=new SpeechSynthesisUtterance(text);
   u.voice=VOICE; u.lang=VOICE.lang||'ar-EG'; u.rate=0.95; u.pitch=1;
