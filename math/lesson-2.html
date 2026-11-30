@@ -86,7 +86,7 @@
 <div class="wrap">
   <div class="card top">
     <div class="kicker">الرياضيات • الصف الثالث الإعدادي • الترم الأول</div>
-    <h1>الدرس <span class="num">1-2</span>: المعادلات الأسية</h1>
+    <h1>الدرس <bdo dir="ltr">1-2</bdo>: المعادلات الأسية</h1>
     <div class="sub">الوحدة الأولى: الأعداد والعمليات عليها — المنهج الجديد 2026/2027</div>
   </div>
 
@@ -266,7 +266,7 @@ var done=[], right=0;
   var host=document.getElementById('quiz');
   QS.forEach(function(item,i){
     var d=document.createElement('div'); d.className='q';
-    var opts=item.o.map(function(t,j){return '<button data-i="'+i+'" data-j="'+j+'">'+t+'</button>'}).join('');
+    var opts=item.o.map(function(t,j){return '<button data-i="'+i+'" data-j="'+j+'">'+(/[؀-ۿ]/.test(t)?t:'<bdo dir="ltr">'+t+'</bdo>')+'</button>'}).join('');
     d.innerHTML='<div class="qt">'+(i+1)+') '+item.q+'</div><div class="opts">'+opts+'</div><div class="fb"></div>';
     host.appendChild(d);
   });
