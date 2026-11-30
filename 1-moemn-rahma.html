@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1a1030"><title>moemn rahma</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;height:100%;background:#1a1030;color:#fff;font-family:system-ui,"Segoe UI",Arial,sans-serif;overflow:hidden}
+#app{height:100%;max-width:520px;margin:auto;display:flex;flex-direction:column;position:relative}
+#top{display:flex;align-items:center;gap:8px;padding:8px 10px;background:rgba(0,0,0,.35);font-size:14px;min-height:42px}
+#top .by{flex:1;text-align:center;font-weight:700;color:#ffd23f;font-size:13px}
+.bar{width:90px;height:12px;border-radius:7px;background:#400;overflow:hidden;border:1px solid #fff5}
+.bar i{display:block;height:100%;background:linear-gradient(#ff5e62,#e02030);transition:width .3s}
+#stage{flex:1;display:flex;flex-direction:column;overflow-y:auto;padding:10px}
+#pic{height:34%;min-height:130px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:96px;position:relative;box-shadow:0 6px 20px #0008;overflow:hidden;flex:none}
+#pic span{display:inline-block;animation:bob 1.6s ease-in-out infinite;filter:drop-shadow(0 6px 4px #0006)}
+@keyframes bob{50%{transform:translateY(-10px) scale(1.06)}}
+#txt{margin:12px 2px;font-size:17px;line-height:1.7;white-space:pre-line;animation:fade .4s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+#ch{display:flex;flex-direction:column;gap:9px;margin-top:auto;padding-bottom:6px}
+.btn{border:0;border-radius:14px;padding:13px 10px;font-size:17px;font-weight:700;color:#fff;background:linear-gradient(#6a4df0,#4a2fd0);box-shadow:0 4px 0 #2a1a90}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #2a1a90}
+.btn.dis{opacity:.4}
+.btn.g{background:linear-gradient(#2fc65f,#1d9a45);box-shadow:0 4px 0 #0f6a2c}
+.btn.r{background:linear-gradient(#ff6b6b,#d83a3a);box-shadow:0 4px 0 #8c1f1f}
+.btn.y{background:linear-gradient(#ffd23f,#f0a500);box-shadow:0 4px 0 #a06a00;color:#331}
+.hero{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;color:#fff}
+.hero b{font-size:19px}.hero .em{font-size:44px}
+.battle{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:6px 0}
+.fgt{flex:1;text-align:center;font-size:13px}.fgt .em{font-size:60px;display:block}
+.fgt.hit .em{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.bar.w{width:100%;margin:3px 0}
+#log{font-size:15px;min-height:46px;text-align:center;margin:6px 0;line-height:1.6}
+.title{text-align:center;font-size:28px;font-weight:900;color:#ffd23f;margin:4px 0}
+.small{font-size:13px;opacity:.85;text-align:center}
+</style></head><body>
+<div id="app">
+ <div id="top"><span id="hp">❤️ --</span><div class="bar"><i id="hpb" style="width:100%"></i></div><span class="by">صنع بواسطة مؤمن</span><span id="coins">🪙 0</span><span id="inv">🎒</span></div>
+ <div id="stage"></div>
+</div>
+<script>
+const HEROES=[
+ {id:'fish',n:'زعبولة',e:'🐟',d:'سمكة سريعة وخفيفة الدم',hp:90,pw:14,sp:'رشّة مية',bg:'#1c6dd0'},
+ {id:'nabawia',n:'الحاجة نبوية',e:'👵',d:'جدة جامدة وشبشبها سلاح',hp:100,pw:12,sp:'ضربة الشبشب',bg:'#a24fd0'},
+ {id:'batikha',n:'الشاويش بطيخة',e:'🍉',d:'ظابط تقيل ومعاه صافرة',hp:125,pw:10,sp:'الصافرة العالية',bg:'#2fa84f'}
+];
+const FOES={
+ tomato:{n:'عم طماطم',e:'🍅',hp:55,atk:8},
+ chick:{n:'الفراخ الحراس',e:'🐔',hp:65,atk:8},
+ boss:{n:'الغول أبو بطاطس',e:'👹',hp:120,atk:11}
+};
+const S={
+ start:{e:'🏘️',bg:['#ffb347','#ff6f61'],t:'الصبح في حي الرحمة. النهاردة العيد، والكل مستني كشري الرحمة الكبير. وفجأة... الصحن اختفى! 😱\nوعلى الحيطة ورقة: «أنا الغول أبو بطاطس. خدت الكشري. تعالوا هاتوه لو تقدروا!»\nتروح فين الأول؟',
+  c:[{t:'🐱 اسأل قط الحي',to:'cat'},{t:'🍅 روح السوق',to:'market'},{t:'🚐 اركب الميكروباص',to:'bus'}]},
+ cat:{e:'🐱',bg:['#7f7fd5','#86a8e7'],t:'القط سعد قاعد على الرصيف: «ميو... أنا شفت الغول بيجري ناحية القصر. أقولك الطريق؟ بس الاستشارة بـ 20 جنيه!»',
+  c:[{t:'ادفع 20 جنيه 🪙',to:'gate',cost:20,give:'خريطة',msg:'خدت خريطة القصر!'},{t:'قوله نكتة 😂',to:'gate',give:'خريطة',friend:'cat',msg:'القط ضحك لحد ما وقع، وادّاك الخريطة ببلاش!'},{t:'ارجع ↩️',to:'start'}]},
+ market:{e:'🥬',bg:['#56ab2f','#a8e063'],t:'سوق الخضار زحمة. عم طماطم مجنون وبيرمي الناس بالطماطم وبيزعق: «الطماطم بـ 5 جنيه! والكل يتحرك!»',
+  c:[{t:'حارب عم طماطم ⚔️',battle:'tomato',to:'market_win',lose:'lose'},{t:'اشتري ملح بـ 10 🪙',to:'market',cost:10,give:'ملح',nohas:'ملح',msg:'اشتريت كيس ملح. يمكن يتفيد!'},{t:'ارجع ↩️',to:'start'}]},
+ market_win:{e:'🏆',bg:['#f7971e','#ffd200'],t:'عم طماطم استسلم وبيعيط: «خد اللي تحبه بس بلاش تضربني تاني!» وادّاك 40 جنيه وشبشب سحري. ده بيزوّد قوة ضربتك!',
+  c:[{t:'كمّل ➡️',to:'start',coins:40,give:'شبشب سحري',heal:15}]},
+ bus:{e:'🚐',bg:['#00b4db','#0083b0'],t:'السواق بيزعق: «على فين يا باشا؟ قصر الغول؟ ده مشوار! هات 10 جنيه... أو غنّيلي!»',
+  c:[{t:'ادفع 10 🪙',to:'gate',cost:10,msg:'وصلت قدام القصر!'},{t:'غنّي له 🎤',to:'bus_sing'},{t:'قوله لف في الدايرة 🔄',to:'end_bus'}]},
+ bus_sing:{e:'🎤',bg:['#ee0979','#ff6a00'],t:'غنيت بصوت عالي والسواق اتحمس وفتح الكاسيت! وصلك ببلاش وادّاك 10 جنيه بقشيش عشان صوتك الجميل. 😄',
+  c:[{t:'انزل قدام القصر ➡️',to:'gate',coins:10}]},
+ gate:{e:'🏰',bg:['#434343','#6b6b6b'],t:'وصلت قصر البطاطس. قدام البوابة 3 فراخ حراس: «كاك كاك! ممنوع الدخول!»',
+  c:[{t:'حارب الفراخ ⚔️',battle:'chick',to:'riddle',lose:'lose'},{t:'ادخل من الباب الخلفي 🗺️',to:'riddle',req:'خريطة'},{t:'اتنكر في فرخة 🐔',to:'disguise'}]},
+ disguise:{e:'🐔',bg:['#f2994a','#f2c94c'],t:'لبست ريش وقلت «كاك كاك». الفراخ صدقت... إلا واحدة نقرتك في دماغك وانت داخل! آخ! (-10 صحة)',
+  c:[{t:'كمّل ➡️',to:'riddle',hurt:10}]},
+ riddle:{e:'🚪',bg:['#232526','#414345'],t:'باب القصر بيتكلم: «لو عرفت اللغز أفتحلك: إيه اللي كل ما تاخد منه يكبر؟»',
+  c:[{t:'الحفرة 🕳️',to:'hall',msg:'الباب اتفتح! إجابة صح 👏'},{t:'الكشري 🍚',to:'wrong'},{t:'الفلوس 💵',to:'wrong'}]},
+ wrong:{e:'💥',bg:['#cb2d3e','#ef473a'],t:'غلط! الباب رمالك طبق بطاطس ساخن على راسك! 🍟 (-15 صحة) بس بعدها فتح بالغلط من الضحك.',
+  c:[{t:'ادخل ➡️',to:'hall',hurt:15}]},
+ hall:{e:'🍟',bg:['#ff9966','#ff5e62'],t:'القاعة الكبيرة كلها بطاطس. على الترابيزة طبق بطاطس بيريّح الأعصاب، وفي ركن كنبة مريحة جداً... والغول في الأوضة اللي جوه.',
+  c:[{t:'كُل البطاطس 😋 (+30 صحة)',to:'boss_pre',heal:30},{t:'اتجه للغول على طول 😠',to:'boss_pre'},{t:'نام شوية على الكنبة 😴',to:'end_sleep'}]},
+ boss_pre:{e:'👹',bg:['#41295a','#2f0743'],t:'الغول أبو بطاطس قاعد على كرسي كبير وصحن الكشري قدامه. «ها ها ها! جاي ليه يا صغير؟»\nتعمل إيه؟',
+  c:[{t:'حارب الغول ⚔️',battle:'boss',to:'boss_win',lose:'lose'},{t:'رشّ عليه الملح 🧂',to:'end_trick',req:'ملح'},{t:'اتكلم معاه بهدوء 💬',to:'talk'}]},
+ talk:{e:'🥺',bg:['#614385','#516395'],t:'الغول سكت شوية وبعدين قال بصوت واطي: «محدش بيعزمني على الكشري أبداً... كلهم بيخافوا مني.»',
+  c:[{t:'اعزمه على الكشري 🍚',to:'end_friends'},{t:'اضحك عليه 😂',to:'boss_pre_angry'}]},
+ boss_pre_angry:{e:'😡',bg:['#8e0e00','#1f1c18'],t:'الغول اتغاظ: «بتضحك عليّا؟! يلا نتحارب!»',
+  c:[{t:'حارب ⚔️',battle:'boss',to:'boss_win',lose:'lose'}]},
+ boss_win:{e:'🥱',bg:['#f7971e','#ffd200'],t:'الغول وقع على الأرض ودايخ. بص لك بعيون كبيرة وقال: «ارحمني... أنا بس كنت جعان!»',
+  c:[{t:'ارحمه 🤝',to:'end_mercy'},{t:'خد الكشري وامشي 🍚',to:'end_hero'},{t:'اتكلم على سلامته 😈',to:'end_chips'}]},
+ end_hero:{end:1,e:'🏆',bg:['#f7971e','#ffd200'],title:'البطل',t:'رجعت الكشري للحي والكل صقف لك! اتعملت لك تمثال من الكشري في الميدان. 🍚👏'},
+ end_mercy:{end:1,e:'💖',bg:['#ff758c','#ff7eb3'],title:'الرحمة',t:'رحمت الغول، وهو من الفرحة فتح محل كشري للحي كله ببلاش. بقى أحسن طباخ في الرحمة! ده الختام الأجمل. 💖'},
+ end_friends:{end:1,e:'🎉',bg:['#00c6ff','#0072ff'],title:'العزومة',t:'عزمت الغول على الكشري وقعد معاكم في العيد. الكل رقص والقط سعد عزف على الطبلة. أحلى عيد في الحي! 🎉'},
+ end_trick:{end:1,e:'🧂',bg:['#8e9eab','#eef2f3'],title:'الحيلة',t:'رشيت الملح في الكشري بتاعه فشرب كل مية القصر وجري على النهر! خدت الكشري وجريت. ذكي جداً! 🧠'},
+ end_sleep:{end:1,e:'😴',bg:['#4b6cb7','#182848'],title:'الكسلان',t:'نمت على الكنبة... وصحيت على صوت الغول بيقول «شكراً على الكشري، كان لذيذ!» ضيعت العيد كله. 😅'},
+ end_bus:{end:1,e:'🔄',bg:['#134e5e','#71b280'],title:'الدايرة',t:'السواق لف بيك في الدايرة 3 ساعات وبعدها قال: «معلش يا باشا، أنا نسيت أنا رايح فين!» وفضلتوا تلفوا لحد آخر النهار. 🚐'},
+ end_chips:{end:1,e:'🍟',bg:['#f2994a','#f2c94c'],title:'شيبسي',t:'اتكلمت على الغول فبقى شيبسي في كيس. الحي كله أكله مع الكشري! بس ضميرك وجعك شوية. 😬'},
+ lose:{end:1,e:'😵',bg:['#232526','#414345'],title:'الهزيمة',t:'صحتك خلصت واتحولت لبطاطس مقلية! 🍟 بس متقلقش، ابدأ من جديد.'}
+};
+const $=id=>document.getElementById(id);
+let G=null, endings=[];
+try{endings=JSON.parse(localStorage.getItem('mr_end')||'[]')}catch(e){}
+const ENDKEYS=Object.keys(S).filter(k=>S[k].end);
+function setBG(el,c){el.style.background='linear-gradient(160deg,'+c[0]+','+c[1]+')'}
+function hud(){
+  if(!G){$('hp').textContent='❤️ --';$('hpb').style.width='100%';$('coins').textContent='🪙 0';$('inv').textContent='🎒';return}
+  $('hp').textContent='❤️ '+Math.max(0,G.hp);$('hpb').style.width=Math.max(0,G.hp/G.max*100)+'%';
+  $('coins').textContent='🪙 '+G.coins;$('inv').textContent='🎒 '+G.items.length;
+}
+function menu(){
+  G=null;hud();
+  const st=$('stage');
+  st.innerHTML='<div id="pic" style="font-size:80px"><span>🍚👹🐟</span></div><div class="title">moemn rahma</div><div class="small">قصة مضحكة باختياراتك. كل اختيار بيودّيك لنهاية مختلفة!<br>النهايات اللي فتحتها: '+endings.length+' / '+ENDKEYS.length+'</div><div id="ch"></div>';
+  setBG($('pic'),['#6a11cb','#2575fc']);
+  const ch=$('ch');
+  const b=document.createElement('button');b.className='btn y';b.textContent='▶ ابدأ اللعب';b.onclick=pick;ch.appendChild(b);
+}
+function pick(){
+  const st=$('stage');
+  st.innerHTML='<div class="title">اختار شخصيتك</div><div id="ch"></div>';
+  const ch=$('ch');
+  HEROES.forEach(h=>{
+    const d=document.createElement('button');d.className='hero btn';d.style.background=h.bg;d.style.textAlign='right';
+    d.innerHTML='<span class="em">'+h.e+'</span><span><b>'+h.n+'</b><br><small>'+h.d+'<br>❤️ '+h.hp+' · ⚔️ '+h.pw+' · ✨ '+h.sp+'</small></span>';
+    d.onclick=()=>{G={h:h,hp:h.hp,max:h.hp,coins:30,items:[],friend:{}};go('start')};
+    ch.appendChild(d);
+  });
+}
+function has(i){return G.items.indexOf(i)>=0}
+function go(id,note){
+  const s=S[id];const st=$('stage');hud();
+  st.innerHTML='<div id="pic"><span>'+s.e+'</span></div>'+(s.end?'<div class="title">النهاية: '+s.title+'</div>':'')+'<div id="txt"></div><div id="ch"></div>';
+  setBG($('pic'),s.bg);
+  $('txt').textContent=(note?note+'\n\n':'')+s.t;
+  const ch=$('ch');
+  if(s.end){
+    if(endings.indexOf(id)<0){endings.push(id);try{localStorage.setItem('mr_end',JSON.stringify(endings))}catch(e){}}
+    const n=document.createElement('div');n.className='small';n.textContent='النهايات اللي فتحتها: '+endings.length+' / '+ENDKEYS.length;ch.appendChild(n);
+    const b=document.createElement('button');b.className='btn y';b.textContent='🔁 العب تاني';b.onclick=menu;ch.appendChild(b);
+    return;
+  }
+  s.c.forEach(c=>{
+    if(c.nohas&&has(c.nohas))return;
+    const b=document.createElement('button');b.className='btn';b.textContent=c.t;
+    let why='';
+    if(c.cost&&G.coins<c.cost)why='معندكش فلوس كفاية';
+    if(c.req&&!has(c.req))why='محتاج: '+c.req;
+    if(why){b.classList.add('dis');b.textContent=c.t+' ('+why+')';b.onclick=()=>{b.textContent='🔒 '+why}}
+    else b.onclick=()=>choose(c);
+    ch.appendChild(b);
+  });
+}
+function choose(c){
+  let note='';
+  if(c.cost)G.coins-=c.cost;
+  if(c.coins)G.coins+=c.coins;
+  if(c.give&&!has(c.give)){G.items.push(c.give)}
+  if(c.friend)G.friend[c.friend]=1;
+  if(c.hurt)G.hp-=c.hurt;
+  if(c.heal)G.hp=Math.min(G.max,G.hp+c.heal);
+  if(c.msg)note=c.msg;
+  hud();
+  if(G.hp<=0){go('lose');return}
+  if(c.battle){fight(c.battle,c.to,c.lose,note);return}
+  go(c.to,note);
+}
+function fight(fid,win,lose,note){
+  const f=Object.assign({},FOES[fid]);const mx=f.hp;
+  let def=false,cd=0,busy=false;
+  const bonus=has('شبشب سحري')?5:0;
+  const st=$('stage');
+  st.innerHTML='<div class="title">معركة!</div><div class="battle"><div class="fgt" id="me"><span class="em">'+G.h.e+'</span>'+G.h.n+'<div class="bar w"><i id="mb" style="width:100%"></i></div></div><div style="font-size:30px">⚔️</div><div class="fgt" id="en"><span class="em">'+f.e+'</span>'+f.n+'<div class="bar w"><i id="eb" style="width:100%"></i></div></div></div><div id="log">'+(note||'اختار حركتك')+'</div><div id="ch"></div>';
+  const ch=$('ch');
+  const bA=mk('⚔️ ضربة','',()=>act('a')),bD=mk('🛡️ دفاع (+صحة)','g',()=>act('d')),bS=mk('✨ '+G.h.sp,'y',()=>act('s'));
+  [bA,bD,bS].forEach(b=>ch.appendChild(b));
+  function mk(t,c,fn){const b=document.createElement('button');b.className='btn '+c;b.textContent=t;b.onclick=()=>{if(!busy)fn()};return b}
+  function upd(){hud();$('mb').style.width=Math.max(0,G.hp/G.max*100)+'%';$('eb').style.width=Math.max(0,f.hp/mx*100)+'%';
+    bS.textContent=cd>0?'✨ '+G.h.sp+' ('+cd+')':'✨ '+G.h.sp;bS.classList.toggle('dis',cd>0)}
+  function act(a){
+    let msg='';
+    if(a=='s'&&cd>0)return;
+    busy=true;
+    if(a=='a'){const d=G.h.pw+bonus+Math.floor(Math.random()*7);f.hp-=d;msg='ضربت '+f.n+' بـ '+d+'!';def=false}
+    else if(a=='s'){const d=Math.round((G.h.pw+bonus)*2.3)+Math.floor(Math.random()*5);f.hp-=d;msg='✨ '+G.h.sp+'! ضربة قوية '+d+'!';cd=3;def=false}
+    else{def=true;const h=6;G.hp=Math.min(G.max,G.hp+h);msg='اتحميت وخدت +'+h+' صحة.'}
+    if(cd>0&&a!='s')cd--;
+    $('en').classList.add('hit');setTimeout(()=>$('en').classList.remove('hit'),320);
+    upd();
+    if(f.hp<=0){$('log').textContent=msg+'\nكسبت المعركة! 🎉';G.hp=Math.min(G.max,G.hp+10);hud();setTimeout(()=>go(win),1100);return}
+    setTimeout(()=>{
+      let d=f.atk+Math.floor(Math.random()*5);if(def)d=Math.ceil(d/2);
+      G.hp-=d;msg+='\n'+f.n+' ضربك '+d+(def?' (قلّلت الضرر)':'')+'!';
+      $('me').classList.add('hit');setTimeout(()=>$('me').classList.remove('hit'),320);
+      $('log').textContent=msg;upd();
+      if(G.hp<=0){setTimeout(()=>go(lose),1100);return}
+      busy=false;
+    },450);
+    $('log').textContent=msg;
+  }
+  upd();
+}
+menu();
+</script></body></html>
