@@ -1,0 +1,29 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>moemn catch</title>
+<style>html,body{margin:0;height:100%;background:#1a1033;overflow:hidden;touch-action:none;font-family:sans-serif;color:#fff}
+#c{display:block;width:100%;height:100%}
+#ui{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:8px 14px;font-size:20px;font-weight:bold;pointer-events:none}
+#m{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#1a1033ee;text-align:center;gap:10px}
+button{font-size:24px;padding:12px 36px;border:0;border-radius:14px;background:#ffc93c;color:#222;font-weight:bold}
+small{opacity:.7}</style></head><body>
+<canvas id="c"></canvas><div id="ui"><span id="s">النقاط: 0</span><span id="l">❤️❤️❤️</span></div>
+<div id="m"><h1 style="color:#ffc93c;margin:0">moemn catch</h1><div>اسحب صباعك يمين وشمال والقط 🍎 وخلي بالك من 💣</div><button id="b">ابدأ اللعب ▶</button><small>صنع بواسطة مؤمن</small></div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');let W,H;
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+let px,items,sc,lv,run,sp,t,best=+localStorage.mc||0;
+function tx(e){px=(e.touches?e.touches[0].clientX:e.clientX)}
+['touchstart','touchmove','mousemove'].forEach(n=>addEventListener(n,tx,{passive:true}));
+function start(){px=W/2;items=[];sc=0;lv=3;sp=3;t=0;run=1;m.style.display='none';hud()}
+function hud(){s.textContent='النقاط: '+sc+' | أفضل: '+best;l.textContent='❤️'.repeat(Math.max(lv,0))}
+b.onclick=start;
+function end(){run=0;best=Math.max(best,sc);localStorage.mc=best;m.style.display='flex';m.querySelector('div').textContent='خلصت! نقاطك: '+sc+' | أفضل نتيجة: '+best;b.textContent='العب تاني ▶'}
+function loop(){x.clearRect(0,0,W,H);x.font='36px serif';x.textAlign='center';
+if(run){t++;if(t%Math.max(18,45-sc))0;if(t%Math.max(16,42-sc)==0)items.push({x:30+Math.random()*(W-60),y:-30,b:Math.random()<.3});
+sp=3+sc/6;const py=H-70;
+for(const i of items){i.y+=sp;if(!i.dead&&i.y>py-25&&i.y<py+25&&Math.abs(i.x-px)<40){i.dead=1;if(i.b){lv--;if(navigator.vibrate)navigator.vibrate(80)}else sc++;hud();if(lv<=0)end()}
+else if(i.y>H+30){i.dead=1;if(!i.b){lv--;hud();if(lv<=0)end()}}}
+items=items.filter(i=>!i.dead)}
+if(items)for(const i of items)x.fillText(i.b?'💣':'🍎',i.x,i.y);
+if(px)x.fillText('🧺',px,H-40);
+requestAnimationFrame(loop)}loop();
+</script></body></html>
