@@ -298,7 +298,7 @@ function buildQuiz(){
   var host=document.getElementById('quiz'); host.innerHTML='';
   QS.forEach(function(item,i){
     var d=document.createElement('div'); d.className='q';
-    var opts=item.o.map(function(t,j){return '<button data-i="'+i+'" data-j="'+j+'">'+t+'</button>'}).join('');
+    var opts=item.o.map(function(t,j){return '<button data-i="'+i+'" data-j="'+j+'">'+(/[\u0600-\u06FF]/.test(t)?t:'<bdo dir="ltr">'+t+'</bdo>')+'</button>'}).join('');
     d.innerHTML='<div class="qt">'+(i+1)+') '+item.q+'</div><div class="opts">'+opts+'</div><div class="fb"></div>';
     host.appendChild(d);
   });
