@@ -80,6 +80,17 @@
   .aud.hidden{display:none}
   canvas{width:100%;max-width:420px;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;display:block;margin:8px auto}
   input[type=range]{width:100%}
+
+  .bn{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;font-weight:800;font-size:20px;flex:0 0 auto;margin-inline-end:8px;vertical-align:middle;padding:0 6px}
+  .bn.sm{min-width:24px;height:24px;font-size:14px;border-radius:7px;margin-inline-end:6px}
+  .law .n{flex:0 0 38px;height:38px;border-radius:11px;background:var(--brand);color:#fff;font-size:21px;font-weight:800;margin-top:2px}
+  .warn.wn{display:flex;gap:6px;align-items:flex-start}
+  .warn.wn .bn{background:#c0392b}
+  .warn.wn .wb{flex:1;min-width:0}
+  .acard{background:#fff7e6;border:1.5px solid #f3d9a4;border-radius:14px;padding:10px 12px;margin:10px 0}
+  .acard .at{font-size:16px;line-height:1.7;margin-bottom:4px}
+  .acard .at small{display:block;color:var(--muted);font-size:13.5px}
+  .acard .aud{margin:4px 0 0}
 </style>
 </head>
 <body>
@@ -92,7 +103,6 @@
 
   <div class="card">
     <h2>هنعمل إيه في الدرس؟</h2>
-    <audio class="aud" controls preload="none" src="audio/1-2-1-a.mp3" onerror="this.classList.add('hidden')"></audio>
     <p>١) نعرف الدالة التربيعية وشكل منحناها (القطع المكافئ).</p>
     <p>٢) نحدد اتجاه الفتحة، ونجيب رأس المنحنى ومحور التماثل.</p>
     <p>٣) نرسم المنحنى، ونوجد القيمة العظمى أو الصغرى، ونلعب في رسم تفاعلي.</p>
@@ -100,6 +110,7 @@
 
   <div class="card">
     <h2>١) يعني إيه دالة تربيعية؟</h2>
+    <div class="acard"><div class="at"><span class="bn sm">١</span><b>المقطع الصوتي ١</b> — التعريف + أهم ٦ حاجات في المنحنى<small>القسم ١ والقسم ٢ (النقاط ١ إلى ٦)</small></div><audio class="aud" controls preload="none" src="audio/1-2-1-a.mp3" onerror="this.classList.add('hidden')"></audio></div>
     <div class="formula"><span class="num" dir="ltr">f(x) = ax<sup>2</sup> + bx + c</span></div>
     <p>حيث <b>a, b, c</b> أعداد حقيقية و <b>a ≠ 0</b> (لو a = 0 تبقى دالة خطية مش تربيعية).</p>
     <p>منحناها اسمه <b>قطع مكافئ</b> وله شكل حرف U.</p>
@@ -117,19 +128,19 @@
   </div>
 
   <div class="card">
-    <audio class="aud" controls preload="none" src="audio/2-2-1-b.mp3" onerror="this.classList.add('hidden')"></audio>
     <h2>٣) أمثلة محلولة</h2>
-    <h3>مثال ١: <span class="num" dir="ltr">f(x) = x<sup>2</sup> − 4x + 3</span></h3>
+    <div class="acard"><div class="at"><span class="bn sm">٢</span><b>المقطع الصوتي ٢</b> — الأمثلة ١ و٢ و٣<small>القسم ٣</small></div><audio class="aud" controls preload="none" src="audio/2-2-1-b.mp3" onerror="this.classList.add('hidden')"></audio></div>
+    <h3><span class="bn">١</span>مثال ١: <span class="num" dir="ltr">f(x) = x<sup>2</sup> − 4x + 3</span></h3>
     <div class="steps" id="s1"><div class="st"><span class="lbl">المعطيات</span>a = 1 ، b = −4 ، c = 3. بما إن <span class="num" dir="ltr">a &gt; 0</span> الفتحة لفوق.</div><div class="st hide"><span class="lbl">محور التماثل</span><span class="num" dir="ltr">x = −(−4) / (2×1) = 2</span></div><div class="st hide"><span class="lbl">الرأس</span>نعوّض x = 2: <span class="num" dir="ltr">f(2) = 4 − 8 + 3 = −1</span> ← الرأس <span class="num" dir="ltr">(2, −1)</span> وهي القيمة الصغرى.</div><div class="st hide"><span class="lbl">التقاطع مع الصادات</span><span class="num" dir="ltr">(0, 3)</span></div><div class="st hide"><span class="lbl">الأصفار</span><span class="num" dir="ltr">x<sup>2</sup> − 4x + 3 = (x − 1)(x − 3) = 0</span> ← <span class="num" dir="ltr">x = 1</span> أو <span class="num" dir="ltr">x = 3</span></div></div><div class="row"><button class="btn-main" onclick="nxt('s1',this)">الخطوة اللي بعدها</button><button onclick="rst('s1',this.previousElementSibling)">من الأول</button></div>
-    <h3>مثال ٢: <span class="num" dir="ltr">f(x) = −x<sup>2</sup> + 2x + 3</span></h3>
+    <h3><span class="bn">٢</span>مثال ٢: <span class="num" dir="ltr">f(x) = −x<sup>2</sup> + 2x + 3</span></h3>
     <div class="steps" id="s2"><div class="st"><span class="lbl">المعطيات</span>a = −1 ، b = 2 ، c = 3. بما إن <span class="num" dir="ltr">a &lt; 0</span> الفتحة لتحت.</div><div class="st hide"><span class="lbl">محور التماثل</span><span class="num" dir="ltr">x = −2 / (2×(−1)) = 1</span></div><div class="st hide"><span class="lbl">الرأس</span><span class="num" dir="ltr">f(1) = −1 + 2 + 3 = 4</span> ← الرأس <span class="num" dir="ltr">(1, 4)</span> وهي القيمة العظمى = 4.</div><div class="st hide"><span class="lbl">الأصفار</span><span class="num" dir="ltr">−x<sup>2</sup> + 2x + 3 = 0</span> ← نضرب في −1: <span class="num" dir="ltr">x<sup>2</sup> − 2x − 3 = 0</span> ← <span class="num" dir="ltr">(x − 3)(x + 1) = 0</span> ← <span class="num" dir="ltr">x = 3</span> أو <span class="num" dir="ltr">x = −1</span></div></div><div class="row"><button class="btn-main" onclick="nxt('s2',this)">الخطوة اللي بعدها</button><button onclick="rst('s2',this.previousElementSibling)">من الأول</button></div>
-    <h3>مثال ٣: نكمل المربع</h3>
+    <h3><span class="bn">٣</span>مثال ٣: نكمل المربع</h3>
     <div class="steps" id="s3"><div class="st"><span class="lbl">المطلوب</span>اكتب <span class="num" dir="ltr">f(x) = x<sup>2</sup> + 6x + 5</span> على الصورة القياسية.</div><div class="st hide"><span class="lbl">نص معامل x</span>6 ÷ 2 = 3 ، ومربعه 9.</div><div class="st hide"><span class="lbl">نضيف ونطرح 9</span><span class="num" dir="ltr">x<sup>2</sup> + 6x + 9 − 9 + 5 = (x + 3)<sup>2</sup> − 4</span></div><div class="st hide"><span class="lbl">النتيجة</span>الرأس <span class="num" dir="ltr">(−3, −4)</span> ، يعني h = −3 و k = −4.</div></div><div class="row"><button class="btn-main" onclick="nxt('s3',this)">الخطوة اللي بعدها</button><button onclick="rst('s3',this.previousElementSibling)">من الأول</button></div>
   </div>
 
   <div class="card">
-    <audio class="aud" controls preload="none" src="audio/3-2-1-c.mp3" onerror="this.classList.add('hidden')"></audio>
     <h2>٤) ارسم بنفسك</h2>
+    <div class="acard"><div class="at"><span class="bn sm">٣</span><b>المقطع الصوتي ٣</b> — الرسم التفاعلي<small>القسم ٤</small></div><audio class="aud" controls preload="none" src="audio/3-2-1-c.mp3" onerror="this.classList.add('hidden')"></audio></div>
     <div class="tool">
       <canvas id="cv" width="420" height="320"></canvas>
       <div class="row"><label><span class="num" dir="ltr">a = <b id="va">1</b></span></label><input type="range" id="ra" min="-3" max="3" step="0.5" value="1" oninput="draw()"></div>
@@ -140,18 +151,18 @@
   </div>
 
   <div class="card">
-    <audio class="aud" controls preload="none" src="audio/4-2-1-d.mp3" onerror="this.classList.add('hidden')"></audio>
     <h2>٥) تدريب سريع (٥ أسئلة)</h2>
+    <div class="acard"><div class="at"><span class="bn sm">٤</span><b>المقطع الصوتي ٤</b> — التدريب + الأخطاء الشائعة + الملخص<small>القسم ٥ والقسم ٦ والملخص</small></div><audio class="aud" controls preload="none" src="audio/4-2-1-d.mp3" onerror="this.classList.add('hidden')"></audio></div>
     <div id="quiz"></div>
     <div class="out" id="score"></div>
   </div>
 
   <div class="card">
     <h2>٦) أخطاء شائعة</h2>
-    <div class="warn"><b>١)</b> محور التماثل <span class="num" dir="ltr">x = −b / 2a</span> فيه علامة ناقص. لو b سالب بتبقى الإجابة موجبة.</div>
-    <div class="warn" style="margin-top:8px"><b>٢)</b> الإحداثي الصادي للرأس بنجيبه بالتعويض في الدالة، مش بنفس القانون.</div>
-    <div class="warn" style="margin-top:8px"><b>٣)</b> <span class="num" dir="ltr">(x − h)<sup>2</sup></span> الرأس عند <span class="num" dir="ltr">+h</span> مش <span class="num" dir="ltr">−h</span>. يعني <span class="num" dir="ltr">(x + 3)<sup>2</sup></span> رأسها عند <span class="num" dir="ltr">−3</span>.</div>
-    <div class="warn" style="margin-top:8px"><b>٤)</b> لو a سالب، الرأس قيمة عظمى مش صغرى.</div>
+    <div class="warn wn"><span class="bn">١</span><div class="wb"> محور التماثل <span class="num" dir="ltr">x = −b / 2a</span> فيه علامة ناقص. لو b سالب بتبقى الإجابة موجبة.</div></div>
+    <div class="warn wn" style="margin-top:8px"><span class="bn">٢</span><div class="wb"> الإحداثي الصادي للرأس بنجيبه بالتعويض في الدالة، مش بنفس القانون.</div></div>
+    <div class="warn wn" style="margin-top:8px"><span class="bn">٣</span><div class="wb"> <span class="num" dir="ltr">(x − h)<sup>2</sup></span> الرأس عند <span class="num" dir="ltr">+h</span> مش <span class="num" dir="ltr">−h</span>. يعني <span class="num" dir="ltr">(x + 3)<sup>2</sup></span> رأسها عند <span class="num" dir="ltr">−3</span>.</div></div>
+    <div class="warn wn" style="margin-top:8px"><span class="bn">٤</span><div class="wb"> لو a سالب، الرأس قيمة عظمى مش صغرى.</div></div>
   </div>
 
   <div class="card">
