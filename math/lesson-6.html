@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس 4 من الوحدة 2: المجال المشترك وتساوي الدوال — رياضيات 3 إعدادي</title>
+<style>
+  :root{
+    --ink:#15213b; --muted:#5b6b8c; --line:#dfe5f2;
+    --brand:#2a3f7e; --brand2:#3f5fb0;
+    --gold:#f5a524; --gold-bg:#fff8e6;
+    --green:#1f8a4c; --green-bg:#e9f7ee;
+    --red:#c0392b; --red-bg:#fdecea;
+    --bg:#eef2fa; --card:#ffffff;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI","Tahoma",system-ui,-apple-system,"Noto Naskh Arabic",sans-serif;
+    font-size:17px; line-height:1.85; padding:14px 12px 40px;
+  }
+  .wrap{max-width:680px;margin:0 auto}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 18px;margin:0 0 14px;box-shadow:0 2px 10px rgba(20,35,80,.05)}
+  h1{font-size:23px;line-height:1.5;margin:6px 0 6px}
+  h2{font-size:19px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+  h3{font-size:17px;margin:14px 0 6px}
+  p{margin:8px 0}
+  .top{background:linear-gradient(160deg,#2a3f7e,#3f5fb0);color:#fff;border:none}
+  .top .kicker{font-size:13px;opacity:.9;letter-spacing:.2px}
+  .top h1{color:#fff;margin-top:8px}
+  .top .sub{font-size:14px;opacity:.92;margin-top:4px}
+  .badge{display:inline-block;background:var(--gold);color:#3a2a00;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-inline-start:6px;vertical-align:middle}
+  .voicebar{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  button{font-family:inherit;font-size:15px;cursor:pointer;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 14px}
+  button:active{transform:scale(.98)}
+  .btn-main{background:var(--gold);border-color:var(--gold);color:#3a2a00;font-weight:700}
+  .btn-ghost{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.45);color:#fff}
+  .spk{background:#eef2fa;border:1px solid var(--line);border-radius:10px;padding:2px 9px;font-size:14px;margin-inline-start:6px}
+  .num{font-family:"Cambria","Georgia",serif;font-weight:700;letter-spacing:.5px;white-space:nowrap;direction:ltr;display:inline-block;unicode-bidi:isolate}
+  .formula{background:var(--gold-bg);border:1px solid #f3d9a4;border-radius:14px;padding:12px;margin:10px 0;text-align:center;font-size:20px}
+  .law{display:flex;gap:10px;align-items:flex-start;border-bottom:1px dashed var(--line);padding:11px 0}
+  .law:last-child{border-bottom:none}
+  .law .n{flex:0 0 26px;height:26px;border-radius:8px;background:#eef2fa;color:var(--brand);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:4px}
+  .law .body{flex:1;min-width:0}
+  .law .rule{font-size:19px}
+  .law .why{color:var(--muted);font-size:14.5px}
+  .law .ex{font-size:15px;color:var(--brand)}
+  .note{background:var(--green-bg);border:1px solid #bfe6cd;border-radius:12px;padding:10px 12px;font-size:15.5px}
+  .warn{background:var(--red-bg);border:1px solid #f3c3bd;border-radius:12px;padding:10px 12px;font-size:15.5px}
+  .steps .st{background:#f7f9fe;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:16px}
+  .steps .st.hide{display:none}
+  .steps .st .lbl{color:var(--muted);font-size:13px;display:block}
+  .tool{background:#f7f9fe;border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .tabs button{font-size:14px;padding:7px 12px}
+  .tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+  .row label{font-size:14.5px;color:var(--muted)}
+  .row input[type=number]{width:74px;font-size:17px;padding:7px;border:1px solid var(--line);border-radius:10px;text-align:center;font-family:inherit}
+  .out{margin-top:10px;font-size:17px;min-height:28px}
+  .out .big{font-size:21px}
+  .q{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:#fff}
+  .q .qt{font-size:17px;margin-bottom:8px}
+  .opts{display:flex;flex-direction:column;gap:8px}
+  .opts button{text-align:right;font-size:16.5px;padding:10px 12px}
+  .opts button.ok{background:var(--green-bg);border-color:var(--green);color:#14603a;font-weight:700}
+  .opts button.no{background:var(--red-bg);border-color:var(--red);color:#8e2418}
+  .fb{font-size:15px;margin-top:8px;color:var(--muted)}
+  ul.plan{list-style:none;padding:0;margin:8px 0}
+  ul.plan li{padding:7px 0;border-bottom:1px dashed var(--line);font-size:15.5px}
+  ul.plan li:last-child{border-bottom:none}
+  ul.plan li .u{color:var(--muted);font-size:13px}
+  ul.plan li.now{background:var(--gold-bg);border-radius:10px;padding-inline:8px}
+  .tag{font-size:12px;background:var(--brand);color:#fff;border-radius:999px;padding:2px 8px;margin-inline-start:6px}
+  .foot{text-align:center;color:var(--muted);font-size:14px;margin-top:18px}
+  .vnote{display:none;font-size:13.5px;color:#8e2418;background:var(--red-bg);border-radius:10px;padding:8px 10px;margin-top:8px}
+  @media(min-width:720px){ body{font-size:18px;padding:24px} h1{font-size:27px} }
+  .aud{width:100%;margin:6px 0 10px;height:40px}
+  .aud.hidden{display:none}
+  canvas{width:100%;max-width:420px;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;display:block;margin:8px auto}
+  input[type=range]{width:100%}
+
+  .bn{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;font-weight:800;font-size:20px;flex:0 0 auto;margin-inline-end:8px;vertical-align:middle;padding:0 6px}
+  .bn.sm{min-width:24px;height:24px;font-size:14px;border-radius:7px;margin-inline-end:6px}
+  .law .n{flex:0 0 38px;height:38px;border-radius:11px;background:var(--brand);color:#fff;font-size:21px;font-weight:800;margin-top:2px}
+  .warn.wn{display:flex;gap:6px;align-items:flex-start}
+  .warn.wn .bn{background:#c0392b}
+  .warn.wn .wb{flex:1;min-width:0}
+  .acard{background:#fff7e6;border:1.5px solid #f3d9a4;border-radius:14px;padding:10px 12px;margin:10px 0}
+  .acard .at{font-size:16px;line-height:1.7;margin-bottom:4px}
+  .acard .at small{display:block;color:var(--muted);font-size:13.5px}
+  .acard .aud{margin:4px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card top">
+    <div class="kicker">الرياضيات • الصف الثالث الإعدادي • الترم الأول</div>
+    <h1>الدرس 4 من الوحدة 2: المجال المشترك وتساوي الدوال</h1>
+    <div class="sub">الوحدة الثانية: الجبر — المنهج الجديد 2026/2027</div>
+  </div>
+
+  <div class="card">
+    <h2>هنعمل إيه في الدرس؟</h2>
+    <p>١) نعرف المجال المشترك لدالتين.</p>
+    <p>٢) نعرف إمتى دالتين يبقوا متساويتين.</p>
+    <p>٣) نحل أمثلة ونجرب حاسبة المجال المشترك.</p>
+  </div>
+
+  <div class="card">
+    <h2>١) المجال المشترك وتساوي دالتين</h2>
+    <div class="acard"><div class="at"><span class="bn sm">١</span><b>المقطع الصوتي ١</b> — المجال المشترك + شروط تساوي الدوال<small>القسم ١ والقسم ٢ (النقاط ١ إلى ٤)</small></div><audio class="aud" controls preload="none" src="audio/1-2-4-a.mp3" onerror="this.classList.add('hidden')"></audio></div>
+    <p>لو عندنا دالتين <span class="num" dir="ltr">f</span> و <span class="num" dir="ltr">g</span> ، <b>المجال المشترك</b> هو الأعداد اللي الاتنين معرّفين عندها مع بعض.</p>
+    <div class="formula" style="font-size:18px">المجال المشترك = <span class="num" dir="ltr">ℝ</span> ناقص (أصفار مقام <span class="num" dir="ltr">f</span> وأصفار مقام <span class="num" dir="ltr">g</span>)</div>
+    <div class="note">الدالتين متساويتين لو <b>نفس المجال</b> و <b>نفس القاعدة</b>. لو المجال مختلف، مش متساويتين حتى لو القاعدة بعد الاختصار واحدة.</div>
+  </div>
+
+  <div class="card">
+    <h2>٢) القواعد والخطوات</h2>
+    <div class="law"><div class="n">1</div><div class="body"><div class="rule">المجال المشترك لدالتين</div><div class="why">هو الأعداد اللي <b>الاتنين</b> معرّفين عندها: بنستبعد أصفار مقام الدالة الأولى وأصفار مقام التانية.</div></div></div><div class="law"><div class="n">2</div><div class="body"><div class="rule">تساوي دالتين: الشرط الأول</div><div class="why">لازم يكون <b>المجال واحد</b> للاتنين.</div></div></div><div class="law"><div class="n">3</div><div class="body"><div class="rule">تساوي دالتين: الشرط التاني</div><div class="why">لازم القاعدة تدّي <b>نفس الناتج</b> لكل قيمة في المجال (بعد التحليل والاختصار).</div></div></div><div class="law"><div class="n">4</div><div class="body"><div class="rule">خطوات الحكم</div><div class="why">أولاً مجال كل دالة ← تانياً قارن المجالين ← تالتاً بسّط وقارن القاعدتين ← رابعاً: متساويتين بس لو الشرطين اتحققوا.</div></div></div>
+  </div>
+
+  <div class="card">
+    <h2>٣) أمثلة محلولة</h2>
+    <div class="acard"><div class="at"><span class="bn sm">٢</span><b>المقطع الصوتي ٢</b> — الأمثلة ١ إلى ٥<small>القسم ٣</small></div><audio class="aud" controls preload="none" src="audio/2-2-4-b.mp3" onerror="this.classList.add('hidden')"></audio></div>
+    <h3><span class="bn">١</span>مثال ١: <span class="num" dir="ltr">f(x) = 1/(x − 1)</span> و <span class="num" dir="ltr">g(x) = 1/(x + 2)</span></h3>
+    <div class="steps" id="s1"><div class="st"><span class="lbl">المطلوب</span>المجال المشترك.</div><div class="st hide"><span class="lbl"><span class="bn sm">١</span>الخطوة ١: مجال f</span><span class="num" dir="ltr">ℝ − {1}</span></div><div class="st hide"><span class="lbl"><span class="bn sm">٢</span>الخطوة ٢: مجال g</span><span class="num" dir="ltr">ℝ − {−2}</span></div><div class="st hide"><span class="lbl"><span class="bn sm">٣</span>الخطوة ٣: المجال المشترك</span><span class="num" dir="ltr">ℝ − {1 , −2}</span></div></div><div class="row"><button class="btn-main" onclick="nxt('s1',this)">الخطوة اللي بعدها</button><button onclick="rst('s1',this.previousElementSibling)">من الأول</button></div>
+    <h3><span class="bn">٢</span>مثال ٢: <span class="num" dir="ltr">f(x) = (x<sup>2</sup> − 1)/(x − 1)</span> و <span class="num" dir="ltr">g(x) = x + 1</span></h3>
+    <div class="steps" id="s2"><div class="st"><span class="lbl">المطلوب</span>هل f = g؟</div><div class="st hide"><span class="lbl"><span class="bn sm">١</span>الخطوة ١: مجال f</span><span class="num" dir="ltr">ℝ − {1}</span></div><div class="st hide"><span class="lbl"><span class="bn sm">٢</span>الخطوة ٢: مجال g</span>كل الأعداد <span class="num" dir="ltr">ℝ</span></div><div class="st hide"><span class="lbl"><span class="bn sm">٣</span>الخطوة ٣: الحكم</span>المجالين مختلفين ← <b>مش متساويتين</b>، رغم إن <span class="num" dir="ltr">(x − 1)(x + 1)/(x − 1) = x + 1</span> بعد الاختصار.</div></div><div class="row"><button class="btn-main" onclick="nxt('s2',this)">الخطوة اللي بعدها</button><button onclick="rst('s2',this.previousElementSibling)">من الأول</button></div>
+    <h3><span class="bn">٣</span>مثال ٣: <span class="num" dir="ltr">f(x) = (x<sup>2</sup> − 4)/(x + 2)</span> و <span class="num" dir="ltr">g(x) = x − 2</span></h3>
+    <div class="steps" id="s3"><div class="st"><span class="lbl">المطلوب</span>هل f = g؟ وإيه المجال المشترك؟</div><div class="st hide"><span class="lbl"><span class="bn sm">١</span>الخطوة ١: المجالين</span><span class="num" dir="ltr">f: ℝ − {−2}</span> و <span class="num" dir="ltr">g: ℝ</span></div><div class="st hide"><span class="lbl"><span class="bn sm">٢</span>الخطوة ٢: الحكم</span>مجالين مختلفين ← مش متساويتين.</div><div class="st hide"><span class="lbl"><span class="bn sm">٣</span>الخطوة ٣: المجال المشترك</span><span class="num" dir="ltr">ℝ − {−2}</span> ، وعليه القاعدتين بيدّوا نفس الناتج</div></div><div class="row"><button class="btn-main" onclick="nxt('s3',this)">الخطوة اللي بعدها</button><button onclick="rst('s3',this.previousElementSibling)">من الأول</button></div>
+    <h3><span class="bn">٤</span>مثال ٤: <span class="num" dir="ltr">f(x) = (x + 3)/(x<sup>2</sup> − 9)</span> و <span class="num" dir="ltr">g(x) = 1/(x − 3)</span></h3>
+    <div class="steps" id="s4"><div class="st"><span class="lbl">المطلوب</span>هل f = g؟</div><div class="st hide"><span class="lbl"><span class="bn sm">١</span>الخطوة ١: مجال f</span><span class="num" dir="ltr">x<sup>2</sup> − 9 = 0</span> ← <span class="num" dir="ltr">ℝ − {3 , −3}</span></div><div class="st hide"><span class="lbl"><span class="bn sm">٢</span>الخطوة ٢: مجال g</span><span class="num" dir="ltr">ℝ − {3}</span></div><div class="st hide"><span class="lbl"><span class="bn sm">٣</span>الخطوة ٣: الحكم</span>المجالين مختلفين ← <b>مش متساويتين</b> (حتى لو <span class="num" dir="ltr">(x + 3)/((x − 3)(x + 3)) = 1/(x − 3)</span>).</div></div><div class="row"><button class="btn-main" onclick="nxt('s4',this)">الخطوة اللي بعدها</button><button onclick="rst('s4',this.previousElementSibling)">من الأول</button></div>
+    <h3><span class="bn">٥</span>مثال ٥: <span class="num" dir="ltr">f(x) = (2x − 2)/(x<sup>2</sup> − 2x + 1)</span> و <span class="num" dir="ltr">g(x) = 2/(x − 1)</span></h3>
+    <div class="steps" id="s5"><div class="st"><span class="lbl">المطلوب</span>هل f = g؟</div><div class="st hide"><span class="lbl"><span class="bn sm">١</span>الخطوة ١: مجال f</span><span class="num" dir="ltr">(x − 1)<sup>2</sup> = 0</span> ← <span class="num" dir="ltr">ℝ − {1}</span></div><div class="st hide"><span class="lbl"><span class="bn sm">٢</span>الخطوة ٢: مجال g</span><span class="num" dir="ltr">ℝ − {1}</span> ← المجالين واحد ✓</div><div class="st hide"><span class="lbl"><span class="bn sm">٣</span>الخطوة ٣: نبسّط f</span><span class="num" dir="ltr">2(x − 1)/(x − 1)<sup>2</sup> = 2/(x − 1)</span> ← نفس قاعدة g ✓</div><div class="st hide"><span class="lbl"><span class="bn sm">٤</span>الخطوة ٤: الحكم</span>الشرطين اتحققوا ← <b>متساويتين</b>.</div></div><div class="row"><button class="btn-main" onclick="nxt('s5',this)">الخطوة اللي بعدها</button><button onclick="rst('s5',this.previousElementSibling)">من الأول</button></div>
+  </div>
+
+  <div class="card">
+    <h2>٤) حاسبة المجال المشترك — جرّب بنفسك</h2>
+    <div class="acard"><div class="at"><span class="bn sm">٣</span><b>المقطع الصوتي ٣</b> — حاسبة المجال المشترك<small>القسم ٤</small></div><audio class="aud" controls preload="none" src="audio/3-2-4-c.mp3" onerror="this.classList.add('hidden')"></audio></div>
+    <p><span class="num" dir="ltr">f(x) = 1/(x − p)</span> و <span class="num" dir="ltr">g(x) = 1/(x − q)</span>. اكتب p و q واضغط احسب.</p>
+    <div class="row"><label>p <input id="cp" type="number" value="1" style="width:70px;font-size:17px" dir="ltr"></label> <label>q <input id="cq" type="number" value="-2" style="width:70px;font-size:17px" dir="ltr"></label></div>
+    <div class="row"><button class="btn-main" onclick="calc()">احسب</button> <button onclick="rnd()">مثال عشوائي</button></div>
+    <div class="out" id="cout"></div>
+  </div>
+
+  <div class="card">
+    <h2>٥) تدريب سريع (٥ أسئلة)</h2>
+    <div class="acard"><div class="at"><span class="bn sm">٤</span><b>المقطع الصوتي ٤</b> — التدريب + الأخطاء الشائعة + الملخص<small>القسم ٥ والقسم ٦ والملخص</small></div><audio class="aud" controls preload="none" src="audio/4-2-4-d.mp3" onerror="this.classList.add('hidden')"></audio></div>
+    <div id="quiz"></div>
+    <div class="out" id="score"></div>
+  </div>
+
+  <div class="card">
+    <h2>٦) أخطاء شائعة</h2>
+    <div class="warn wn"><span class="bn">١</span><div class="wb"> تحكم إن الدالتين متساويتين لأن القاعدة بعد الاختصار واحدة، وتنسى تقارن <b>المجال</b>.</div></div>
+    <div class="warn wn" style="margin-top:8px"><span class="bn">٢</span><div class="wb"> المجال المشترك لازم تستبعد منه قيم الدالتين <b>مع بعض</b>، مش دالة واحدة بس.</div></div>
+    <div class="warn wn" style="margin-top:8px"><span class="bn">٣</span><div class="wb"> تختصر الأول وبعدين تجيب المجال. المجال بيتحدد من الدالة <b>الأصلية</b>.</div></div>
+    <div class="warn wn" style="margin-top:8px"><span class="bn">٤</span><div class="wb"> تنسى إن دالة زي <span class="num" dir="ltr">g(x) = x + 1</span> مجالها كل الأعداد <span class="num" dir="ltr">ℝ</span>.</div></div>
+  </div>
+
+  <div class="card">
+    <h2>ملخص الدرس</h2>
+    <div class="note">المجال المشترك = <span class="num" dir="ltr">ℝ</span> ناقص أصفار مقامي الدالتين. الدالتين متساويتين لو نفس المجال ونفس القاعدة.</div>
+  </div>
+
+  <div class="card">
+    <h2>خطة الكورس (الترم الأول كله)</h2>
+    <ul class="plan">
+      <li><span class="u">الوحدة ١: الأعداد والعمليات عليها</span><br><a href="lesson-1.html">قوى القوى</a></li>
+      <li><span class="u">الوحدة ١</span><br><a href="lesson-2.html">المعادلات الأسية</a></li>
+      <li><span class="u">الوحدة ٢: الجبر</span><br><a href="lesson-3.html">الدالة التربيعية</a></li>
+      <li><span class="u">الوحدة ٢</span><br><a href="lesson-4.html">مجموعة الأصفار الحقيقية لدوال كثيرات الحدود</a></li>
+      <li><span class="u">الوحدة ٢</span><br><a href="lesson-5.html">دوال الكسور الجبرية النسبية</a></li>
+      <li class="now"><span class="u">الوحدة ٢</span><br>المجال المشترك وتساوي دوال الكسور الجبرية النسبية <span class="tag">دلوقتي</span></li>
+      <li><span class="u">الوحدة ٢</span><br>العمليات على الكسور الجبرية النسبية</li>
+      <li><span class="u">الوحدة ٣: الهندسة</span><br>تشابه المضلعات</li>
+      <li><span class="u">الوحدة ٣</span><br>تشابه المثلثات</li>
+      <li><span class="u">الوحدة ٣</span><br>التمدد</li>
+      <li><span class="u">الوحدة ٣</span><br>النسب المثلثية للزاوية الحادة</li>
+      <li><span class="u">الوحدة ٣</span><br>النسب المثلثية لبعض الزوايا الخاصة</li>
+      <li><span class="u">الوحدة ٣</span><br>العلاقة بين ميلي المستقيمين المتوازيين والمتعامدين</li>
+      <li><span class="u">الوحدة ٣</span><br>معادلة الخط المستقيم</li>
+      <li><span class="u">الوحدة ٤: الإحصاء</span><br>مقاييس التشتت</li>
+    </ul>
+  </div>
+</div>
+<script>
+function nxt(id,btn){var b=document.querySelectorAll('#'+id+' .st.hide');if(b.length){b[0].classList.remove('hide');}if(b.length<=1){btn.textContent='خلصت ✓';}}
+function rst(id,btn){document.querySelectorAll('#'+id+' .st').forEach(function(x,i){if(i>0)x.classList.add('hide');});btn.textContent='الخطوة اللي بعدها';}
+
+function fmt(v){var r=Math.round(v*100)/100;return String(r).replace('-','−');}
+function calc(){var p=parseFloat(document.getElementById('cp').value),q=parseFloat(document.getElementById('cq').value),o=document.getElementById('cout');
+ if(isNaN(p)||isNaN(q)){o.innerHTML='اكتب الرقمين.';return;}
+ var h='<div>مجال f: <span class="num" dir="ltr">ℝ − { '+fmt(p)+' }</span></div><div>مجال g: <span class="num" dir="ltr">ℝ − { '+fmt(q)+' }</span></div>';
+ if(p===q){h+='<div>المجالين واحد والقاعدتين واحدة ← <b>f = g</b></div><div class="big num" dir="ltr">ℝ − { '+fmt(p)+' }</div>';}
+ else{h+='<div>المجال المشترك:</div><div class="big num" dir="ltr">ℝ − { '+fmt(Math.min(p,q))+' , '+fmt(Math.max(p,q))+' }</div><div>المجالين مختلفين ← <b>مش متساويتين</b></div>';}
+ o.innerHTML=h;}
+function rnd(){document.getElementById('cp').value=Math.floor(Math.random()*9)-4;document.getElementById('cq').value=Math.floor(Math.random()*9)-4;calc();}
+calc();
+var QS=[
+ {q:'المجال المشترك لـ <span class="num" dir="ltr">1/(x − 1)</span> و <span class="num" dir="ltr">1/(x + 2)</span>؟',o:['ℝ − {1}','ℝ − {−2}','ℝ − {1 , −2}','ℝ'],c:2,w:'نستبعد 1 و −2 مع بعض.'},
+ {q:'<span class="num" dir="ltr">f(x) = (x<sup>2</sup> − 1)/(x − 1)</span> و <span class="num" dir="ltr">g(x) = x + 1</span> هل f = g؟',o:['أيوه','لا، المجال مختلف','لا، القاعدة مختلفة','مش معروف'],c:1,w:'مجال f هو ℝ − {1} ومجال g هو ℝ.'},
+ {q:'الدالتين المتساويتين لازم يكون ليهم؟',o:['نفس المجال بس','نفس القاعدة بس','نفس المجال ونفس القاعدة','نفس المقام'],c:2,w:'الشرطين مع بعض.'},
+ {q:'مجال <span class="num" dir="ltr">f(x) = (x<sup>2</sup> − 9)/(x − 3)</span>؟',o:['ℝ','ℝ − {3}','ℝ − {3 , −3}','ℝ − {−3}'],c:1,w:'المقام x − 3 ← 3 فقط، والاختصار ما بيغيّرش المجال.'},
+ {q:'<span class="num" dir="ltr">f(x) = (2x − 2)/(x<sup>2</sup> − 2x + 1)</span> و <span class="num" dir="ltr">g(x) = 2/(x − 1)</span> هل f = g؟',o:['أيوه','لا','مش معروف','بس لو x = 1'],c:0,w:'نفس المجال ℝ − {1} ونفس القاعدة بعد التبسيط.'}
+];
+var done=[],right=0;
+(function(){var host=document.getElementById('quiz');
+QS.forEach(function(item,i){var d=document.createElement('div');d.className='q';
+var opts=item.o.map(function(t,j){return '<button data-i="'+i+'" data-j="'+j+'">'+(/[؀-ۿ]/.test(t)?t:'<bdo dir="ltr">'+t+'</bdo>')+'</button>'}).join('');
+d.innerHTML='<div class="qt">'+(i+1)+') '+item.q+'</div><div class="opts">'+opts+'</div><div class="fb"></div>';host.appendChild(d);});
+host.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+var i=+b.getAttribute('data-i'),j=+b.getAttribute('data-j');if(done[i])return;
+var item=QS[i],box=b.closest('.q'),fb=box.querySelector('.fb');
+if(j===item.c){b.classList.add('ok');done[i]=1;right++;fb.textContent='صح ✓ '+item.w;}
+else{b.classList.add('no');fb.textContent='غلط، جرّب تاني.';}
+document.getElementById('score').textContent='نتيجتك: '+right+' من '+QS.length;});})();
+</script>
+</body>
+</html>
