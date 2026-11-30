@@ -79,6 +79,8 @@
   .foot{text-align:center;color:var(--muted);font-size:14px;margin-top:18px}
   .vnote{display:none;font-size:13.5px;color:#8e2418;background:var(--red-bg);border-radius:10px;padding:8px 10px;margin-top:8px}
   @media(min-width:720px){ body{font-size:18px;padding:24px} h1{font-size:27px} }
+  .aud{width:100%;margin:6px 0 10px;height:40px}
+  .aud.hidden{display:none}
 </style>
 </head>
 <body>
@@ -86,24 +88,20 @@
 
   <div class="card top">
     <div class="kicker">الرياضيات • الصف الثالث الإعدادي • الترم الأول</div>
-    <h1>الدرس 1-1: قوى القوى <span class="badge">عينة</span></h1>
+    <h1>الدرس 1-1: قوى القوى</h1>
     <div class="sub">الوحدة الأولى: الأعداد والعمليات عليها — المنهج الجديد 2026/2027</div>
-    <div class="voicebar">
-      <button class="btn-main" onclick="readIntro()">🔊 اسمع الشرح</button>
-      <button class="btn-ghost" onclick="stopVoice()">⏹ وقف الصوت</button>
-    </div>
-    <div class="vnote" id="vnote">الصوت العربي مش متاح على الجهاز ده — افتح الصفحة في Chrome، أو اسمع الرسالة الصوتية اللي بعتهالك.</div>
   </div>
 
   <div class="card" data-say="في الدرس ده هنتعلم إزاي نتعامل مع القوى. إيه معنى الأساس والأس، وإيه قوانين القوى، وإزاي نستخدمها في حل المسائل. والدرس اسمه قوى القوى، يعني قوة مرفوعة لقوة تانية.">
-    <h2>هنعمل إيه في الدرس؟ <button class="spk" onclick="readFrom(this)">🔊</button></h2>
+    <h2>هنعمل إيه في الدرس؟</h2>
+    <audio class="aud" controls preload="none" src="audio/1-1-1-a.mp3" onerror="this.classList.add('hidden')"></audio>
     <p>١) نفتكر معنى القوة: الأساس والأس.</p>
     <p>٢) نتعلم قوانين القوى السبعة، وأهمهم <span class="num">(a<sup>m</sup>)<sup>n</sup></span>.</p>
     <p>٣) نحل مسألة خطوة خطوة، وبعدها تجرب إنت في «آلة الأسس» والتدريب.</p>
   </div>
 
   <div class="card" data-say="نبدأ بالمراجعة. القوة ليها جزئين. الأساس هو الرقم الكبير اللي تحت، والأس هو الرقم الصغير اللي فوق. اثنين أس تلاتة معناها اثنين مضروبة في نفسها تلات مرات، يعني اثنين في اثنين في اثنين، والناتج تمانية.">
-    <h2>١) مراجعة سريعة: الأساس والأس <button class="spk" onclick="readFrom(this)">🔊</button></h2>
+    <h2>١) مراجعة سريعة: الأساس والأس</h2>
     <div class="formula"><span class="num">2<sup>3</sup> = 2 × 2 × 2 = 8</span></div>
     <p>• <b>الأساس</b> = الرقم اللي تحت (هنا <span class="num">2</span>)، وده اللي بنكرره.</p>
     <p>• <b>الأس</b> = الرقم الصغير اللي فوق (هنا <span class="num">3</span>)، وده عدد المرات.</p>
@@ -111,7 +109,8 @@
   </div>
 
   <div class="card" data-say="دلوقتي قوانين القوى. أول قانون: لو بنضرب قوتين لهم نفس الأساس، بنجمع الأسس. تاني قانون: لو بنقسم قوتين لهم نفس الأساس، بنطرح الأسس. تالت قانون وهو أهم واحد: قوة القوة، لو عندنا أساس مرفوع لأس، والقوس كله مرفوع لأس تاني، بنضرب الأسس في بعض. رابع قانون: قوة حاصل الضرب، بنوزع الأس على كل عامل. خامس قانون: قوة خارج القسمة. سادس قانون: أي عدد مش صفر مرفوع للأس صفر يساوي واحد. سابع قانون: الأس السالب معناه مقلوب.">
-    <h2>٢) قوانين القوى السبعة <button class="spk" onclick="readFrom(this)">🔊</button></h2>
+    <h2>٢) قوانين القوى السبعة</h2>
+    <audio class="aud" controls preload="none" src="audio/2-1-1-b.mp3" onerror="this.classList.add('hidden')"></audio>
 
     <div class="law"><div class="n">1</div><div class="body">
       <div class="rule num">a<sup>m</sup> × a<sup>n</sup> = a<sup>m+n</sup></div>
@@ -157,14 +156,15 @@
   </div>
 
   <div class="card" data-say="تعالى نفهم ليه قوة القوة بنضرب الأسس. عندنا تلاتة أس اتنين، كلها مرفوعة لأس تلاتة. القوس ده معناه تلاتة أس اتنين، مضروبة في نفسها تلات مرات. ولما نضرب نفس الأساس بنجمع الأسس، اتنين زائد اتنين زائد اتنين يساوي ستة. يعني الناتج تلاتة أس ستة، واللي هو نفسه اتنين في تلاتة. فبنضرب الأسس.">
-    <h2>٣) ليه قوة القوة = ضرب الأسس؟ <button class="spk" onclick="readFrom(this)">🔊</button></h2>
+    <h2>٣) ليه قوة القوة = ضرب الأسس؟</h2>
+    <audio class="aud" controls preload="none" src="audio/3-1-1-c.mp3" onerror="this.classList.add('hidden')"></audio>
     <p>مثال: <span class="num">(3<sup>2</sup>)<sup>3</sup></span> معناها <span class="num">3<sup>2</sup></span> مضروبة في نفسها ٣ مرات:</p>
     <div class="formula"><span class="num">(3<sup>2</sup>)<sup>3</sup> = 3<sup>2</sup> × 3<sup>2</sup> × 3<sup>2</sup> = 3<sup>2+2+2</sup> = 3<sup>6</sup></span></div>
     <p>و <span class="num">2+2+2</span> هو نفسه <span class="num">2×3</span>. عشان كده: <b>قوة القوة ← نضرب الأسس</b>.</p>
   </div>
 
   <div class="card" data-say="تعالى نحل مسألة مع بعض. المطلوب نبسط: اتنين أس خمسة في اتنين أس تلاتة، على، اتنين أس أربعة الكل أس اتنين. الخطوة الأولى: البسط، نفس الأساس بنجمع الأسس، خمسة زائد تلاتة يساوي تمانية، يبقى اتنين أس تمانية. الخطوة التانية: المقام، قوة القوة يعني نضرب الأسس، أربعة في اتنين يساوي تمانية، يبقى اتنين أس تمانية. الخطوة التالتة: القسمة، نفس الأساس نطرح الأسس، تمانية ناقص تمانية يساوي صفر، يبقى اتنين أس صفر، وأي عدد مرفوع لصفر يساوي واحد. الناتج النهائي واحد.">
-    <h2>٤) مسألة محلولة خطوة بخطوة <button class="spk" onclick="readFrom(this)">🔊</button></h2>
+    <h2>٤) مسألة محلولة خطوة بخطوة</h2>
     <p><b>بسّط:</b> <span class="num">(2<sup>5</sup> × 2<sup>3</sup>) ÷ (2<sup>4</sup>)<sup>2</sup></span></p>
 
     <div class="steps" id="steps">
@@ -177,7 +177,8 @@
   </div>
 
   <div class="card">
-    <h2>٥) آلة الأسس — جرّب بنفسك <button class="spk" onclick="readFrom(this)">🔊</button></h2>
+    <h2>٥) آلة الأسس — جرّب بنفسك</h2>
+    <audio class="aud" controls preload="none" src="audio/4-1-1-d.mp3" onerror="this.classList.add('hidden')"></audio>
     <div data-say="ده تدريب تفاعلي. اختار القانون، وحط الأساس والأسس، واضغط احسب، وهتشوف الخطوات والناتج."></div>
     <div class="tool">
       <div class="tabs" id="tabs">
@@ -196,14 +197,14 @@
   </div>
 
   <div class="card">
-    <h2>٦) تدريب سريع (٥ أسئلة) <button class="spk" onclick="readFrom(this)">🔊</button></h2>
+    <h2>٦) تدريب سريع (٥ أسئلة)</h2>
     <div data-say="دلوقتي خمس أسئلة صغيرة. اختار الإجابة وشوف لو صح، ولو غلط هيقولك السبب."></div>
     <div id="quiz"></div>
     <div class="out" id="score"></div>
   </div>
 
   <div class="card" data-say="خد بالك من تلات أخطاء شائعة. الأول: في قوة القوة بنضرب الأسس، مش بنجمعهم. التاني: في الضرب بنجمع الأسس، مش بنضربهم. التالت: الأس السالب معناه مقلوب، مش عدد سالب.">
-    <h2>٧) أخطاء شائعة — خلّي بالك <button class="spk" onclick="readFrom(this)">🔊</button></h2>
+    <h2>٧) أخطاء شائعة — خلّي بالك</h2>
     <div class="warn"><b>١)</b> <span class="num">(a<sup>m</sup>)<sup>n</sup> ≠ a<sup>m+n</sup></span> — في قوة القوة <b>نضرب</b> الأسس.</div>
     <div class="warn" style="margin-top:8px"><b>٢)</b> <span class="num">a<sup>m</sup> × a<sup>n</sup> ≠ a<sup>m×n</sup></span> — في الضرب <b>نجمع</b> الأسس.</div>
     <div class="warn" style="margin-top:8px"><b>٣)</b> <span class="num">2<sup>−3</sup> ≠ −8</span> — الأس السالب معناه <b>1/8</b>.</div>
@@ -212,7 +213,7 @@
   <div class="card">
     <h2>خطة الكورس (الترم الأول كله)</h2>
     <ul class="plan">
-      <li class="now"><span class="u">الوحدة ١: الأعداد والعمليات عليها</span><br>1-1 قوى القوى <span class="tag">العينة</span></li>
+      <li class="now"><span class="u">الوحدة ١: الأعداد والعمليات عليها</span><br>1-1 قوى القوى <span class="tag">دلوقتي</span></li>
       <li><span class="u">الوحدة ١</span><br>1-2 المعادلات الأسية</li>
       <li><span class="u">الوحدة ٢: الجبر</span><br>2-1 الدالة التربيعية</li>
       <li><span class="u">الوحدة ٢</span><br>2-2 مجموعة الأصفار الحقيقية لدوال كثيرات الحدود</li>
@@ -230,47 +231,10 @@
     </ul>
     <div class="note">الترتيب ده من فهرس كتاب الوزارة للصف الثالث الإعدادي الترم الأول 2026/2027.</div>
   </div>
-
-  <div class="foot">دي عينة من الدرس الأول بس. لو عايز نكمل باقي الدروس بنفس الشكل، قولي.</div>
+  <div class="foot">الدرس الجاي: <a href="lesson-2.html">1-2 المعادلات الأسية</a></div>
 </div>
 
 <script>
-/* ---------- الصوت ---------- */
-var VOICE=null, AR=false;
-function pickVoice(){
-  if(!('speechSynthesis' in window)) return;
-  var vs=speechSynthesis.getVoices()||[];
-  var eg=vs.filter(function(v){return /ar[-_]EG/i.test(v.lang)});
-  var any=vs.filter(function(v){return /^ar/i.test(v.lang)});
-  VOICE=eg[0]||any[0]||null;
-  AR=!!VOICE;
-}
-if('speechSynthesis' in window){
-  pickVoice();
-  speechSynthesis.onvoiceschanged=function(){pickVoice();};
-}
-function say(text){
-  var note=document.getElementById('vnote');
-  if(!('speechSynthesis' in window) || !AR){
-    note.textContent='الصوت العربي مش متاح على الجهاز ده — افتح الصفحة في Chrome، أو اسمع الرسالة الصوتية اللي بعتهالك.';
-    note.style.display='block'; return;
-  }
-  speechSynthesis.cancel();
-  var u=new SpeechSynthesisUtterance(text);
-  u.voice=VOICE; u.lang=VOICE.lang||'ar-EG'; u.rate=0.95; u.pitch=1;
-  speechSynthesis.speak(u);
-}
-function stopVoice(){ if('speechSynthesis' in window) speechSynthesis.cancel(); }
-function readFrom(btn){
-  var card=btn.closest('.card');
-  var t=card.getAttribute('data-say');
-  if(!t){ t=card.innerText.replace(/\s+/g,' ').trim(); }
-  say(t);
-}
-function readIntro(){
-  say("أهلا بيك يا مؤمن. ده الدرس الأول في الرياضيات للصف الثالث الإعدادي، الترم الأول، المنهج الجديد. الدرس اسمه قوى القوى. هنفهم معنى الأساس والأس، وبعدها قوانين القوى السبعة، وأهمهم قوة القوة، وبعدها نحل مسألة خطوة خطوة. جرب آلة الأسس والتدريب في الآخر، ولو حاجة مش واضحة قولي.");
-}
-
 /* ---------- المسألة خطوة بخطوة ---------- */
 var st=0;
 function nextStep(){
