@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس 1-2: المعادلات الأسية — رياضيات 3 إعدادي</title>
+<style>
+  :root{
+    --ink:#15213b; --muted:#5b6b8c; --line:#dfe5f2;
+    --brand:#2a3f7e; --brand2:#3f5fb0;
+    --gold:#f5a524; --gold-bg:#fff8e6;
+    --green:#1f8a4c; --green-bg:#e9f7ee;
+    --red:#c0392b; --red-bg:#fdecea;
+    --bg:#eef2fa; --card:#ffffff;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI","Tahoma",system-ui,-apple-system,"Noto Naskh Arabic",sans-serif;
+    font-size:17px; line-height:1.85; padding:14px 12px 40px;
+  }
+  .wrap{max-width:680px;margin:0 auto}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 18px;margin:0 0 14px;box-shadow:0 2px 10px rgba(20,35,80,.05)}
+  h1{font-size:23px;line-height:1.5;margin:6px 0 6px}
+  h2{font-size:19px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+  h3{font-size:17px;margin:14px 0 6px}
+  p{margin:8px 0}
+  .top{background:linear-gradient(160deg,#2a3f7e,#3f5fb0);color:#fff;border:none}
+  .top .kicker{font-size:13px;opacity:.9;letter-spacing:.2px}
+  .top h1{color:#fff;margin-top:8px}
+  .top .sub{font-size:14px;opacity:.92;margin-top:4px}
+  .badge{display:inline-block;background:var(--gold);color:#3a2a00;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-inline-start:6px;vertical-align:middle}
+  .voicebar{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  button{font-family:inherit;font-size:15px;cursor:pointer;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 14px}
+  button:active{transform:scale(.98)}
+  .btn-main{background:var(--gold);border-color:var(--gold);color:#3a2a00;font-weight:700}
+  .btn-ghost{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.45);color:#fff}
+  .spk{background:#eef2fa;border:1px solid var(--line);border-radius:10px;padding:2px 9px;font-size:14px;margin-inline-start:6px}
+  .num{font-family:"Cambria","Georgia",serif;font-weight:700;letter-spacing:.5px;white-space:nowrap;direction:ltr;display:inline-block;unicode-bidi:isolate}
+  .formula{background:var(--gold-bg);border:1px solid #f3d9a4;border-radius:14px;padding:12px;margin:10px 0;text-align:center;font-size:20px}
+  .law{display:flex;gap:10px;align-items:flex-start;border-bottom:1px dashed var(--line);padding:11px 0}
+  .law:last-child{border-bottom:none}
+  .law .n{flex:0 0 26px;height:26px;border-radius:8px;background:#eef2fa;color:var(--brand);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:4px}
+  .law .body{flex:1;min-width:0}
+  .law .rule{font-size:19px}
+  .law .why{color:var(--muted);font-size:14.5px}
+  .law .ex{font-size:15px;color:var(--brand)}
+  .note{background:var(--green-bg);border:1px solid #bfe6cd;border-radius:12px;padding:10px 12px;font-size:15.5px}
+  .warn{background:var(--red-bg);border:1px solid #f3c3bd;border-radius:12px;padding:10px 12px;font-size:15.5px}
+  .steps .st{background:#f7f9fe;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:16px}
+  .steps .st.hide{display:none}
+  .steps .st .lbl{color:var(--muted);font-size:13px;display:block}
+  .tool{background:#f7f9fe;border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .tabs button{font-size:14px;padding:7px 12px}
+  .tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+  .row label{font-size:14.5px;color:var(--muted)}
+  .row input[type=number]{width:74px;font-size:17px;padding:7px;border:1px solid var(--line);border-radius:10px;text-align:center;font-family:inherit}
+  .out{margin-top:10px;font-size:17px;min-height:28px}
+  .out .big{font-size:21px}
+  .q{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:#fff}
+  .q .qt{font-size:17px;margin-bottom:8px}
+  .opts{display:flex;flex-direction:column;gap:8px}
+  .opts button{text-align:right;font-size:16.5px;padding:10px 12px}
+  .opts button.ok{background:var(--green-bg);border-color:var(--green);color:#14603a;font-weight:700}
+  .opts button.no{background:var(--red-bg);border-color:var(--red);color:#8e2418}
+  .fb{font-size:15px;margin-top:8px;color:var(--muted)}
+  ul.plan{list-style:none;padding:0;margin:8px 0}
+  ul.plan li{padding:7px 0;border-bottom:1px dashed var(--line);font-size:15.5px}
+  ul.plan li:last-child{border-bottom:none}
+  ul.plan li .u{color:var(--muted);font-size:13px}
+  ul.plan li.now{background:var(--gold-bg);border-radius:10px;padding-inline:8px}
+  .tag{font-size:12px;background:var(--brand);color:#fff;border-radius:999px;padding:2px 8px;margin-inline-start:6px}
+  .foot{text-align:center;color:var(--muted);font-size:14px;margin-top:18px}
+  .vnote{display:none;font-size:13.5px;color:#8e2418;background:var(--red-bg);border-radius:10px;padding:8px 10px;margin-top:8px}
+  @media(min-width:720px){ body{font-size:18px;padding:24px} h1{font-size:27px} }
+  .aud{width:100%;margin:6px 0 10px;height:40px}
+  .aud.hidden{display:none}
+  .aud{width:100%;margin:6px 0 10px;height:40px}
+  .aud.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card top">
+    <div class="kicker">الرياضيات • الصف الثالث الإعدادي • الترم الأول</div>
+    <h1>الدرس <span class="num">1-2</span>: المعادلات الأسية</h1>
+    <div class="sub">الوحدة الأولى: الأعداد والعمليات عليها — المنهج الجديد 2026/2027</div>
+  </div>
+
+  <div class="card">
+    <h2>هنعمل إيه في الدرس؟</h2>
+    <audio class="aud" controls preload="none" src="audio/5-1-2-a.mp3" onerror="this.classList.add('hidden')"></audio>
+    <p>١) نفهم يعني إيه معادلة أسية.</p>
+    <p>٢) نتعلم القاعدة الذهبية: <b>لو الأساسات متساوية يبقى الأسس متساوية</b>.</p>
+    <p>٣) نتعلم نوحّد الأساسات لو مختلفة، ونحل مسائل خطوة بخطوة، وبعدين نتحدى نفسنا.</p>
+  </div>
+
+  <div class="card">
+    <h2>١) يعني إيه معادلة أسية؟</h2>
+    <p>هي معادلة <b>المجهول فيها في الأس</b>. زي:</p>
+    <div class="formula"><span class="num">2<sup>x</sup> = 32</span></div>
+    <p>بنسأل: اتنين مضروب في نفسه كام مرة يدّي ٣٢؟ جرّب: 2، 4، 8، 16، 32. ده خمس مرات. يبقى <span class="num">x = 5</span>.</p>
+  </div>
+
+  <div class="card">
+    <h2>٢) القاعدة الذهبية</h2>
+    <div class="formula"><span class="num">a<sup>x</sup> = a<sup>y</sup> &nbsp;⟹&nbsp; x = y</span></div>
+    <p>بشرط: <b>الأساس a</b> يكون <b>موجب ومش بيساوي 1</b>.</p>
+    <div class="note">يعني لما يبقى الطرفين قوة لنفس الأساس، نشيل الأساس ونساوي الأسس ببعض.</div>
+    <h3>الخطوات دايماً:</h3>
+    <div class="law"><div class="n">1</div><div class="body"><div class="rule">حلّل الأعداد لعوامل: اكتب كل عدد كقوة (8 = 2<sup>3</sup> ، 81 = 3<sup>4</sup> ...).</div></div></div>
+    <div class="law"><div class="n">2</div><div class="body"><div class="rule">وحّد الأساسات في الطرفين.</div><div class="why">استعمل قوانين القوى من الدرس اللي فات.</div></div></div>
+    <div class="law"><div class="n">3</div><div class="body"><div class="rule">ساوي الأسس واحلّ المعادلة العادية.</div></div></div>
+    <div class="law"><div class="n">4</div><div class="body"><div class="rule">اتأكد: عوّض بالقيمة في المعادلة الأصلية.</div></div></div>
+    <p style="margin-top:10px">جدول قوى بتحتاجه كتير:</p>
+    <div class="tool"><span class="num">2: 2, 4, 8, 16, 32, 64, 128</span><br><span class="num">3: 3, 9, 27, 81, 243</span><br><span class="num">5: 5, 25, 125, 625</span><br><span class="num">10: 10, 100, 1000</span></div>
+  </div>
+
+  <div class="card">
+    <audio class="aud" controls preload="none" src="audio/6-1-2-b.mp3" onerror="this.classList.add('hidden')"></audio>
+    <h2>٣) أمثلة محلولة</h2>
+    <h3>مثال ١: أساس واضح</h3>
+    <div class="steps" id="s1">
+      <div class="st"><span class="lbl">المطلوب</span><span class="num">3<sup>x+1</sup> = 81</span></div>
+      <div class="st hide"><span class="lbl">الخطوة ١: حلّل ٨١</span><span class="num">81 = 3<sup>4</sup></span></div>
+      <div class="st hide"><span class="lbl">الخطوة ٢: نساوي الأسس</span><span class="num">x + 1 = 4</span></div>
+      <div class="st hide"><span class="lbl">الخطوة ٣: نحل</span><span class="num">x = 3</span> ✓ (3<sup>4</sup> = 81)</div>
+    </div>
+    <div class="row"><button class="btn-main" onclick="nxt('s1',this)">الخطوة اللي بعدها</button><button onclick="rst('s1',this.previousElementSibling)">من الأول</button></div>
+
+    <h3>مثال ٢: أساسات مختلفة (نوحّدها)</h3>
+    <div class="steps" id="s2">
+      <div class="st"><span class="lbl">المطلوب</span><span class="num">4<sup>x</sup> = 8</span></div>
+      <div class="st hide"><span class="lbl">الخطوة ١: نكتب كل حاجة أساسها 2</span><span class="num">4 = 2<sup>2</sup> ، 8 = 2<sup>3</sup></span></div>
+      <div class="st hide"><span class="lbl">الخطوة ٢: نعوّض</span><span class="num">(2<sup>2</sup>)<sup>x</sup> = 2<sup>3</sup></span> يعني <span class="num">2<sup>2x</sup> = 2<sup>3</sup></span> (قوة القوة: نضرب الأسس)</div>
+      <div class="st hide"><span class="lbl">الخطوة ٣: نساوي الأسس</span><span class="num">2x = 3</span> ← <span class="num">x = 3/2</span> ✓</div>
+    </div>
+    <div class="row"><button class="btn-main" onclick="nxt('s2',this)">الخطوة اللي بعدها</button><button onclick="rst('s2',this.previousElementSibling)">من الأول</button></div>
+
+    <h3>مثال ٣: كسر وأس سالب</h3>
+    <div class="steps" id="s3">
+      <div class="st"><span class="lbl">المطلوب</span><span class="num">2<sup>x</sup> = 1/8</span></div>
+      <div class="st hide"><span class="lbl">الخطوة ١</span><span class="num">1/8 = 1/2<sup>3</sup> = 2<sup>−3</sup></span> (الأس السالب = مقلوب)</div>
+      <div class="st hide"><span class="lbl">الخطوة ٢</span><span class="num">2<sup>x</sup> = 2<sup>−3</sup></span> ← <span class="num">x = −3</span> ✓</div>
+    </div>
+    <div class="row"><button class="btn-main" onclick="nxt('s3',this)">الخطوة اللي بعدها</button><button onclick="rst('s3',this.previousElementSibling)">من الأول</button></div>
+
+    <h3>مثال ٤: أساسين مختلفين في الطرفين</h3>
+    <div class="steps" id="s4">
+      <div class="st"><span class="lbl">المطلوب</span><span class="num">9<sup>x</sup> = 27<sup>x−1</sup></span></div>
+      <div class="st hide"><span class="lbl">الخطوة ١: كله أساسه 3</span><span class="num">(3<sup>2</sup>)<sup>x</sup> = (3<sup>3</sup>)<sup>x−1</sup></span></div>
+      <div class="st hide"><span class="lbl">الخطوة ٢: نضرب الأسس</span><span class="num">3<sup>2x</sup> = 3<sup>3x−3</sup></span></div>
+      <div class="st hide"><span class="lbl">الخطوة ٣: نساوي</span><span class="num">2x = 3x − 3</span> ← <span class="num">x = 3</span> ✓</div>
+    </div>
+    <div class="row"><button class="btn-main" onclick="nxt('s4',this)">الخطوة اللي بعدها</button><button onclick="rst('s4',this.previousElementSibling)">من الأول</button></div>
+
+    <h3>مثال ٥: لما فيه جمع (نخرج عامل مشترك)</h3>
+    <div class="steps" id="s5">
+      <div class="st"><span class="lbl">المطلوب</span><span class="num">2<sup>x+2</sup> + 2<sup>x</sup> = 20</span></div>
+      <div class="st hide"><span class="lbl">الخطوة ١: نفك القوة</span><span class="num">2<sup>x+2</sup> = 2<sup>x</sup> × 2<sup>2</sup> = 4 × 2<sup>x</sup></span></div>
+      <div class="st hide"><span class="lbl">الخطوة ٢: نخرج 2<sup>x</sup> عامل مشترك</span><span class="num">2<sup>x</sup> (4 + 1) = 20</span> ← <span class="num">5 × 2<sup>x</sup> = 20</span></div>
+      <div class="st hide"><span class="lbl">الخطوة ٣</span><span class="num">2<sup>x</sup> = 4 = 2<sup>2</sup></span> ← <span class="num">x = 2</span> ✓</div>
+    </div>
+    <div class="row"><button class="btn-main" onclick="nxt('s5',this)">الخطوة اللي بعدها</button><button onclick="rst('s5',this.previousElementSibling)">من الأول</button></div>
+  </div>
+
+  <div class="card">
+    <audio class="aud" controls preload="none" src="audio/7-1-2-c.mp3" onerror="this.classList.add('hidden')"></audio>
+    <h2>٤) تحدّي المعادلة — جرّب بنفسك</h2>
+    <div class="tool">
+      <div class="out" id="chq"></div>
+      <div class="row"><label><span class="num">x =</span></label><input type="number" id="chin" step="any" inputmode="decimal"><button class="btn-main" onclick="chk()">اتأكد</button><button onclick="newCh()">سؤال تاني</button></div>
+      <div class="fb" id="chfb"></div>
+      <div class="fb" id="chsc"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>٥) تدريب سريع (٥ أسئلة)</h2>
+    <div id="quiz"></div>
+    <div class="out" id="score"></div>
+  </div>
+
+  <div class="card">
+    <h2>٦) أخطاء شائعة — خلّي بالك</h2>
+    <div class="warn"><b>١)</b> تساوي الأسس <b>قبل</b> ما توحّد الأساسات: <span class="num">4<sup>x</sup> = 2<sup>3</sup></span> مش معناها x = 3.</div>
+    <div class="warn" style="margin-top:8px"><b>٢)</b> <span class="num">(2<sup>2</sup>)<sup>x</sup> = 2<sup>2+x</sup></span> غلط. الصح <span class="num">2<sup>2x</sup></span> (نضرب).</div>
+    <div class="warn" style="margin-top:8px"><b>٣)</b> <span class="num">2<sup>x</sup> + 2<sup>x</sup> ≠ 4<sup>x</sup></span>. الصح: <span class="num">2 × 2<sup>x</sup> = 2<sup>x+1</sup></span>.</div>
+    <div class="warn" style="margin-top:8px"><b>٤)</b> انسى تتأكد: عوّض دايماً في المعادلة الأصلية.</div>
+  </div>
+
+  <div class="card">
+    <audio class="aud" controls preload="none" src="audio/8-1-2-d.mp3" onerror="this.classList.add('hidden')"></audio>
+    <h2>ملخص الدرس</h2>
+    <div class="note">معادلة أسية = المجهول في الأس. الأساسات لازم تتوحّد، وبعدين نساوي الأسس. لو فيه جمع: نخرج عامل مشترك.</div>
+  </div>
+
+  <div class="card">
+    <h2>خطة الكورس (الترم الأول كله)</h2>
+    <ul class="plan">
+      <li class="now"><span class="u">الوحدة ١: الأعداد والعمليات عليها</span><br>1-1 قوى القوى <span class="tag">دلوقتي</span></li>
+      <li class="now"><span class="u">الوحدة ١</span><br>1-2 المعادلات الأسية <span class="tag">دلوقتي</span></li>
+      <li><span class="u">الوحدة ٢: الجبر</span><br>2-1 الدالة التربيعية</li>
+      <li><span class="u">الوحدة ٢</span><br>2-2 مجموعة الأصفار الحقيقية لدوال كثيرات الحدود</li>
+      <li><span class="u">الوحدة ٢</span><br>2-3 دوال الكسور الجبرية النسبية</li>
+      <li><span class="u">الوحدة ٢</span><br>2-4 المجال المشترك وتساوي دوال الكسور الجبرية النسبية</li>
+      <li><span class="u">الوحدة ٢</span><br>2-5 العمليات على الكسور الجبرية النسبية</li>
+      <li><span class="u">الوحدة ٣: الهندسة</span><br>3-1 تشابه المضلعات</li>
+      <li><span class="u">الوحدة ٣</span><br>3-2 تشابه المثلثات</li>
+      <li><span class="u">الوحدة ٣</span><br>3-3 التمدد</li>
+      <li><span class="u">الوحدة ٣</span><br>3-4 النسب المثلثية للزاوية الحادة</li>
+      <li><span class="u">الوحدة ٣</span><br>3-5 النسب المثلثية لبعض الزوايا الخاصة</li>
+      <li><span class="u">الوحدة ٣</span><br>3-6 العلاقة بين ميلي المستقيمين المتوازيين والمتعامدين</li>
+      <li><span class="u">الوحدة ٣</span><br>3-7 معادلة الخط المستقيم</li>
+      <li><span class="u">الوحدة ٤: الإحصاء</span><br>4-1 مقاييس التشتت</li>
+    </ul>
+  </div>
+</div>
+<script>
+function nxt(id,btn){
+  var b=document.querySelectorAll('#'+id+' .st.hide');
+  if(b.length){ b[0].classList.remove('hide'); }
+  if(b.length<=1){ btn.textContent='خلصت ✓'; }
+}
+function rst(id,btn){
+  var all=document.querySelectorAll('#'+id+' .st');
+  all.forEach(function(x,i){ if(i>0) x.classList.add('hide'); });
+  btn.textContent='الخطوة اللي بعدها';
+}
+/* التحدي */
+var cur=null, sc=0, tot=0;
+function sup(x){return '<sup>'+x+'</sup>';}
+function newCh(){
+  var bases=[2,3,5,10], a=bases[Math.floor(Math.random()*bases.length)];
+  var maxE={2:8,3:5,5:4,10:4}[a];
+  var x=1+Math.floor(Math.random()*maxE);
+  var kind=Math.floor(Math.random()*3);
+  if(kind===0){ cur={ans:x,q:a+sup('x')+' = '+Math.pow(a,x)}; }
+  else if(kind===1){ var k=1+Math.floor(Math.random()*4); cur={ans:x-k,q:a+sup('x+'+k)+' = '+Math.pow(a,x)}; }
+  else { cur={ans:-x,q:a+sup('x')+' = 1/'+Math.pow(a,x)}; }
+  document.getElementById('chq').innerHTML='<div class="big num">'+cur.q+'</div>';
+  document.getElementById('chin').value='';document.getElementById('chfb').textContent='';
+}
+function chk(){
+  var v=parseFloat(document.getElementById('chin').value);
+  if(isNaN(v)){document.getElementById('chfb').textContent='اكتب رقم الأول.';return;}
+  tot++;
+  if(Math.abs(v-cur.ans)<1e-9){ sc++; document.getElementById('chfb').textContent='صح ✓ برافو.'; }
+  else { document.getElementById('chfb').textContent='غلط. فكّر: حلّل الرقم لقوة بنفس الأساس وساوي الأسس.'; }
+  document.getElementById('chsc').textContent='نتيجتك: '+sc+' من '+tot;
+}
+newCh();
+/* التدريب */
+var QS=[
+ {q:'<span class="num">2<sup>x</sup> = 64 ، x = ?</span>',o:['5','6','7','8'],c:1,w:'64 = 2⁶ ← x = 6.'},
+ {q:'<span class="num">5<sup>x−1</sup> = 125 ، x = ?</span>',o:['3','4','2','5'],c:1,w:'125 = 5³ ← x−1 = 3 ← x = 4.'},
+ {q:'<span class="num">4<sup>x</sup> = 32 ، x = ?</span>',o:['5/2','8','3','3/2'],c:0,w:'4 = 2² و 32 = 2⁵ ← 2x = 5 ← x = 5/2.'},
+ {q:'<span class="num">3<sup>x</sup> = 1/9 ، x = ?</span>',o:['2','−2','−9','1/2'],c:1,w:'1/9 = 3⁻² ← x = −2.'},
+ {q:'<span class="num">2<sup>x+1</sup> + 2<sup>x</sup> = 24 ، x = ?</span>',o:['2','3','4','8'],c:1,w:'2ˣ(2+1) = 24 ← 2ˣ = 8 ← x = 3.'}
+];
+var done=[], right=0;
+(function(){
+  var host=document.getElementById('quiz');
+  QS.forEach(function(item,i){
+    var d=document.createElement('div'); d.className='q';
+    var opts=item.o.map(function(t,j){return '<button data-i="'+i+'" data-j="'+j+'">'+t+'</button>'}).join('');
+    d.innerHTML='<div class="qt">'+(i+1)+') '+item.q+'</div><div class="opts">'+opts+'</div><div class="fb"></div>';
+    host.appendChild(d);
+  });
+  host.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    var i=+b.getAttribute('data-i'), j=+b.getAttribute('data-j');
+    if(done[i]) return;
+    var item=QS[i], box=b.closest('.q'), fb=box.querySelector('.fb');
+    if(j===item.c){ b.classList.add('ok'); done[i]=1; right++; fb.textContent='صح ✓ '+item.w; }
+    else { b.classList.add('no'); fb.textContent='غلط، جرّب تاني. تلميح: وحّد الأساسات الأول.'; }
+    document.getElementById('score').textContent='نتيجتك: '+right+' من '+QS.length;
+  });
+})();
+</script>
+</body>
+</html>
