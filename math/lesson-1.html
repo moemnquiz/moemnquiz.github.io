@@ -81,6 +81,17 @@
   @media(min-width:720px){ body{font-size:18px;padding:24px} h1{font-size:27px} }
   .aud{width:100%;margin:6px 0 10px;height:40px}
   .aud.hidden{display:none}
+
+  .bn{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;font-weight:800;font-size:20px;flex:0 0 auto;margin-inline-end:8px;vertical-align:middle;padding:0 6px}
+  .bn.sm{min-width:24px;height:24px;font-size:14px;border-radius:7px;margin-inline-end:6px}
+  .law .n{flex:0 0 38px;height:38px;border-radius:11px;background:var(--brand);color:#fff;font-size:21px;font-weight:800;margin-top:2px}
+  .warn.wn{display:flex;gap:6px;align-items:flex-start}
+  .warn.wn .bn{background:#c0392b}
+  .warn.wn .wb{flex:1;min-width:0}
+  .acard{background:#fff7e6;border:1.5px solid #f3d9a4;border-radius:14px;padding:10px 12px;margin:10px 0}
+  .acard .at{font-size:16px;line-height:1.7;margin-bottom:4px}
+  .acard .at small{display:block;color:var(--muted);font-size:13.5px}
+  .acard .aud{margin:4px 0 0}
 </style>
 </head>
 <body>
@@ -94,7 +105,6 @@
 
   <div class="card" data-say="في الدرس ده هنتعلم إزاي نتعامل مع القوى. إيه معنى الأساس والأس، وإيه قوانين القوى، وإزاي نستخدمها في حل المسائل. والدرس اسمه قوى القوى، يعني قوة مرفوعة لقوة تانية.">
     <h2>هنعمل إيه في الدرس؟</h2>
-    <audio class="aud" controls preload="none" src="audio/1-1-1-a.mp3" onerror="this.classList.add('hidden')"></audio>
     <p>١) نفتكر معنى القوة: الأساس والأس.</p>
     <p>٢) نتعلم قوانين القوى السبعة، وأهمهم <span class="num">(a<sup>m</sup>)<sup>n</sup></span>.</p>
     <p>٣) نحل مسألة خطوة خطوة، وبعدها تجرب إنت في «آلة الأسس» والتدريب.</p>
@@ -102,6 +112,7 @@
 
   <div class="card" data-say="نبدأ بالمراجعة. القوة ليها جزئين. الأساس هو الرقم الكبير اللي تحت، والأس هو الرقم الصغير اللي فوق. اثنين أس تلاتة معناها اثنين مضروبة في نفسها تلات مرات، يعني اثنين في اثنين في اثنين، والناتج تمانية.">
     <h2>١) مراجعة سريعة: الأساس والأس</h2>
+    <div class="acard"><div class="at"><span class="bn sm">١</span><b>المقطع الصوتي ١</b> — المراجعة + القوانين ١ إلى ٣<small>تسمعه وانت بتقرا القسم ١ والقوانين ١ و٢ و٣ في القسم ٢</small></div><audio class="aud" controls preload="none" src="audio/1-1-1-a.mp3" onerror="this.classList.add('hidden')"></audio></div>
     <div class="formula"><span class="num">2<sup>3</sup> = 2 × 2 × 2 = 8</span></div>
     <p>• <b>الأساس</b> = الرقم اللي تحت (هنا <span class="num">2</span>)، وده اللي بنكرره.</p>
     <p>• <b>الأس</b> = الرقم الصغير اللي فوق (هنا <span class="num">3</span>)، وده عدد المرات.</p>
@@ -110,7 +121,6 @@
 
   <div class="card" data-say="دلوقتي قوانين القوى. أول قانون: لو بنضرب قوتين لهم نفس الأساس، بنجمع الأسس. تاني قانون: لو بنقسم قوتين لهم نفس الأساس، بنطرح الأسس. تالت قانون وهو أهم واحد: قوة القوة، لو عندنا أساس مرفوع لأس، والقوس كله مرفوع لأس تاني، بنضرب الأسس في بعض. رابع قانون: قوة حاصل الضرب، بنوزع الأس على كل عامل. خامس قانون: قوة خارج القسمة. سادس قانون: أي عدد مش صفر مرفوع للأس صفر يساوي واحد. سابع قانون: الأس السالب معناه مقلوب.">
     <h2>٢) قوانين القوى السبعة</h2>
-    <audio class="aud" controls preload="none" src="audio/2-1-1-b.mp3" onerror="this.classList.add('hidden')"></audio>
 
     <div class="law"><div class="n">1</div><div class="body">
       <div class="rule num">a<sup>m</sup> × a<sup>n</sup> = a<sup>m+n</sup></div>
@@ -130,6 +140,7 @@
       <div class="ex"><span class="num">(3<sup>2</sup>)<sup>4</sup> = 3<sup>8</sup></span></div>
     </div></div>
 
+    <div class="acard"><div class="at"><span class="bn sm">٢</span><b>المقطع الصوتي ٢</b> — القوانين ٤ إلى ٧ + الأخطاء الشائعة<small>القوانين ٤ و٥ و٦ و٧ تحت، وبعدها الأخطاء الشائعة في القسم ٧</small></div><audio class="aud" controls preload="none" src="audio/2-1-1-b.mp3" onerror="this.classList.add('hidden')"></audio></div>
     <div class="law"><div class="n">4</div><div class="body">
       <div class="rule num">(a × b)<sup>n</sup> = a<sup>n</sup> × b<sup>n</sup></div>
       <div class="why">الأس بيتوزع على كل عامل جوه القوس.</div>
@@ -157,7 +168,7 @@
 
   <div class="card" data-say="تعالى نفهم ليه قوة القوة بنضرب الأسس. عندنا تلاتة أس اتنين، كلها مرفوعة لأس تلاتة. القوس ده معناه تلاتة أس اتنين، مضروبة في نفسها تلات مرات. ولما نضرب نفس الأساس بنجمع الأسس، اتنين زائد اتنين زائد اتنين يساوي ستة. يعني الناتج تلاتة أس ستة، واللي هو نفسه اتنين في تلاتة. فبنضرب الأسس.">
     <h2>٣) ليه قوة القوة = ضرب الأسس؟</h2>
-    <audio class="aud" controls preload="none" src="audio/3-1-1-c.mp3" onerror="this.classList.add('hidden')"></audio>
+    <div class="acard"><div class="at"><span class="bn sm">٣</span><b>المقطع الصوتي ٣</b> — ليه قوة القوة = ضرب الأسس + المسألة المحلولة<small>القسم ٣ وبعده القسم ٤ (الخطوات ١ إلى ٤)</small></div><audio class="aud" controls preload="none" src="audio/3-1-1-c.mp3" onerror="this.classList.add('hidden')"></audio></div>
     <p>مثال: <span class="num">(3<sup>2</sup>)<sup>3</sup></span> معناها <span class="num">3<sup>2</sup></span> مضروبة في نفسها ٣ مرات:</p>
     <div class="formula"><span class="num">(3<sup>2</sup>)<sup>3</sup> = 3<sup>2</sup> × 3<sup>2</sup> × 3<sup>2</sup> = 3<sup>2+2+2</sup> = 3<sup>6</sup></span></div>
     <p>و <span class="num">2+2+2</span> هو نفسه <span class="num">2×3</span>. عشان كده: <b>قوة القوة ← نضرب الأسس</b>.</p>
@@ -168,17 +179,17 @@
     <p><b>بسّط:</b> <span class="num">(2<sup>5</sup> × 2<sup>3</sup>) ÷ (2<sup>4</sup>)<sup>2</sup></span></p>
 
     <div class="steps" id="steps">
-      <div class="st hide"><span class="lbl">الخطوة ١ — البسط: نفس الأساس ← نجمع الأسس</span><span class="num">2<sup>5</sup> × 2<sup>3</sup> = 2<sup>5+3</sup> = 2<sup>8</sup></span></div>
-      <div class="st hide"><span class="lbl">الخطوة ٢ — المقام: قوة القوة ← نضرب الأسس</span><span class="num">(2<sup>4</sup>)<sup>2</sup> = 2<sup>4×2</sup> = 2<sup>8</sup></span></div>
-      <div class="st hide"><span class="lbl">الخطوة ٣ — القسمة: نطرح الأسس</span><span class="num">2<sup>8</sup> ÷ 2<sup>8</sup> = 2<sup>8−8</sup> = 2<sup>0</sup></span></div>
-      <div class="st hide"><span class="lbl">الخطوة ٤ — الأس صفر</span><span class="num">2<sup>0</sup> = 1</span> ← الناتج النهائي</div>
+      <div class="st hide"><span class="lbl"><span class="bn sm">١</span>الخطوة ١ — البسط: نفس الأساس ← نجمع الأسس</span><span class="num">2<sup>5</sup> × 2<sup>3</sup> = 2<sup>5+3</sup> = 2<sup>8</sup></span></div>
+      <div class="st hide"><span class="lbl"><span class="bn sm">٢</span>الخطوة ٢ — المقام: قوة القوة ← نضرب الأسس</span><span class="num">(2<sup>4</sup>)<sup>2</sup> = 2<sup>4×2</sup> = 2<sup>8</sup></span></div>
+      <div class="st hide"><span class="lbl"><span class="bn sm">٣</span>الخطوة ٣ — القسمة: نطرح الأسس</span><span class="num">2<sup>8</sup> ÷ 2<sup>8</sup> = 2<sup>8−8</sup> = 2<sup>0</sup></span></div>
+      <div class="st hide"><span class="lbl"><span class="bn sm">٤</span>الخطوة ٤ — الأس صفر</span><span class="num">2<sup>0</sup> = 1</span> ← الناتج النهائي</div>
     </div>
     <div class="row"><button class="btn-main" id="nextStep" onclick="nextStep()">الخطوة اللي بعدها</button><button onclick="resetSteps()">من الأول</button></div>
   </div>
 
   <div class="card">
     <h2>٥) آلة الأسس — جرّب بنفسك</h2>
-    <audio class="aud" controls preload="none" src="audio/4-1-1-d.mp3" onerror="this.classList.add('hidden')"></audio>
+    <div class="acard"><div class="at"><span class="bn sm">٤</span><b>المقطع الصوتي ٤</b> — آلة الأسس + التدريب<small>القسم ٥ والقسم ٦</small></div><audio class="aud" controls preload="none" src="audio/4-1-1-d.mp3" onerror="this.classList.add('hidden')"></audio></div>
     <div data-say="ده تدريب تفاعلي. اختار القانون، وحط الأساس والأسس، واضغط احسب، وهتشوف الخطوات والناتج."></div>
     <div class="tool">
       <div class="tabs" id="tabs">
@@ -205,9 +216,10 @@
 
   <div class="card" data-say="خد بالك من تلات أخطاء شائعة. الأول: في قوة القوة بنضرب الأسس، مش بنجمعهم. التاني: في الضرب بنجمع الأسس، مش بنضربهم. التالت: الأس السالب معناه مقلوب، مش عدد سالب.">
     <h2>٧) أخطاء شائعة — خلّي بالك</h2>
-    <div class="warn"><b>١)</b> <span class="num">(a<sup>m</sup>)<sup>n</sup> ≠ a<sup>m+n</sup></span> — في قوة القوة <b>نضرب</b> الأسس.</div>
-    <div class="warn" style="margin-top:8px"><b>٢)</b> <span class="num">a<sup>m</sup> × a<sup>n</sup> ≠ a<sup>m×n</sup></span> — في الضرب <b>نجمع</b> الأسس.</div>
-    <div class="warn" style="margin-top:8px"><b>٣)</b> <span class="num">2<sup>−3</sup> ≠ −8</span> — الأس السالب معناه <b>1/8</b>.</div>
+    <div class="sub" style="color:var(--muted);font-size:14px">الأخطاء دي اتشرحت صوتياً في آخر المقطع الصوتي ٢</div>
+    <div class="warn wn"><span class="bn">١</span><div class="wb"> <span class="num">(a<sup>m</sup>)<sup>n</sup> ≠ a<sup>m+n</sup></span> — في قوة القوة <b>نضرب</b> الأسس.</div></div>
+    <div class="warn wn" style="margin-top:8px"><span class="bn">٢</span><div class="wb"> <span class="num">a<sup>m</sup> × a<sup>n</sup> ≠ a<sup>m×n</sup></span> — في الضرب <b>نجمع</b> الأسس.</div></div>
+    <div class="warn wn" style="margin-top:8px"><span class="bn">٣</span><div class="wb"> <span class="num">2<sup>−3</sup> ≠ −8</span> — الأس السالب معناه <b>1/8</b>.</div></div>
   </div>
 
   <div class="card">
