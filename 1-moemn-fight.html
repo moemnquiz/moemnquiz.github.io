@@ -33,7 +33,7 @@ input{width:100%;text-align:center;font-size:clamp(26px,8vmin,40px);letter-spaci
 .ch span{display:block;padding:2px 0;text-align:center;line-height:1.25}
 .ch small{display:block;opacity:.75;font-weight:600;font-size:.8em}
 @media (max-height:520px){#chars{grid-template-columns:repeat(6,minmax(0,1fr));max-height:56vh}.ch span{font-size:11px}}
-#top{position:fixed;top:4px;left:4px;z-index:4;display:none;gap:6px;direction:ltr}
+#top{position:fixed;top:78px;left:50%;transform:translateX(-50%);z-index:4;display:none;gap:6px;direction:ltr}
 #top button{min-width:38px;height:34px;border:0;border-radius:10px;background:#0007;color:#fff;font-size:18px;padding:0 6px}
 #pads{position:fixed;inset:0;z-index:3;display:none;pointer-events:none}
 #pads.on{display:block}
@@ -525,7 +525,7 @@ function render(){
  var a=s.f[0],b=s.f[1];
  shadow(cx,a);shadow(cx,b);
  var order=a.y>b.y?[b,a]:(a.st==='atk'?[b,a]:[a,b]);
- order.forEach(function(f){drawF(cx,f,1)});
+ order.forEach(function(f){drawF(cx,f,1.1)});
  s.pr.forEach(function(p){
   var gr=cx.createRadialGradient(p.x,p.y,2,p.x,p.y,26);gr.addColorStop(0,'#fff');gr.addColorStop(.4,'#7ad7ff');gr.addColorStop(1,'rgba(80,160,255,0)');
   cx.fillStyle=gr;cx.beginPath();cx.arc(p.x,p.y,26+Math.sin(p.t*.5)*3,0,7);cx.fill();
