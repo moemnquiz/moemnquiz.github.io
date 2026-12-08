@@ -3,163 +3,214 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#120b24">
-<title>مواجهات الأندية — أونلاين</title>
+<title>مواجهات الأندية</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:#120b24;color:#fff;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;padding:14px 12px 30px;max-width:640px;margin:0 auto}
-h1{font-size:23px;margin:6px 0 2px;text-align:center}
-.sub{text-align:center;color:#b9a7ff;font-size:13px;margin-bottom:14px}
-.pick{background:#1d1340;border:1px solid #3a2a6b;border-radius:16px;padding:12px;margin-bottom:10px}
-label{display:block;font-size:13px;color:#c9bcff;margin:8px 0 6px}
-input[type=text],input[type=password]{width:100%;padding:12px;border-radius:12px;border:1px solid #4a3780;background:#241850;color:#fff;font-size:16px}
-.btn{display:block;width:100%;margin-top:12px;padding:13px;border:0;border-radius:14px;background:#ffd54a;color:#2a1a00;font-weight:800;font-size:16px}
-.btn:disabled{opacity:.5}
-.sug{background:#241850;border:1px solid #4a3780;border-radius:12px;margin-top:6px;max-height:190px;overflow:auto}
-.sug div{padding:11px 12px;font-size:14px;border-bottom:1px solid #33265f}
-.card{background:linear-gradient(180deg,#241850,#180f33);border:1px solid #4a3780;border-radius:20px;padding:16px;margin-top:12px}
-.vs{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
-.tname{flex:1;text-align:center;font-weight:800;font-size:16px;line-height:1.25}
-.tally{display:flex;gap:8px;text-align:center}
-.box{flex:1;background:#150d2e;border:1px solid #3a2a6b;border-radius:14px;padding:10px 4px}
-.box .n{font-size:33px;font-weight:900;line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
-.box .l{font-size:11px;color:#a99bd6;margin-top:2px}
-.box.win .n{color:#ffd54a}.box.draw .n{color:#9fe3ff}
-.meta{color:#9d8fc9;font-size:11px;text-align:center;margin-top:10px;line-height:1.6}
-.warn{background:#3a2a6b;border-radius:12px;padding:10px;font-size:12px;color:#e8e2ff;line-height:1.6;margin-top:10px}
-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}
-th,td{padding:7px 4px;border-bottom:1px solid #33265f;text-align:center}
-th{color:#c9bcff;font-size:11px}
-h2{font-size:15px;margin:14px 0 4px;color:#d9d0ff}
-.msg{text-align:center;color:#a99bd6;font-size:14px;padding:18px 8px;line-height:1.6}
-.foot{text-align:center;color:#8d7fbb;font-size:12px;margin-top:16px;line-height:1.7}
-.foot b{color:#ffd54a}
-.gear{background:none;border:1px solid #4a3780;color:#c9bcff;border-radius:999px;padding:6px 12px;font-size:12px}
+body{margin:0;background:#120e1c;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:14px 12px 40px}
+.wrap{max-width:560px;margin:0 auto}
+h1{font-size:24px;margin:6px 0 2px;text-align:center}
+.sub{text-align:center;color:#9b8fc4;font-size:13px;margin-bottom:14px}
+.card{background:#1d1730;border:1px solid #2f2650;border-radius:16px;padding:14px;margin-bottom:12px}
+.lbl{font-size:13px;color:#a99cd0;margin-bottom:6px}
+input[type=text]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #3a2f63;background:#120e1c;color:#fff;font-size:16px;font-family:inherit}
+input[type=text]:focus{outline:none;border-color:#ffd84d}
+.list{max-height:190px;overflow-y:auto;margin-top:8px;border-radius:12px;background:#150f24}
+.list:empty{display:none}
+.item{padding:11px 13px;border-bottom:1px solid #241c3d;font-size:15px;cursor:pointer}
+.item:last-child{border-bottom:0}
+.item .c{color:#8d80b5;font-size:12px}
+.item.sel{background:#2a2050}
+.item:active{background:#332866}
+button.go{width:100%;padding:15px;border:0;border-radius:14px;background:#ffd84d;color:#1a1330;font-size:18px;font-weight:800;font-family:inherit;cursor:pointer}
+button.go:disabled{opacity:.5}
+.vs{display:flex;align-items:center;justify-content:center;gap:10px;font-size:19px;font-weight:800;text-align:center;flex-wrap:wrap}
+.vs .x{color:#8b78d6}
+.tally{display:flex;gap:8px;margin-top:14px}
+.box{flex:1;background:#241c3d;border-radius:14px;padding:12px 6px;text-align:center}
+.box .n{font-size:30px;font-weight:900;color:#ffd84d;line-height:1.1;white-space:nowrap}
+.box .l{font-size:12px;color:#a99cd0;margin-top:6px;line-height:1.3}
+.meta{text-align:center;color:#9b8fc4;font-size:12px;margin-top:12px}
+.warn{background:#241c3d;border:1px solid #3a2f63;border-radius:12px;padding:10px 12px;font-size:13px;color:#c9bff0;margin-top:12px;line-height:1.6}
+h2{font-size:16px;margin:18px 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{color:#9b8fc4;font-weight:600;text-align:right;padding:6px 4px;border-bottom:1px solid #2f2650;font-size:12px}
+td{padding:8px 4px;border-bottom:1px solid #241c3d;vertical-align:top}
+td.res{white-space:nowrap;font-weight:700}
+.msg{padding:16px;text-align:center;color:#d6ccf5;font-size:15px;line-height:1.7}
+.hide{display:none}
 </style>
 </head>
 <body>
+<div class="wrap">
 <h1>مواجهات الأندية</h1>
-<div class="sub">أي فريقين في الدنيا — بيانات مباشرة</div>
+<div class="sub">اختار أي فريقين وشوف مين كسب أكتر</div>
 
-<div class="pick">
-  <label>الفريق الأول</label>
-  <input id="qa" type="text" placeholder="اكتب اسم الفريق" autocomplete="off">
-  <div class="sug" id="suga"></div>
-  <label>الفريق التاني</label>
-  <input id="qb" type="text" placeholder="اكتب اسم الفريق" autocomplete="off">
-  <div class="sug" id="sugb"></div>
-  <button class="btn" id="go">شوف المواجهة</button>
+<div class="card">
+  <div class="lbl">الفريق الأول</div>
+  <input type="text" id="qa" placeholder="اكتب اسم النادي بالعربي" autocomplete="off">
+  <div class="list" id="la"></div>
 </div>
 
+<div class="card">
+  <div class="lbl">الفريق التاني</div>
+  <input type="text" id="qb" placeholder="اكتب اسم النادي بالعربي" autocomplete="off">
+  <div class="list" id="lb"></div>
+</div>
+
+<button class="go" id="go">شوف المواجهة</button>
 <div id="out"></div>
-
-<div class="foot">
-  <span id="cfgstate">المفتاح: مش متظبط</span> · <button class="gear" id="gear">إعدادات المفتاح</button><br>
-  <b>صنع بواسطة مؤمن</b>
-</div>
-
-<div class="pick" id="cfgbox" style="display:none;margin-top:10px">
-  <label>مفتاح API-Football</label>
-  <input id="key" type="password" placeholder="الصق المفتاح هنا (بيتحفظ على جهازك بس)">
-  <label>أو رابط البروكسي (اختياري)</label>
-  <input id="proxy" type="text" placeholder="https://example.workers.dev">
-  <button class="btn" id="save">حفظ</button>
-  <div class="meta">المفتاح بيتحفظ في المتصفح على جهازك، ومش بيتبعت لأي مكان غير المصدر نفسه.</div>
 </div>
 
 <script>
-var HOST="https://v3.football.api-sports.io";
-var K=localStorage.getItem("af_key")||"";
-var PX=localStorage.getItem("af_proxy")||"";
-var A=null,B=null;
-
-function cfgState(){
-  document.getElementById("cfgstate").textContent = PX? "بروكسي: متظبط" : (K? "المفتاح: متظبط على الجهاز" : "المفتاح: مش متظبط");
+var PROXY = "https://moemn-h2h.momenmohamady6.workers.dev";
+var CLUBS = [{"n": "الأهلي", "id": "1577", "c": "مصر"}, {"n": "الزمالك", "id": "1040", "c": "مصر"}, {"n": "بيراميدز", "id": "1036", "c": "مصر"}, {"n": "الإسماعيلي", "id": "1030", "c": "مصر"}, {"n": "المصري البورسعيدي", "id": "1031", "c": "مصر"}, {"n": "الاتحاد السكندري", "id": "1572", "c": "مصر"}, {"n": "إنبي", "id": "1037", "c": "مصر"}, {"n": "سموحة", "id": "1044", "c": "مصر"}, {"n": "الجونة", "id": "1574", "c": "مصر"}, {"n": "حرس الحدود", "id": "1576", "c": "مصر"}, {"n": "سيراميكا كليوباترا", "id": "14651", "c": "مصر"}, {"n": "البنك الأهلي", "id": "15570", "c": "مصر"}, {"n": "فاركو", "id": "15736", "c": "مصر"}, {"n": "مودرن فيوتشر", "id": "16431", "c": "مصر"}, {"n": "طلائع الجيش", "id": "1039", "c": "مصر"}, {"n": "بتروجيت", "id": "1041", "c": "مصر"}, {"n": "الهلال", "id": "2932", "c": "السعودية"}, {"n": "النصر", "id": "2939", "c": "السعودية"}, {"n": "الاتحاد", "id": "2938", "c": "السعودية"}, {"n": "الأهلي السعودي", "id": "2929", "c": "السعودية"}, {"n": "الشباب", "id": "2940", "c": "السعودية"}, {"n": "الاتفاق", "id": "2934", "c": "السعودية"}, {"n": "التعاون", "id": "2936", "c": "السعودية"}, {"n": "الفتح", "id": "2931", "c": "السعودية"}, {"n": "القادسية", "id": "2933", "c": "السعودية"}, {"n": "الخليج", "id": "2928", "c": "السعودية"}, {"n": "الوحدة", "id": "2937", "c": "السعودية"}, {"n": "ضمك", "id": "2956", "c": "السعودية"}, {"n": "الرياض", "id": "10511", "c": "السعودية"}, {"n": "الفيحاء", "id": "2944", "c": "السعودية"}, {"n": "العروبة", "id": "2961", "c": "السعودية"}, {"n": "مانشستر يونايتد", "id": "33", "c": "إنجلترا"}, {"n": "مانشستر سيتي", "id": "50", "c": "إنجلترا"}, {"n": "ليفربول", "id": "40", "c": "إنجلترا"}, {"n": "أرسنال", "id": "42", "c": "إنجلترا"}, {"n": "تشيلسي", "id": "49", "c": "إنجلترا"}, {"n": "توتنهام", "id": "47", "c": "إنجلترا"}, {"n": "نيوكاسل يونايتد", "id": "34", "c": "إنجلترا"}, {"n": "أستون فيلا", "id": "66", "c": "إنجلترا"}, {"n": "إيفرتون", "id": "45", "c": "إنجلترا"}, {"n": "وست هام", "id": "48", "c": "إنجلترا"}, {"n": "برايتون", "id": "51", "c": "إنجلترا"}, {"n": "كريستال بالاس", "id": "52", "c": "إنجلترا"}, {"n": "نوتنغهام فورست", "id": "65", "c": "إنجلترا"}, {"n": "فولهام", "id": "36", "c": "إنجلترا"}, {"n": "برينتفورد", "id": "55", "c": "إنجلترا"}, {"n": "وولفرهامبتون", "id": "39", "c": "إنجلترا"}, {"n": "ليستر سيتي", "id": "46", "c": "إنجلترا"}, {"n": "ساوثهامبتون", "id": "41", "c": "إنجلترا"}, {"n": "بورنموث", "id": "35", "c": "إنجلترا"}, {"n": "إبسويتش تاون", "id": "57", "c": "إنجلترا"}, {"n": "ريال مدريد", "id": "541", "c": "إسبانيا"}, {"n": "برشلونة", "id": "529", "c": "إسبانيا"}, {"n": "أتلتيكو مدريد", "id": "530", "c": "إسبانيا"}, {"n": "إشبيلية", "id": "536", "c": "إسبانيا"}, {"n": "فالنسيا", "id": "532", "c": "إسبانيا"}, {"n": "فياريال", "id": "533", "c": "إسبانيا"}, {"n": "ريال بيتيس", "id": "543", "c": "إسبانيا"}, {"n": "أتلتيك بلباو", "id": "531", "c": "إسبانيا"}, {"n": "ريال سوسيداد", "id": "548", "c": "إسبانيا"}, {"n": "خيتافي", "id": "546", "c": "إسبانيا"}, {"n": "سيلتا فيغو", "id": "538", "c": "إسبانيا"}, {"n": "إسبانيول", "id": "540", "c": "إسبانيا"}, {"n": "ريال مايوركا", "id": "798", "c": "إسبانيا"}, {"n": "أوساسونا", "id": "727", "c": "إسبانيا"}, {"n": "رايو فاييكانو", "id": "728", "c": "إسبانيا"}, {"n": "جيرونا", "id": "547", "c": "إسبانيا"}, {"n": "ألافيس", "id": "542", "c": "إسبانيا"}, {"n": "لاس بالماس", "id": "534", "c": "إسبانيا"}, {"n": "إنتر ميلان", "id": "505", "c": "إيطاليا"}, {"n": "ميلان", "id": "489", "c": "إيطاليا"}, {"n": "يوفنتوس", "id": "496", "c": "إيطاليا"}, {"n": "نابولي", "id": "492", "c": "إيطاليا"}, {"n": "روما", "id": "497", "c": "إيطاليا"}, {"n": "لاتسيو", "id": "487", "c": "إيطاليا"}, {"n": "أتالانتا", "id": "499", "c": "إيطاليا"}, {"n": "فيورنتينا", "id": "502", "c": "إيطاليا"}, {"n": "بولونيا", "id": "500", "c": "إيطاليا"}, {"n": "تورينو", "id": "503", "c": "إيطاليا"}, {"n": "أودينيزي", "id": "494", "c": "إيطاليا"}, {"n": "جنوى", "id": "495", "c": "إيطاليا"}, {"n": "كالياري", "id": "490", "c": "إيطاليا"}, {"n": "إمبولي", "id": "511", "c": "إيطاليا"}, {"n": "بارما", "id": "523", "c": "إيطاليا"}, {"n": "كومو", "id": "895", "c": "إيطاليا"}, {"n": "بايرن ميونخ", "id": "157", "c": "ألمانيا"}, {"n": "بوروسيا دورتموند", "id": "165", "c": "ألمانيا"}, {"n": "باير ليفركوزن", "id": "168", "c": "ألمانيا"}, {"n": "لايبزيغ", "id": "173", "c": "ألمانيا"}, {"n": "آينتراخت فرانكفورت", "id": "169", "c": "ألمانيا"}, {"n": "شتوتغارت", "id": "172", "c": "ألمانيا"}, {"n": "فولفسبورغ", "id": "161", "c": "ألمانيا"}, {"n": "مونشنغلادباخ", "id": "163", "c": "ألمانيا"}, {"n": "فيردر بريمن", "id": "162", "c": "ألمانيا"}, {"n": "فرايبورغ", "id": "160", "c": "ألمانيا"}, {"n": "هوفنهايم", "id": "167", "c": "ألمانيا"}, {"n": "ماينز", "id": "164", "c": "ألمانيا"}, {"n": "أوغسبورغ", "id": "170", "c": "ألمانيا"}, {"n": "أونيون برلين", "id": "182", "c": "ألمانيا"}, {"n": "بوخوم", "id": "176", "c": "ألمانيا"}, {"n": "باريس سان جيرمان", "id": "85", "c": "فرنسا"}, {"n": "مارسيليا", "id": "81", "c": "فرنسا"}, {"n": "ليون", "id": "80", "c": "فرنسا"}, {"n": "موناكو", "id": "91", "c": "فرنسا"}, {"n": "ليل", "id": "79", "c": "فرنسا"}, {"n": "نيس", "id": "84", "c": "فرنسا"}, {"n": "رين", "id": "94", "c": "فرنسا"}, {"n": "لانس", "id": "116", "c": "فرنسا"}, {"n": "نانت", "id": "83", "c": "فرنسا"}, {"n": "ستراسبورغ", "id": "95", "c": "فرنسا"}, {"n": "مونبلييه", "id": "82", "c": "فرنسا"}, {"n": "تولوز", "id": "96", "c": "فرنسا"}, {"n": "بريست", "id": "106", "c": "فرنسا"}, {"n": "ريمس", "id": "93", "c": "فرنسا"}, {"n": "سانت إتيان", "id": "1063", "c": "فرنسا"}, {"n": "أوكسير", "id": "108", "c": "فرنسا"}, {"n": "بوكا جونيورز", "id": "451", "c": "الأرجنتين"}, {"n": "ريفر بليت", "id": "435", "c": "الأرجنتين"}, {"n": "إندبندينتي", "id": "453", "c": "الأرجنتين"}, {"n": "راسينغ كلوب", "id": "436", "c": "الأرجنتين"}, {"n": "سان لورينزو", "id": "460", "c": "الأرجنتين"}, {"n": "فيليز سارسفيلد", "id": "438", "c": "الأرجنتين"}, {"n": "إستوديانتس", "id": "450", "c": "الأرجنتين"}, {"n": "روزاريو سنترال", "id": "437", "c": "الأرجنتين"}, {"n": "هوراكان", "id": "445", "c": "الأرجنتين"}, {"n": "لانوس", "id": "446", "c": "الأرجنتين"}, {"n": "نيويلز أولد بويز", "id": "457", "c": "الأرجنتين"}, {"n": "تاليريس", "id": "456", "c": "الأرجنتين"}, {"n": "بنفيكا", "id": "211", "c": "البرتغال"}, {"n": "بورتو", "id": "212", "c": "البرتغال"}, {"n": "سبورتنغ لشبونة", "id": "228", "c": "البرتغال"}, {"n": "براغا", "id": "217", "c": "البرتغال"}, {"n": "فيتوريا غيماريش", "id": "224", "c": "البرتغال"}, {"n": "فنربخشة", "id": "611", "c": "تركيا"}, {"n": "غلطة سراي", "id": "645", "c": "تركيا"}, {"n": "بشكتاش", "id": "549", "c": "تركيا"}, {"n": "طرابزون سبور", "id": "998", "c": "تركيا"}, {"n": "باشاك شهير", "id": "564", "c": "تركيا"}, {"n": "قونية سبور", "id": "607", "c": "تركيا"}];
+var MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+var COUNTRY_AR = {"England":"إنجلترا","Spain":"إسبانيا","Italy":"إيطاليا","Germany":"ألمانيا","France":"فرنسا","Egypt":"مصر","Saudi-Arabia":"السعودية","Argentina":"الأرجنتين","Portugal":"البرتغال","Turkey":"تركيا","Europe":"أوروبا","World":"العالم","Brazil":"البرازيل","Netherlands":"هولندا","Russia":"روسيا","Mexico":"المكسيك","USA":"أمريكا","Belgium":"بلجيكا","Scotland":"إسكتلندا","Morocco":"المغرب","Tunisia":"تونس","Algeria":"الجزائر","UAE":"الإمارات","Qatar":"قطر","Kuwait":"الكويت","Jordan":"الأردن"};
+var LEAGUE_EXACT = {
+ "Champions League":"دوري أبطال أوروبا",
+ "UEFA Champions League":"دوري أبطال أوروبا",
+ "Europa League":"الدوري الأوروبي",
+ "UEFA Europa League":"الدوري الأوروبي",
+ "Conference League":"دوري المؤتمر الأوروبي",
+ "UEFA Super Cup":"كأس السوبر الأوروبي",
+ "Club World Cup":"كأس العالم للأندية",
+ "World Cup":"كأس العالم",
+ "Copa Libertadores":"كوبا ليبرتادوريس",
+ "CONMEBOL Libertadores":"كوبا ليبرتادوريس",
+ "Copa Sudamericana":"كوبا سودأمريكانا",
+ "Friendlies Clubs":"مباريات ودية",
+ "Friendlies":"مباريات ودية",
+ "La Liga":"الدوري الإسباني",
+ "Segunda División":"دوري الدرجة التانية الإسباني",
+ "Copa del Rey":"كأس ملك إسبانيا",
+ "Serie A":"الدوري الإيطالي",
+ "Serie B":"دوري الدرجة التانية الإيطالي",
+ "Coppa Italia":"كأس إيطاليا",
+ "Bundesliga":"الدوري الألماني",
+ "2. Bundesliga":"دوري الدرجة التانية الألماني",
+ "DFB Pokal":"كأس ألمانيا",
+ "Ligue 1":"الدوري الفرنسي",
+ "Ligue 2":"دوري الدرجة التانية الفرنسي",
+ "Coupe de France":"كأس فرنسا",
+ "Primeira Liga":"الدوري البرتغالي",
+ "Taça de Portugal":"كأس البرتغال",
+ "Süper Lig":"الدوري التركي",
+ "Turkish Cup":"كأس تركيا",
+ "Liga Profesional Argentina":"الدوري الأرجنتيني",
+ "Copa Argentina":"كأس الأرجنتين",
+ "FA Cup":"كأس الاتحاد الإنجليزي",
+ "League Cup":"كأس الرابطة الإنجليزية",
+ "EFL Trophy":"كأس الرابطة الإنجليزية للدرجات",
+ "Community Shield":"الدرع الخيرية",
+ "Premier League":"الدوري الإنجليزي",
+ "Championship":"دوري الدرجة الأولى الإنجليزي",
+ "Pro League":"الدوري السعودي",
+ "King Cup":"كأس خادم الحرمين الشريفين",
+ "Super Cup":"كأس السوبر",
+ "Cup":"كأس",
+ "League Cup Egypt":"كأس الرابطة المصرية"
+};
+function leagueAr(l){
+  var n = (l && l.name) ? l.name : "";
+  var c = (l && l.country) ? l.country : "";
+  var ca = COUNTRY_AR[c] || "";
+  if(n === "Premier League" && c === "Egypt") return "الدوري المصري";
+  if(n === "Premier League" && c === "Saudi-Arabia") return "الدوري السعودي";
+  if(n === "Pro League" && c === "Egypt") return "الدوري المصري";
+  if(n === "Super Cup") return ca ? ("كأس السوبر " + ca) : "كأس السوبر";
+  if(LEAGUE_EXACT[n]) return LEAGUE_EXACT[n];
+  if(/Cup$/i.test(n)) return ca ? ("كأس " + ca) : n;
+  return n;
 }
-function api(path){
-  var url = PX ? (PX.replace(/\/$/,"")+"/"+path) : (HOST+"/"+path);
-  var opt = {headers:{}};
-  if(!PX && K) opt.headers["x-apisports-key"]=K;
-  return fetch(url,opt).then(function(r){return r.json()});
+function fmtDate(s){
+  if(!s) return "";
+  var d = s.slice(0,10).split("-");
+  var y = d[0], m = parseInt(d[1],10), day = parseInt(d[2],10);
+  if(!m) return s.slice(0,10);
+  return day + " " + MONTHS[m-1] + " " + y;
 }
-function esc(s){return String(s).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function norm(s){
+  return String(s||"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[ًٌٍَُِّْـ]/g,"").replace(/\s+/g," ").trim();
+}
+function esc(s){ return String(s==null?"":s).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]}) }
 
-function search(inp,box,setter){
-  var t=null;
-  inp.addEventListener("input",function(){
-    clearTimeout(t);
-    var q=inp.value.trim();
-    box.innerHTML="";
-    if(q.length<3) return;
-    t=setTimeout(function(){
-      if(!K&&!PX){box.innerHTML='<div>محتاج تحط المفتاح الأول من تحت.</div>';return}
-      api("teams?search="+encodeURIComponent(q)).then(function(j){
-        var rows=(j.response||[]).slice(0,8);
-        if(!rows.length){box.innerHTML='<div>مفيش نتايج</div>';return}
-        box.innerHTML=rows.map(function(x,i){
-          return '<div data-id="'+x.team.id+'" data-name="'+esc(x.team.name)+'">'+esc(x.team.name)+(x.team.country?' — '+esc(x.team.country):'')+'</div>';
-        }).join("");
-        box.querySelectorAll("div[data-id]").forEach(function(d){
-          d.onclick=function(){ setter({id:d.dataset.id,name:d.dataset.name}); inp.value=d.dataset.name; box.innerHTML=""; };
-        });
-      }).catch(function(e){box.innerHTML='<div>مشكلة في الاتصال</div>'});
-    },420);
+var A=null, B=null;
+function renderList(box, q, side){
+  var nq = norm(q);
+  var rows = CLUBS.filter(function(t){
+    if(!nq) return true;
+    return norm(t.n).indexOf(nq) > -1 || norm(t.c).indexOf(nq) > -1;
+  }).slice(0, 60);
+  if(!nq) rows = CLUBS.slice(0,60);
+  box.innerHTML = rows.map(function(t,i){
+    return '<div class="item" data-i="'+CLUBS.indexOf(t)+'">'+esc(t.n)+' <span class="c">— '+esc(t.c)+'</span></div>';
+  }).join("");
+  Array.prototype.forEach.call(box.querySelectorAll(".item"), function(el){
+    el.onclick = function(){
+      var t = CLUBS[parseInt(el.getAttribute("data-i"),10)];
+      if(side==="a"){ A = t; document.getElementById("qa").value = t.n; document.getElementById("la").innerHTML=""; }
+      else { B = t; document.getElementById("qb").value = t.n; document.getElementById("lb").innerHTML=""; }
+    };
   });
 }
-search(document.getElementById("qa"),document.getElementById("suga"),function(t){A=t});
-search(document.getElementById("qb"),document.getElementById("sugb"),function(t){B=t});
+document.getElementById("qa").addEventListener("input", function(){ A=null; renderList(document.getElementById("la"), this.value, "a"); });
+document.getElementById("qb").addEventListener("input", function(){ B=null; renderList(document.getElementById("lb"), this.value, "b"); });
+document.getElementById("qa").addEventListener("focus", function(){ if(!A) renderList(document.getElementById("la"), this.value, "a"); });
+document.getElementById("qb").addEventListener("focus", function(){ if(!B) renderList(document.getElementById("lb"), this.value, "b"); });
 
-function tally(list,aid){
-  var w=0,d=0,l=0,oldest=null,newest=null;
-  list.forEach(function(f){
-    if(f.goals.home==null||f.goals.away==null) return;
-    var home=f.teams.home.id, gh=f.goals.home, ga=f.goals.away;
-    if(home==aid){ if(gh>ga)w++; else if(gh===ga)d++; else l++; }
-    else { if(ga>gh)w++; else if(gh===ga)d++; else l++; }
-    var dt=f.fixture.date.slice(0,10);
-    if(!newest||dt>newest)newest=dt;
-    if(!oldest||dt<oldest)oldest=dt;
-  });
-  return {w:w,d:d,l:l,oldest:oldest,newest:newest};
+function api(a,b){
+  var url = PROXY ? (PROXY.replace(/\/$/,"") + "/?a=" + encodeURIComponent(a) + "&b=" + encodeURIComponent(b)) : "";
+  if(!url) return Promise.reject(new Error("noproxy"));
+  return fetch(url).then(function(r){ return r.json(); });
 }
 
-document.getElementById("go").onclick=function(){
-  var out=document.getElementById("out");
-  if(!A||!B){out.innerHTML='<div class="msg">اختار فريقين من القايمة اللي بتظهر وانت بتكتب.</div>';return}
-  if(!K&&!PX){out.innerHTML='<div class="msg">محتاج تحط مفتاح البيانات من إعدادات المفتاح تحت.</div>';return}
-  if(A.id===B.id){out.innerHTML='<div class="msg">اختار فريقين مختلفين.</div>';return}
-  out.innerHTML='<div class="msg">بيجيب البيانات...</div>';
-  api("fixtures/headtohead?h2h="+A.id+"-"+B.id).then(function(j){
-    var list=j.response||[];
-    if(!list.length){out.innerHTML='<div class="msg">مفيش مواجهات متاحة للمصدر المجاني بين الفريقين دول.</div>';return}
-    var played=list.filter(function(f){return f.goals.home!=null&&f.goals.away!=null});
-    if(!played.length){out.innerHTML='<div class="msg">المصدر رجّع مباريات من غير نتايج. جرّب زوج تاني.</div>';return}
-    var t=tally(played,A.id);
-    var h='<div class="card"><div class="vs"><div class="tname">'+esc(A.name)+'</div><div style="color:#7c68c0;font-weight:800">×</div><div class="tname">'+esc(B.name)+'</div></div>';
-    h+='<div class="tally"><div class="box win"><div class="n">'+t.w+'</div><div class="l">فوز '+esc(A.name)+'</div></div><div class="box draw"><div class="n">'+t.d+'</div><div class="l">تعادل</div></div><div class="box win"><div class="n">'+t.l+'</div><div class="l">فوز '+esc(B.name)+'</div></div></div>';
-    h+='<div class="meta">'+played.length+' مباراة في المصدر (اللي لعبت بس) · من '+t.oldest+' لحد '+t.newest+'</div>';
-    h+='<div class="warn">المصدر المجاني مش بيرجع كل تاريخ المواجهة، بيرجع عدد محدود من المباريات (في الغالب المواسم الأخيرة بس). الأرقام دي عن الفترة اللي فوق.</div>';
-    h+='<h2>آخر المواجهات</h2><table><tr><th>التاريخ</th><th>البطولة</th><th>النتيجة</th></tr>';
-    played.slice().sort(function(x,y){return x.fixture.date<y.fixture.date?1:-1}).slice(0,12).forEach(function(f){
-      h+='<tr><td>'+f.fixture.date.slice(0,10)+'</td><td>'+esc(f.league.name)+'</td><td>'+esc(f.teams.home.name)+' '+f.goals.home+' - '+f.goals.away+' '+esc(f.teams.away.name)+'</td></tr>';
+document.getElementById("go").onclick = function(){
+  var out = document.getElementById("out");
+  if(!A || !B){ out.innerHTML = '<div class="card"><div class="msg">اختار فريقين من القايمة الأول</div></div>'; return; }
+  if(A.id === B.id){ out.innerHTML = '<div class="card"><div class="msg">اختار فريقين مختلفين</div></div>'; return; }
+  out.innerHTML = '<div class="card"><div class="msg">بيجيب البيانات...</div></div>';
+  api(A.id, B.id).then(function(j){
+    if(j && j.errors && j.errors.rateLimit){
+      out.innerHTML = '<div class="card"><div class="msg">المصدر مشغول دلوقتي، استنى دقيقة وجرب تاني</div></div>';
+      return;
+    }
+    var list = (j && j.response) ? j.response : [];
+    var played = list.filter(function(f){ return f.goals && f.goals.home!=null && f.goals.away!=null; });
+    if(!played.length){
+      out.innerHTML = '<div class="card"><div class="msg">مفيش مباريات متاحة بين الفريقين دول في المصدر<br><span style="font-size:13px;color:#9b8fc4">جرب فريقين تانيين</span></div></div>';
+      return;
+    }
+    var w=0,d=0,l=0,oldest=null,newest=null;
+    played.forEach(function(f){
+      var gh=f.goals.home, ga=f.goals.away;
+      if(f.teams.home.id == A.id){ if(gh>ga)w++; else if(gh===ga)d++; else l++; }
+      else { if(ga>gh)w++; else if(gh===ga)d++; else l++; }
+      var dt=f.fixture.date.slice(0,10);
+      if(!newest||dt>newest)newest=dt;
+      if(!oldest||dt<oldest)oldest=dt;
     });
-    h+='</table></div>';
-    out.innerHTML=h;
-  }).catch(function(e){out.innerHTML='<div class="msg">حصلت مشكلة في الاتصال بالمصدر.</div>'});
+    var nameA = A.n, nameB = B.n;
+    var h = '<div class="card">';
+    h += '<div class="vs"><div>'+esc(nameA)+'</div><div class="x">×</div><div>'+esc(nameB)+'</div></div>';
+    h += '<div class="tally">'
+       + '<div class="box"><div class="n">'+w+'</div><div class="l">فوز '+esc(nameA)+'</div></div>'
+       + '<div class="box"><div class="n">'+d+'</div><div class="l">تعادل</div></div>'
+       + '<div class="box"><div class="n">'+l+'</div><div class="l">فوز '+esc(nameB)+'</div></div>'
+       + '</div>';
+    h += '<div class="meta">'+played.length+' مباراة · من '+fmtDate(oldest)+' لحد '+fmtDate(newest)+'</div>';
+    h += '<div class="warn">المصدر المجاني بيرجع آخر المواجهات بس.</div>';
+    h += '<h2>آخر المواجهات</h2><table><tr><th>التاريخ</th><th>البطولة</th><th>النتيجة</th></tr>';
+    played.slice().sort(function(x,y){ return x.fixture.date < y.fixture.date ? 1 : -1; }).slice(0,12).forEach(function(f){
+      var hn = f.teams.home.id == A.id ? nameA : (f.teams.home.id == B.id ? nameB : f.teams.home.name);
+      var an = f.teams.away.id == A.id ? nameA : (f.teams.away.id == B.id ? nameB : f.teams.away.name);
+      h += '<tr><td>'+fmtDate(f.fixture.date)+'</td><td>'+esc(leagueAr(f.league))+'</td><td class="res">'+esc(hn)+' '+f.goals.home+' - '+f.goals.away+' '+esc(an)+'</td></tr>';
+    });
+    h += '</table></div>';
+    out.innerHTML = h;
+  }).catch(function(e){
+    out.innerHTML = '<div class="card"><div class="msg">حصلت مشكلة في الاتصال، جرب تاني</div></div>';
+  });
 };
-
-document.getElementById("gear").onclick=function(){
-  var b=document.getElementById("cfgbox");
-  b.style.display = b.style.display==="none" ? "block" : "none";
-};
-document.getElementById("save").onclick=function(){
-  var k=document.getElementById("key").value.trim();
-  var p=document.getElementById("proxy").value.trim();
-  if(k){localStorage.setItem("af_key",k);K=k}
-  if(p){localStorage.setItem("af_proxy",p);PX=p}
-  cfgState(); document.getElementById("cfgbox").style.display="none";
-};
-cfgState();
 </script>
 </body>
 </html>
