@@ -132,13 +132,15 @@ document.getElementById("go").onclick=function(){
   api("fixtures/headtohead?h2h="+A.id+"-"+B.id).then(function(j){
     var list=j.response||[];
     if(!list.length){out.innerHTML='<div class="msg">مفيش مواجهات متاحة للمصدر المجاني بين الفريقين دول.</div>';return}
-    var t=tally(list,A.id);
+    var played=list.filter(function(f){return f.goals.home!=null&&f.goals.away!=null});
+    if(!played.length){out.innerHTML='<div class="msg">المصدر رجّع مباريات من غير نتايج. جرّب زوج تاني.</div>';return}
+    var t=tally(played,A.id);
     var h='<div class="card"><div class="vs"><div class="tname">'+esc(A.name)+'</div><div style="color:#7c68c0;font-weight:800">×</div><div class="tname">'+esc(B.name)+'</div></div>';
     h+='<div class="tally"><div class="box win"><div class="n">'+t.w+'</div><div class="l">فوز '+esc(A.name)+'</div></div><div class="box draw"><div class="n">'+t.d+'</div><div class="l">تعادل</div></div><div class="box win"><div class="n">'+t.l+'</div><div class="l">فوز '+esc(B.name)+'</div></div></div>';
-    h+='<div class="meta">'+list.length+' مباراة متاحة في المصدر · من '+t.oldest+' لحد '+t.newest+'</div>';
+    h+='<div class="meta">'+played.length+' مباراة في المصدر (اللي لعبت بس) · من '+t.oldest+' لحد '+t.newest+'</div>';
     h+='<div class="warn">المصدر المجاني مش بيرجع كل تاريخ المواجهة، بيرجع عدد محدود من المباريات (في الغالب المواسم الأخيرة بس). الأرقام دي عن الفترة اللي فوق.</div>';
     h+='<h2>آخر المواجهات</h2><table><tr><th>التاريخ</th><th>البطولة</th><th>النتيجة</th></tr>';
-    list.slice().sort(function(x,y){return x.fixture.date<y.fixture.date?1:-1}).slice(0,12).forEach(function(f){
+    played.slice().sort(function(x,y){return x.fixture.date<y.fixture.date?1:-1}).slice(0,12).forEach(function(f){
       h+='<tr><td>'+f.fixture.date.slice(0,10)+'</td><td>'+esc(f.league.name)+'</td><td>'+esc(f.teams.home.name)+' '+f.goals.home+' - '+f.goals.away+' '+esc(f.teams.away.name)+'</td></tr>';
     });
     h+='</table></div>';
