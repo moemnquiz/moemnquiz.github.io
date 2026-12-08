@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1b1035">
+<title>مواجهات الأندية - كام فريق كسب</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:#120b24;color:#fff;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif}
+body{padding:14px 12px 30px;max-width:640px;margin:0 auto}
+h1{font-size:24px;margin:6px 0 2px;text-align:center}
+.sub{text-align:center;color:#b9a7ff;font-size:13px;margin-bottom:14px}
+.pick{background:#1d1340;border:1px solid #3a2a6b;border-radius:16px;padding:12px;margin-bottom:12px}
+.pick label{display:block;font-size:13px;color:#c9bcff;margin-bottom:6px}
+select{width:100%;padding:12px;border-radius:12px;border:1px solid #4a3780;background:#241850;color:#fff;font-size:16px;margin-bottom:10px;appearance:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.chip{background:#241850;border:1px solid #4a3780;color:#e8e2ff;border-radius:999px;padding:8px 12px;font-size:13px}
+.chip:active{background:#3a2a6b}
+.card{background:linear-gradient(180deg,#241850,#180f33);border:1px solid #4a3780;border-radius:20px;padding:16px;margin-bottom:12px}
+.vs{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+.tname{flex:1;text-align:center;font-weight:800;font-size:16px;line-height:1.25}
+.tname small{display:block;font-weight:400;color:#a99bd6;font-size:11px;margin-top:3px}
+.vsx{color:#7c68c0;font-weight:800}
+.tally{display:flex;gap:8px;text-align:center}
+.box{flex:1;background:#150d2e;border:1px solid #3a2a6b;border-radius:14px;padding:10px 4px}
+.box .n{font-size:34px;font-weight:900;line-height:1.1}
+.box .l{font-size:11px;color:#a99bd6;margin-top:2px}
+.box.win .n{color:#ffd54a}
+.box.draw .n{color:#9fe3ff}
+.lead{margin-top:12px;text-align:center;background:#ffd54a;color:#2a1a00;font-weight:800;border-radius:999px;padding:9px 10px;font-size:14px}
+.meta{color:#9d8fc9;font-size:11px;text-align:center;margin-top:10px;line-height:1.5}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}
+th,td{padding:7px 4px;border-bottom:1px solid #33265f;text-align:center}
+th{color:#c9bcff;font-weight:600;font-size:11px}
+td:first-child,th:first-child{text-align:right}
+h2{font-size:15px;margin:16px 0 4px;color:#d9d0ff}
+.empty{text-align:center;color:#a99bd6;font-size:14px;padding:24px 10px;line-height:1.6}
+.foot{text-align:center;color:#8d7fbb;font-size:12px;margin-top:18px;line-height:1.7}
+.foot b{color:#ffd54a}
+</style>
+</head>
+<body>
+<h1>كام فريق كسب؟</h1>
+<div class="sub">اختار فريقين وشوف مين الأكتر فوزًا في تاريخ مواجهاتهم</div>
+
+<div class="pick">
+  <label>الفريق الأول</label>
+  <select id="sa"></select>
+  <label>الفريق التاني</label>
+  <select id="sb"></select>
+</div>
+
+<div class="chips" id="chips"></div>
+<div id="out"></div>
+
+<div class="foot">
+  البيانات تاريخية من ويكيبيديا (مباريات رسمية فقط) وآخر تحديث مكتوب مع كل مواجهة.<br>
+  <b>صنع بواسطة مؤمن</b>
+</div>
+
+<script>
+var RIV = [
+ {a:["ريال مدريد","Real Madrid"], b:["برشلونة","Barcelona"], total:265, aw:107, bw:106, d:52, asOf:"25 أكتوبر 2026",
+  comps:[["الدوري الإسباني",193,81,77,35],["كأس الملك",38,13,17,8],["كأس السوبر الإسباني",19,10,7,2],["دوري أبطال أوروبا",8,3,2,3],["كأس الرابطة",6,0,2,4],["كأس التتويج 1902",1,0,1,0]],
+  src:"El Clásico — Wikipedia"},
+ {a:["الأهلي","Al Ahly"], b:["الزمالك","Zamalek"], total:234, aw:102, bw:53, d:79, asOf:"1 مايو 2026",
+  comps:[["الدوري المصري",132,52,29,51],["كأس مصر",33,17,11,5],["السوبر المصري",10,5,0,5],["كأس السلطان حسين",6,1,3,2],["دوري القاهرة",42,21,9,12],["دوري أبطال أفريقيا",9,6,0,3],["السوبر الأفريقي",2,0,1,1]],
+  src:"Cairo derby — Wikipedia"},
+ {a:["مانشستر يونايتد","Man United"], b:["ليفربول","Liverpool"], total:219, aw:85, bw:73, d:61, asOf:"22 نوفمبر 2026", comps:[],
+  src:"Liverpool–Manchester United rivalry — Wikipedia"},
+ {a:["إنتر ميلان","Inter"], b:["ميلان","Milan"], total:247, aw:91, bw:85, d:71, asOf:"31 أكتوبر 2026",
+  comps:[["الدوري الإيطالي",185,70,58,57],["كأس إيطاليا",29,9,9,11],["السوبر الإيطالي",3,1,0,2],["دوري أبطال أوروبا",6,2,2,2],["البطولة الإيطالية القديمة",14,5,7,2],["الدوري الوطني القديم",8,3,4,1]],
+  src:"Derby della Madonnina — Wikipedia"},
+ {a:["بايرن ميونخ","Bayern"], b:["بوروسيا دورتموند","Dortmund"], total:141, aw:70, bw:38, d:33, asOf:"31 أكتوبر 2026", comps:[],
+  src:"Der Klassiker — Wikipedia"},
+ {a:["بوكا جونيورز","Boca"], b:["ريفر بليت","River"], total:266, aw:95, bw:88, d:84, asOf:"1 نوفمبر 2026",
+  comps:[["الدوري الأرجنتيني",218,81,73,65],["الكؤوس المحلية",16,3,5,8],["كؤوس كونميبول",32,11,10,11]],
+  src:"Superclásico — Wikipedia"},
+ {a:["سيلتيك","Celtic"], b:["رينجرز","Rangers"], total:452, aw:172, bw:172, d:108, asOf:"10 مايو 2026", comps:[],
+  src:"Old Firm — Wikipedia"},
+ {a:["باريس سان جيرمان","PSG"], b:["مارسيليا","Marseille"], total:113, aw:54, bw:35, d:24, asOf:"20 سبتمبر 2026",
+  comps:[["الدوري الفرنسي",94,41,33,20],["كأس فرنسا",14,10,2,2],["كأس الرابطة",2,2,0,0],["كأس السوبر الفرنسي",3,1,0,2]],
+  src:"Le Classique — Wikipedia"}
+];
+
+function find(a,b){
+  for(var i=0;i<RIV.length;i++){
+    var r=RIV[i];
+    if(r.a[0]===a&&r.b[0]===b) return {r:r,rev:false};
+    if(r.a[0]===b&&r.b[0]===a) return {r:r,rev:true};
+  }
+  return null;
+}
+
+var teams=[];
+RIV.forEach(function(r){[r.a[0],r.b[0]].forEach(function(t){if(teams.indexOf(t)<0)teams.push(t)})});
+teams.sort();
+
+var sa=document.getElementById('sa'), sb=document.getElementById('sb');
+function fill(sel,def){
+  sel.innerHTML='<option value="">اختار فريق</option>'+teams.map(function(t){return '<option>'+t+'</option>'}).join('');
+  sel.value=def;
+}
+fill(sa,"ريال مدريد"); fill(sb,"برشلونة");
+
+function countUp(el,to){
+  var t0=null, dur=700;
+  function step(ts){
+    if(!t0)t0=ts;
+    var p=Math.min(1,(ts-t0)/dur);
+    el.textContent=Math.round(to*(0.15+0.85*p*p));
+    if(p<1)requestAnimationFrame(step); else el.textContent=to;
+  }
+  requestAnimationFrame(step);
+}
+
+function render(){
+  var out=document.getElementById('out');
+  var a=sa.value,b=sb.value;
+  if(!a||!b){out.innerHTML='<div class="empty">اختار فريقين من فوق، أو دوس على واحدة من المواجهات المشهورة.</div>';return}
+  if(a===b){out.innerHTML='<div class="empty">اختار فريقين مختلفين.</div>';return}
+  var hit=find(a,b);
+  if(!hit){out.innerHTML='<div class="empty">مفيش بيانات للمواجهة دي في النسخة الأوفلاين.<br>النسخة دي فيها أشهر المواجهات بس، والنسخة الأونلاين هتعرض أي فريقين.</div>';return}
+  var r=hit.r, A=hit.rev?r.b:r.a, B=hit.rev?r.a:r.b;
+  var aw=hit.rev?r.bw:r.aw, bw=hit.rev?r.aw:r.bw;
+  var lead = aw>bw ? (A[0]+' متقدم بـ'+(aw-bw)) : (bw>aw ? (B[0]+' متقدم بـ'+(bw-aw)) : 'متعادلين');
+  var h='<div class="card">';
+  h+='<div class="vs"><div class="tname">'+A[0]+'<small>'+A[1]+'</small></div><div class="vsx">×</div><div class="tname">'+B[0]+'<small>'+B[1]+'</small></div></div>';
+  h+='<div class="tally"><div class="box win"><div class="n" id="n1">0</div><div class="l">فوز '+A[0]+'</div></div>'
+    +'<div class="box draw"><div class="n" id="n2">0</div><div class="l">تعادل</div></div>'
+    +'<div class="box win"><div class="n" id="n3">0</div><div class="l">فوز '+B[0]+'</div></div></div>';
+  h+='<div class="lead">'+lead+'</div>';
+  h+='<div class="meta">'+r.total+' مباراة رسمية · البيانات لحد '+r.asOf+'<br>المصدر: '+r.src+'</div>';
+  if(r.comps&&r.comps.length){
+    h+='<h2>التفصيل حسب البطولة</h2><table><tr><th>البطولة</th><th>مباريات</th><th>'+A[0]+'</th><th>تعادل</th><th>'+B[0]+'</th></tr>';
+    r.comps.forEach(function(c){
+      var ca=hit.rev?c[3]:c[2], cb=hit.rev?c[2]:c[3];
+      h+='<tr><td>'+c[0]+'</td><td>'+c[1]+'</td><td>'+ca+'</td><td>'+c[4]+'</td><td>'+cb+'</td></tr>';
+    });
+    h+='</table>';
+  }
+  h+='</div>';
+  out.innerHTML=h;
+  countUp(document.getElementById('n1'),aw);
+  countUp(document.getElementById('n2'),r.d);
+  countUp(document.getElementById('n3'),bw);
+}
+
+document.getElementById('chips').innerHTML=RIV.map(function(r,i){
+  return '<div class="chip" data-i="'+i+'">'+r.a[0]+' × '+r.b[0]+'</div>';
+}).join('');
+document.getElementById('chips').addEventListener('click',function(e){
+  var t=e.target.closest('.chip'); if(!t)return;
+  var r=RIV[+t.dataset.i];
+  sa.value=r.a[0]; sb.value=r.b[0]; render();
+});
+sa.addEventListener('change',render);
+sb.addEventListener('change',render);
+render();
+</script>
+</body>
+</html>
