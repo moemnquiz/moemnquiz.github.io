@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#120b24">
+<title>مواجهات الأندية — أونلاين</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#120b24;color:#fff;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;padding:14px 12px 30px;max-width:640px;margin:0 auto}
+h1{font-size:23px;margin:6px 0 2px;text-align:center}
+.sub{text-align:center;color:#b9a7ff;font-size:13px;margin-bottom:14px}
+.pick{background:#1d1340;border:1px solid #3a2a6b;border-radius:16px;padding:12px;margin-bottom:10px}
+label{display:block;font-size:13px;color:#c9bcff;margin:8px 0 6px}
+input[type=text],input[type=password]{width:100%;padding:12px;border-radius:12px;border:1px solid #4a3780;background:#241850;color:#fff;font-size:16px}
+.btn{display:block;width:100%;margin-top:12px;padding:13px;border:0;border-radius:14px;background:#ffd54a;color:#2a1a00;font-weight:800;font-size:16px}
+.btn:disabled{opacity:.5}
+.sug{background:#241850;border:1px solid #4a3780;border-radius:12px;margin-top:6px;max-height:190px;overflow:auto}
+.sug div{padding:11px 12px;font-size:14px;border-bottom:1px solid #33265f}
+.card{background:linear-gradient(180deg,#241850,#180f33);border:1px solid #4a3780;border-radius:20px;padding:16px;margin-top:12px}
+.vs{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.tname{flex:1;text-align:center;font-weight:800;font-size:16px;line-height:1.25}
+.tally{display:flex;gap:8px;text-align:center}
+.box{flex:1;background:#150d2e;border:1px solid #3a2a6b;border-radius:14px;padding:10px 4px}
+.box .n{font-size:33px;font-weight:900;line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.box .l{font-size:11px;color:#a99bd6;margin-top:2px}
+.box.win .n{color:#ffd54a}.box.draw .n{color:#9fe3ff}
+.meta{color:#9d8fc9;font-size:11px;text-align:center;margin-top:10px;line-height:1.6}
+.warn{background:#3a2a6b;border-radius:12px;padding:10px;font-size:12px;color:#e8e2ff;line-height:1.6;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}
+th,td{padding:7px 4px;border-bottom:1px solid #33265f;text-align:center}
+th{color:#c9bcff;font-size:11px}
+h2{font-size:15px;margin:14px 0 4px;color:#d9d0ff}
+.msg{text-align:center;color:#a99bd6;font-size:14px;padding:18px 8px;line-height:1.6}
+.foot{text-align:center;color:#8d7fbb;font-size:12px;margin-top:16px;line-height:1.7}
+.foot b{color:#ffd54a}
+.gear{background:none;border:1px solid #4a3780;color:#c9bcff;border-radius:999px;padding:6px 12px;font-size:12px}
+</style>
+</head>
+<body>
+<h1>مواجهات الأندية</h1>
+<div class="sub">أي فريقين في الدنيا — بيانات مباشرة</div>
+
+<div class="pick">
+  <label>الفريق الأول</label>
+  <input id="qa" type="text" placeholder="اكتب اسم الفريق" autocomplete="off">
+  <div class="sug" id="suga"></div>
+  <label>الفريق التاني</label>
+  <input id="qb" type="text" placeholder="اكتب اسم الفريق" autocomplete="off">
+  <div class="sug" id="sugb"></div>
+  <button class="btn" id="go">شوف المواجهة</button>
+</div>
+
+<div id="out"></div>
+
+<div class="foot">
+  <span id="cfgstate">المفتاح: مش متظبط</span> · <button class="gear" id="gear">إعدادات المفتاح</button><br>
+  <b>صنع بواسطة مؤمن</b>
+</div>
+
+<div class="pick" id="cfgbox" style="display:none;margin-top:10px">
+  <label>مفتاح API-Football</label>
+  <input id="key" type="password" placeholder="الصق المفتاح هنا (بيتحفظ على جهازك بس)">
+  <label>أو رابط البروكسي (اختياري)</label>
+  <input id="proxy" type="text" placeholder="https://example.workers.dev">
+  <button class="btn" id="save">حفظ</button>
+  <div class="meta">المفتاح بيتحفظ في المتصفح على جهازك، ومش بيتبعت لأي مكان غير المصدر نفسه.</div>
+</div>
+
+<script>
+var HOST="https://v3.football.api-sports.io";
+var K=localStorage.getItem("af_key")||"";
+var PX=localStorage.getItem("af_proxy")||"";
+var A=null,B=null;
+
+function cfgState(){
+  document.getElementById("cfgstate").textContent = PX? "بروكسي: متظبط" : (K? "المفتاح: متظبط على الجهاز" : "المفتاح: مش متظبط");
+}
+function api(path){
+  var url = PX ? (PX.replace(/\/$/,"")+"/"+path) : (HOST+"/"+path);
+  var opt = {headers:{}};
+  if(!PX && K) opt.headers["x-apisports-key"]=K;
+  return fetch(url,opt).then(function(r){return r.json()});
+}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+
+function search(inp,box,setter){
+  var t=null;
+  inp.addEventListener("input",function(){
+    clearTimeout(t);
+    var q=inp.value.trim();
+    box.innerHTML="";
+    if(q.length<3) return;
+    t=setTimeout(function(){
+      if(!K&&!PX){box.innerHTML='<div>محتاج تحط المفتاح الأول من تحت.</div>';return}
+      api("teams?search="+encodeURIComponent(q)).then(function(j){
+        var rows=(j.response||[]).slice(0,8);
+        if(!rows.length){box.innerHTML='<div>مفيش نتايج</div>';return}
+        box.innerHTML=rows.map(function(x,i){
+          return '<div data-id="'+x.team.id+'" data-name="'+esc(x.team.name)+'">'+esc(x.team.name)+(x.team.country?' — '+esc(x.team.country):'')+'</div>';
+        }).join("");
+        box.querySelectorAll("div[data-id]").forEach(function(d){
+          d.onclick=function(){ setter({id:d.dataset.id,name:d.dataset.name}); inp.value=d.dataset.name; box.innerHTML=""; };
+        });
+      }).catch(function(e){box.innerHTML='<div>مشكلة في الاتصال</div>'});
+    },420);
+  });
+}
+search(document.getElementById("qa"),document.getElementById("suga"),function(t){A=t});
+search(document.getElementById("qb"),document.getElementById("sugb"),function(t){B=t});
+
+function tally(list,aid){
+  var w=0,d=0,l=0,oldest=null,newest=null;
+  list.forEach(function(f){
+    if(f.goals.home==null||f.goals.away==null) return;
+    var home=f.teams.home.id, gh=f.goals.home, ga=f.goals.away;
+    if(home==aid){ if(gh>ga)w++; else if(gh===ga)d++; else l++; }
+    else { if(ga>gh)w++; else if(gh===ga)d++; else l++; }
+    var dt=f.fixture.date.slice(0,10);
+    if(!newest||dt>newest)newest=dt;
+    if(!oldest||dt<oldest)oldest=dt;
+  });
+  return {w:w,d:d,l:l,oldest:oldest,newest:newest};
+}
+
+document.getElementById("go").onclick=function(){
+  var out=document.getElementById("out");
+  if(!A||!B){out.innerHTML='<div class="msg">اختار فريقين من القايمة اللي بتظهر وانت بتكتب.</div>';return}
+  if(!K&&!PX){out.innerHTML='<div class="msg">محتاج تحط مفتاح البيانات من إعدادات المفتاح تحت.</div>';return}
+  if(A.id===B.id){out.innerHTML='<div class="msg">اختار فريقين مختلفين.</div>';return}
+  out.innerHTML='<div class="msg">بيجيب البيانات...</div>';
+  api("fixtures/headtohead?h2h="+A.id+"-"+B.id).then(function(j){
+    var list=j.response||[];
+    if(!list.length){out.innerHTML='<div class="msg">مفيش مواجهات متاحة للمصدر المجاني بين الفريقين دول.</div>';return}
+    var t=tally(list,A.id);
+    var h='<div class="card"><div class="vs"><div class="tname">'+esc(A.name)+'</div><div style="color:#7c68c0;font-weight:800">×</div><div class="tname">'+esc(B.name)+'</div></div>';
+    h+='<div class="tally"><div class="box win"><div class="n">'+t.w+'</div><div class="l">فوز '+esc(A.name)+'</div></div><div class="box draw"><div class="n">'+t.d+'</div><div class="l">تعادل</div></div><div class="box win"><div class="n">'+t.l+'</div><div class="l">فوز '+esc(B.name)+'</div></div></div>';
+    h+='<div class="meta">'+list.length+' مباراة متاحة في المصدر · من '+t.oldest+' لحد '+t.newest+'</div>';
+    h+='<div class="warn">المصدر المجاني مش بيرجع كل تاريخ المواجهة، بيرجع عدد محدود من المباريات (في الغالب المواسم الأخيرة بس). الأرقام دي عن الفترة اللي فوق.</div>';
+    h+='<h2>آخر المواجهات</h2><table><tr><th>التاريخ</th><th>البطولة</th><th>النتيجة</th></tr>';
+    list.slice().sort(function(x,y){return x.fixture.date<y.fixture.date?1:-1}).slice(0,12).forEach(function(f){
+      h+='<tr><td>'+f.fixture.date.slice(0,10)+'</td><td>'+esc(f.league.name)+'</td><td>'+esc(f.teams.home.name)+' '+f.goals.home+' - '+f.goals.away+' '+esc(f.teams.away.name)+'</td></tr>';
+    });
+    h+='</table></div>';
+    out.innerHTML=h;
+  }).catch(function(e){out.innerHTML='<div class="msg">حصلت مشكلة في الاتصال بالمصدر.</div>'});
+};
+
+document.getElementById("gear").onclick=function(){
+  var b=document.getElementById("cfgbox");
+  b.style.display = b.style.display==="none" ? "block" : "none";
+};
+document.getElementById("save").onclick=function(){
+  var k=document.getElementById("key").value.trim();
+  var p=document.getElementById("proxy").value.trim();
+  if(k){localStorage.setItem("af_key",k);K=k}
+  if(p){localStorage.setItem("af_proxy",p);PX=p}
+  cfgState(); document.getElementById("cfgbox").style.display="none";
+};
+cfgState();
+</script>
+</body>
+</html>
