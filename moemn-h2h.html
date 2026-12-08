@@ -24,7 +24,7 @@ select{width:100%;padding:12px;border-radius:12px;border:1px solid #4a3780;backg
 .vsx{color:#7c68c0;font-weight:800}
 .tally{display:flex;gap:8px;text-align:center}
 .box{flex:1;background:#150d2e;border:1px solid #3a2a6b;border-radius:14px;padding:10px 4px}
-.box .n{font-size:34px;font-weight:900;line-height:1.1}
+.box .n{font-size:33px;font-weight:900;line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-0.5px}
 .box .l{font-size:11px;color:#a99bd6;margin-top:2px}
 .box.win .n{color:#ffd54a}
 .box.draw .n{color:#9fe3ff}
@@ -142,9 +142,9 @@ function render(){
   }
   h+='</div>';
   out.innerHTML=h;
-  countUp(document.getElementById('n1'),aw);
-  countUp(document.getElementById('n2'),r.d);
-  countUp(document.getElementById('n3'),bw);
+  document.getElementById('n1').textContent=aw;
+  document.getElementById('n2').textContent=r.d;
+  document.getElementById('n3').textContent=bw;
 }
 
 document.getElementById('chips').innerHTML=RIV.map(function(r,i){
@@ -157,6 +157,8 @@ document.getElementById('chips').addEventListener('click',function(e){
 });
 sa.addEventListener('change',render);
 sb.addEventListener('change',render);
+var hm=location.hash.match(/#(\d+)/);
+if(hm&&RIV[+hm[1]]){sa.value=RIV[+hm[1]].a[0];sb.value=RIV[+hm[1]].b[0];}
 render();
 </script>
 </body>
