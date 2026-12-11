@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس 9: التغير المناخي وتأثيره على النظم البيئية — دراسات اجتماعية 3 إعدادي</title>
+<meta name="description" content="أسباب التغير المناخي، وأثره على الغابات والصحاري والأنهار، وإزاي نواجهه.">
+<meta property="og:title" content="الدرس 9: التغير المناخي وتأثيره على النظم البيئية — دراسات اجتماعية 3 إعدادي">
+<meta property="og:description" content="أسباب التغير المناخي، وأثره على الغابات والصحاري والأنهار، وإزاي نواجهه.">
+<style>
+  :root{
+    --ink:#15213b; --muted:#5b6b8c; --line:#dfe5f2;
+    --brand:#2a3f7e; --brand2:#3f5fb0;
+    --gold:#f5a524; --gold-bg:#fff8e6;
+    --green:#1f8a4c; --green-bg:#e9f7ee;
+    --red:#c0392b; --red-bg:#fdecea;
+    --bg:#eef2fa; --card:#ffffff;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI","Tahoma",system-ui,-apple-system,"Noto Naskh Arabic",sans-serif;
+    font-size:17px; line-height:1.85; padding:14px 12px 40px;
+  }
+  .wrap{max-width:680px;margin:0 auto}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 18px;margin:0 0 14px;box-shadow:0 2px 10px rgba(20,35,80,.05)}
+  h1{font-size:23px;line-height:1.5;margin:6px 0 6px}
+  h2{font-size:19px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+  h3{font-size:17px;margin:14px 0 6px}
+  p{margin:8px 0}
+  .top{background:linear-gradient(160deg,#2a3f7e,#3f5fb0);color:#fff;border:none}
+  .top .kicker{font-size:13px;opacity:.9;letter-spacing:.2px}
+  .top h1{color:#fff;margin-top:8px}
+  .top .sub{font-size:14px;opacity:.92;margin-top:4px}
+  .badge{display:inline-block;background:var(--gold);color:#3a2a00;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-inline-start:6px;vertical-align:middle}
+  .voicebar{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  button{font-family:inherit;font-size:15px;cursor:pointer;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 14px}
+  button:active{transform:scale(.98)}
+  .btn-main{background:var(--gold);border-color:var(--gold);color:#3a2a00;font-weight:700}
+  .btn-ghost{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.45);color:#fff}
+  .spk{background:#eef2fa;border:1px solid var(--line);border-radius:10px;padding:2px 9px;font-size:14px;margin-inline-start:6px}
+  .num{font-family:"Cambria","Georgia",serif;font-weight:700;letter-spacing:.5px;white-space:nowrap;direction:ltr;display:inline-block;unicode-bidi:isolate}
+  .formula{background:var(--gold-bg);border:1px solid #f3d9a4;border-radius:14px;padding:12px;margin:10px 0;text-align:center;font-size:20px}
+  .law{display:flex;gap:10px;align-items:flex-start;border-bottom:1px dashed var(--line);padding:11px 0}
+  .law:last-child{border-bottom:none}
+  .law .n{flex:0 0 26px;height:26px;border-radius:8px;background:#eef2fa;color:var(--brand);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:4px}
+  .law .body{flex:1;min-width:0}
+  .law .rule{font-size:19px}
+  .law .why{color:var(--muted);font-size:14.5px}
+  .law .ex{font-size:15px;color:var(--brand)}
+  .note{background:var(--green-bg);border:1px solid #bfe6cd;border-radius:12px;padding:10px 12px;font-size:15.5px}
+  .warn{background:var(--red-bg);border:1px solid #f3c3bd;border-radius:12px;padding:10px 12px;font-size:15.5px}
+  .steps .st{background:#f7f9fe;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:16px}
+  .steps .st.hide{display:none}
+  .steps .st .lbl{color:var(--muted);font-size:13px;display:block}
+  .tool{background:#f7f9fe;border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .tabs button{font-size:14px;padding:7px 12px}
+  .tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+  .row label{font-size:14.5px;color:var(--muted)}
+  .row input[type=number]{width:74px;font-size:17px;padding:7px;border:1px solid var(--line);border-radius:10px;text-align:center;font-family:inherit}
+  .out{margin-top:10px;font-size:17px;min-height:28px}
+  .out .big{font-size:21px}
+  .q{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:#fff}
+  .q .qt{font-size:17px;margin-bottom:8px}
+  .opts{display:flex;flex-direction:column;gap:8px}
+  .opts button{text-align:right;font-size:16.5px;padding:10px 12px}
+  .opts button.ok{background:var(--green-bg);border-color:var(--green);color:#14603a;font-weight:700}
+  .opts button.no{background:var(--red-bg);border-color:var(--red);color:#8e2418}
+  .fb{font-size:15px;margin-top:8px;color:var(--muted)}
+  ul.plan{list-style:none;padding:0;margin:8px 0}
+  ul.plan li{padding:7px 0;border-bottom:1px dashed var(--line);font-size:15.5px}
+  ul.plan li:last-child{border-bottom:none}
+  ul.plan li .u{color:var(--muted);font-size:13px}
+  ul.plan li.now{background:var(--gold-bg);border-radius:10px;padding-inline:8px}
+  .tag{font-size:12px;background:var(--brand);color:#fff;border-radius:999px;padding:2px 8px;margin-inline-start:6px}
+  .foot{text-align:center;color:var(--muted);font-size:14px;margin-top:18px}
+  .vnote{display:none;font-size:13.5px;color:#8e2418;background:var(--red-bg);border-radius:10px;padding:8px 10px;margin-top:8px}
+  @media(min-width:720px){ body{font-size:18px;padding:24px} h1{font-size:27px} }
+  .aud{width:100%;margin:6px 0 10px;height:40px}
+  .aud.hidden{display:none}
+
+  .bn{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;font-weight:800;font-size:20px;flex:0 0 auto;margin-inline-end:8px;vertical-align:middle;padding:0 6px}
+  .bn.sm{min-width:24px;height:24px;font-size:14px;border-radius:7px;margin-inline-end:6px}
+  .law .n{flex:0 0 38px;height:38px;border-radius:11px;background:var(--brand);color:#fff;font-size:21px;font-weight:800;margin-top:2px}
+  .warn.wn{display:flex;gap:6px;align-items:flex-start}
+  .warn.wn .bn{background:#c0392b}
+  .warn.wn .wb{flex:1;min-width:0}
+  .acard{background:#fff7e6;border:1.5px solid #f3d9a4;border-radius:14px;padding:10px 12px;margin:10px 0}
+  .acard .at{font-size:16px;line-height:1.7;margin-bottom:4px}
+  .acard .at small{display:block;color:var(--muted);font-size:13.5px}
+  .acard .aud{margin:4px 0 0}
+
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15.5px}
+  th,td{border:1px solid var(--line);padding:8px 9px;text-align:right;vertical-align:top}
+  th{background:#eef2fa;color:var(--brand);font-weight:700}
+  tr:nth-child(even) td{background:#fafbfe}
+  details{background:#f7f9fe;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:9px 0}
+  details summary{cursor:pointer;font-weight:700;color:var(--brand);font-size:15.5px}
+  details p{margin:8px 0 2px;font-size:15.5px}
+  .navbtns{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:6px}
+  .navbtns a{flex:1;min-width:130px;text-align:center;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 10px;color:var(--brand);font-size:15.5px;font-weight:700}
+  .navbtns a.gold{background:var(--gold);border-color:var(--gold);color:#3a2a00}
+  .navbtns a.off{opacity:.45;pointer-events:none}
+  a{color:var(--brand2)}
+  .lead{font-size:16.5px}
+  .kv{background:#f7f9fe;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:9px 0;font-size:15.5px}
+  .kv b{color:var(--brand)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="card top">
+    <div class="kicker">الدراسات الاجتماعية • الصف الثالث الإعدادي • الترم الأول</div>
+    <h1>الدرس 9: التغير المناخي وتأثيره على النظم البيئية</h1>
+    <div class="sub">الوحدة الثالثة: النظم البيئية في قارات العالم الجديد</div>
+  </div>
+
+  <div class="card">
+    <h2>هنعمل إيه في الدرس؟</h2>
+    <p>١) تعرف يعني إيه تغير مناخي وأسبابه.</p>
+    <p>٢) تعرف أثره على النظم البيئية في الأمريكتين.</p>
+    <p>٣) تعرف أهم إجراءات المواجهة.</p>
+  </div>
+
+  <div class="card">
+    <h2>١) يعني إيه تغير مناخي؟</h2>
+    <p>التغير المناخي هو تغير طويل المدى في درجات الحرارة وأنماط الأمطار والرياح على مستوى الأرض. المناخ طبيعي بيتغير، لكن المعدل الحالي أسرع بكتير بسبب الأنشطة البشرية.</p>
+  </div>
+
+  <div class="card">
+    <h2>٢) الأسباب</h2>
+    <p><b>غازات الدفيئة</b>: حرق الوقود الأحفوري (فحم وبترول وغاز) بيرفع نسبة ثاني أكسيد الكربون، وغازات تانية زي الميثان، فبتحتجز حرارة أكتر في الجو.</p>
+    <p><b>إزالة الغابات</b>: الأشجار بتشيل CO<sub>2</sub>، ولما تتقطع النسبة بتزيد، وكمان حرقها بيضيف كربون.</p>
+    <p><b>الأنشطة الزراعية والصناعية</b>: وبعض الممارسات زي حرق المخلفات.</p>
+  </div>
+
+  <div class="card">
+    <h2>٣) الأثر على النظم البيئية في قارات العالم الجديد</h2>
+    <p>ارتفاع درجات الحرارة بيغير مواسم الأمطار، وده بيأثر على الأمازون اللي بيعتمد على دورة مائية دقيقة.</p>
+    <p>الجفاف والحرائق بقت أكتر، وده بيهدد الغابات والتنوع الحيوي.</p>
+    <p>ذوبان الجليد في المناطق الشمالية بيأثر على حيوانات المنطقة وعلى مستوى سطح البحر.</p>
+    <p>بعض الأنواع بتهاجر لمناطق أبرد، والأنواع اللي مش قادرة تتحرك معرّضة للانقراض.</p>
+    <div class="note">الأثر مش بيئي بس: الزراعة والثروة الحيوانية والمياه والسكان كلهم بيتأثروا.</div>
+  </div>
+
+  <div class="card">
+    <h2>٤) إزاي نواجه التغير المناخي؟</h2>
+    <p>تقليل الانبعاثات: طاقة متجددة (شمس ورياح)، نقل عام أنضف، وكفاءة استخدام الطاقة.</p>
+    <p>حماية الغابات وإعادة التشجير، ومكافحة إزالة الغابات.</p>
+    <p>التكيف: تحسين إدارة المياه، ومحاصيل تتحمل الجفاف، وحماية السواحل.</p>
+    <p>التعاون الدولي، زي اتفاقية باريس للمناخ اللي بتستهدف تحديد ارتفاع الحرارة.</p>
+  </div>
+
+  <div class="card">
+    <h2>أخطاء شائعة — خلّي بالك</h2>
+    <div class="warn wn" style="margin-top:8px"><span class="bn">١</span><div class="wb">ظن إن التغير المناخي معناه إن الجو بيسخن بس. هو تغير في الأمطار والرياح والمواسم كمان.</div></div>
+    <div class="warn wn" style="margin-top:8px"><span class="bn">٢</span><div class="wb">اعتبار إن المشكلة مسؤولية دولة واحدة. الانبعاثات بتأثر على الكوكب كله.</div></div>
+    <div class="warn wn" style="margin-top:8px"><span class="bn">٣</span><div class="wb">نسيان إن الغابات جزء من الحل، مش المشكلة بس.</div></div>
+  </div>
+
+  <div class="card">
+    <h2>تدريب سريع (٥ أسئلة)</h2>
+    <p style="color:var(--muted);font-size:15px">اختار الإجابة، ولو غلط هقولك السبب وترجع تجرب تاني.</p>
+    <div id="quiz"></div>
+    <div class="out" id="score"></div>
+  </div>
+
+  <div class="card">
+    <h2>أسئلة مقالية قصيرة</h2>
+    <details><summary>اذكر سببين للتغير المناخي وأثر كل واحد على النظم البيئية.</summary><p>١) حرق الوقود الأحفوري بيرفع غازات الدفيئة، فبيسخّن الجو ويغير مواسم الأمطار ويسبب جفاف وحرائق. ٢) إزالة الغابات بتقلل امتصاص CO<sub>2</sub> وبتهدد التنوع الحيوي والأنواع اللي عايشة فيها.</p></details>
+    <details><summary>إيه الفرق بين تقليل الانبعاثات والتكيف؟</summary><p>تقليل الانبعاثات معناه نعالج السبب: طاقة أنضف وحماية غابات. التكيف معناه نتأقلم مع الآثار اللي حصلت: إدارة مياه أفضل، محاصيل تتحمل الجفاف، حماية السواحل.</p></details>
+  </div>
+
+  <div class="card">
+    <h2>خطة الكورس (الترم الأول كله)</h2>
+    <ul class="plan">
+      <li class=""><span class="u">الوحدة الأولى: الملامح الطبيعية والحضارية لقارات العالم الجديد</span><br>موقع ومظاهر سطح قارات العالم الجديد</li>
+      <li class=""><span class="u">الوحدة الأولى: الملامح الطبيعية والحضارية لقارات العالم الجديد</span><br>الحضارات القديمة في الأمريكتين</li>
+      <li class=""><span class="u">الوحدة الأولى: الملامح الطبيعية والحضارية لقارات العالم الجديد</span><br>الكشوف الجغرافية لقارات العالم الجديد</li>
+      <li class=""><span class="u">الوحدة الثانية: مصر في عصر محمد علي وخلفائه</span><br>تولية محمد علي حكم مصر وتثبيت دعائم حكمه</li>
+      <li class=""><span class="u">الوحدة الثانية: مصر في عصر محمد علي وخلفائه</span><br>محمد علي وبناء الدولة الحديثة في مصر</li>
+      <li class=""><span class="u">الوحدة الثانية: مصر في عصر محمد علي وخلفائه</span><br>مصر في عصر خلفاء محمد علي</li>
+      <li class=""><span class="u">الوحدة الثالثة: النظم البيئية في قارات العالم الجديد</span><br>نظم الغابات والحشائش في قارات العالم الجديد</li>
+      <li class=""><span class="u">الوحدة الثالثة: النظم البيئية في قارات العالم الجديد</span><br>النظم البيئية الصحراوية والمائية في قارات العالم الجديد</li>
+      <li class="now"><span class="u">الوحدة الثالثة: النظم البيئية في قارات العالم الجديد</span><br>التغير المناخي وتأثيره على النظم البيئية <span class="tag">دلوقتي</span></li>
+      <li class=""><span class="u">الوحدة الرابعة: الحركة الوطنية في مواجهة الاحتلال البريطاني</span><br>الثورة العرابية وبداية الاحتلال البريطاني لمصر</li>
+      <li class=""><span class="u">الوحدة الرابعة: الحركة الوطنية في مواجهة الاحتلال البريطاني</span><br>كفاح الحركة الوطنية وبناء الوعي الوطني</li>
+    </ul>
+    <div class="note">الترتيب ده من كتاب الوزارة «مصر وقارات العالم الجديد»، الصف الثالث الإعدادي، الترم الأول 2026/2027.</div>
+  </div>
+
+  <div class="card">
+    <div class="navbtns">
+      <a href="lesson-8.html">→ الدرس اللي فات: النظم البيئية الصحراوية والمائية في قارات العالم الجديد</a>
+      <a href="index.html">كل دروس الدراسات</a>
+      <a class="gold" href="lesson-10.html">الدرس الجاي: الثورة العرابية وبداية الاحتلال البريطاني لمصر ←</a>
+    </div>
+  </div>
+
+  <div class="foot">صنع بواسطة مؤمن · الدراسات الاجتماعية • الصف الثالث الإعدادي • الترم الأول</div>
+</div>
+
+<script>
+var QS = [{"q": "أهم غاز دفيئة بيزيد من حرق الوقود:", "o": ["الأكسجين", "ثاني أكسيد الكربون", "النيتروجين", "الهيليوم"], "c": 1, "w": "CO<sub>2</sub> من أهم غازات الدفيئة."}, {"q": "إزالة الغابات بتأثر على المناخ إزاي؟", "o": ["بتقلل الأكسجين بس", "بتقلل امتصاص CO<sub>2</sub> وبتضيف كربون عند الحرق", "مش بتأثر", "بتزود الأمطار"], "c": 1, "w": "الأشجار بتشيل CO<sub>2</sub>، وحرقها بيضيف كربون."}, {"q": "من آثار التغير المناخي على الأمازون:", "o": ["زيادة الأمطار دايمًا", "جفاف وحرائق وتغير المواسم", "اختفاء الأنهار", "برودة شديدة"], "c": 1, "w": "الجفاف والحرائق وتغير مواسم الأمطار من أخطر الآثار."}, {"q": "اتفاقية باريس هدفها إيه؟", "o": ["زيادة الانبعاثات", "الحد من ارتفاع درجة حرارة الأرض", "منع الزراعة", "إلغاء الطاقة المتجددة"], "c": 1, "w": "بتستهدف الحد من ارتفاع حرارة الأرض عالميًا."}, {"q": "أي إجراء بيساعد في المواجهة؟", "o": ["زيادة حرق الفحم", "التوسع في الطاقة المتجددة", "قطع الغابات", "زيادة انبعاثات المصانع"], "c": 1, "w": "الطاقة المتجددة بتقلل الانبعاثات."}];
+var done = {}, right = 0;
+function build(){
+  var host = document.getElementById('quiz'); host.innerHTML = '';
+  QS.forEach(function(item, i){
+    var d = document.createElement('div'); d.className = 'q';
+    var opts = item.o.map(function(t, j){
+      return '<button data-i="'+i+'" data-j="'+j+'">'+t+'</button>';
+    }).join('');
+    d.innerHTML = '<div class="qt">'+(i+1)+') '+item.q+'</div><div class="opts">'+opts+'</div><div class="fb"></div>';
+    host.appendChild(d);
+  });
+  host.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    var i = +b.getAttribute('data-i'), j = +b.getAttribute('data-j');
+    if(done[i]) return;
+    var item = QS[i], box = b.closest('.q'), fb = box.querySelector('.fb');
+    if(j === item.c){ b.classList.add('ok'); done[i] = 1; right++; fb.textContent = 'صح ✓ ' + item.w; }
+    else { b.classList.add('no'); fb.textContent = 'غلط — جرّب تاني. ' + item.w; }
+    document.getElementById('score').textContent = 'نتيجتك: ' + right + ' من ' + QS.length;
+  });
+}
+build();
+</script>
+</body>
+</html>
