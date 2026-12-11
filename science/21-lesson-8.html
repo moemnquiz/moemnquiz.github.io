@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس 8: الانتخاب الطبيعي والانتخاب الصناعي — علوم 3 إعدادي</title>
+<meta name="description" content="عوامل نمو الجماعة، والتنوع أساس الانتخاب، والفرق بين الانتخاب الطبيعي والصناعي.">
+<meta property="og:title" content="الدرس 8: الانتخاب الطبيعي والانتخاب الصناعي — علوم 3 إعدادي">
+<meta property="og:description" content="عوامل نمو الجماعة، والتنوع أساس الانتخاب، والفرق بين الانتخاب الطبيعي والصناعي.">
+<style>
+  :root{
+    --ink:#15213b; --muted:#5b6b8c; --line:#dfe5f2;
+    --brand:#2a3f7e; --brand2:#3f5fb0;
+    --gold:#f5a524; --gold-bg:#fff8e6;
+    --green:#1f8a4c; --green-bg:#e9f7ee;
+    --red:#c0392b; --red-bg:#fdecea;
+    --bg:#eef2fa; --card:#ffffff;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI","Tahoma",system-ui,-apple-system,"Noto Naskh Arabic",sans-serif;
+    font-size:17px; line-height:1.85; padding:14px 12px 40px;
+  }
+  .wrap{max-width:680px;margin:0 auto}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 18px;margin:0 0 14px;box-shadow:0 2px 10px rgba(20,35,80,.05)}
+  h1{font-size:23px;line-height:1.5;margin:6px 0 6px}
+  h2{font-size:19px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+  h3{font-size:17px;margin:14px 0 6px}
+  p{margin:8px 0}
+  .top{background:linear-gradient(160deg,#2a3f7e,#3f5fb0);color:#fff;border:none}
+  .top .kicker{font-size:13px;opacity:.9;letter-spacing:.2px}
+  .top h1{color:#fff;margin-top:8px}
+  .top .sub{font-size:14px;opacity:.92;margin-top:4px}
+  .badge{display:inline-block;background:var(--gold);color:#3a2a00;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-inline-start:6px;vertical-align:middle}
+  .voicebar{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  button{font-family:inherit;font-size:15px;cursor:pointer;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 14px}
+  button:active{transform:scale(.98)}
+  .btn-main{background:var(--gold);border-color:var(--gold);color:#3a2a00;font-weight:700}
+  .btn-ghost{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.45);color:#fff}
+  .spk{background:#eef2fa;border:1px solid var(--line);border-radius:10px;padding:2px 9px;font-size:14px;margin-inline-start:6px}
+  .num{font-family:"Cambria","Georgia",serif;font-weight:700;letter-spacing:.5px;white-space:nowrap;direction:ltr;display:inline-block;unicode-bidi:isolate}
+  .formula{background:var(--gold-bg);border:1px solid #f3d9a4;border-radius:14px;padding:12px;margin:10px 0;text-align:center;font-size:20px}
+  .law{display:flex;gap:10px;align-items:flex-start;border-bottom:1px dashed var(--line);padding:11px 0}
+  .law:last-child{border-bottom:none}
+  .law .n{flex:0 0 26px;height:26px;border-radius:8px;background:#eef2fa;color:var(--brand);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:4px}
+  .law .body{flex:1;min-width:0}
+  .law .rule{font-size:19px}
+  .law .why{color:var(--muted);font-size:14.5px}
+  .law .ex{font-size:15px;color:var(--brand)}
+  .note{background:var(--green-bg);border:1px solid #bfe6cd;border-radius:12px;padding:10px 12px;font-size:15.5px}
+  .warn{background:var(--red-bg);border:1px solid #f3c3bd;border-radius:12px;padding:10px 12px;font-size:15.5px}
+  .steps .st{background:#f7f9fe;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:16px}
+  .steps .st.hide{display:none}
+  .steps .st .lbl{color:var(--muted);font-size:13px;display:block}
+  .tool{background:#f7f9fe;border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .tabs button{font-size:14px;padding:7px 12px}
+  .tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+  .row label{font-size:14.5px;color:var(--muted)}
+  .row input[type=number]{width:74px;font-size:17px;padding:7px;border:1px solid var(--line);border-radius:10px;text-align:center;font-family:inherit}
+  .out{margin-top:10px;font-size:17px;min-height:28px}
+  .out .big{font-size:21px}
+  .q{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:#fff}
+  .q .qt{font-size:17px;margin-bottom:8px}
+  .opts{display:flex;flex-direction:column;gap:8px}
+  .opts button{text-align:right;font-size:16.5px;padding:10px 12px}
+  .opts button.ok{background:var(--green-bg);border-color:var(--green);color:#14603a;font-weight:700}
+  .opts button.no{background:var(--red-bg);border-color:var(--red);color:#8e2418}
+  .fb{font-size:15px;margin-top:8px;color:var(--muted)}
+  ul.plan{list-style:none;padding:0;margin:8px 0}
+  ul.plan li{padding:7px 0;border-bottom:1px dashed var(--line);font-size:15.5px}
+  ul.plan li:last-child{border-bottom:none}
+  ul.plan li .u{color:var(--muted);font-size:13px}
+  ul.plan li.now{background:var(--gold-bg);border-radius:10px;padding-inline:8px}
+  .tag{font-size:12px;background:var(--brand);color:#fff;border-radius:999px;padding:2px 8px;margin-inline-start:6px}
+  .foot{text-align:center;color:var(--muted);font-size:14px;margin-top:18px}
+  .vnote{display:none;font-size:13.5px;color:#8e2418;background:var(--red-bg);border-radius:10px;padding:8px 10px;margin-top:8px}
+  @media(min-width:720px){ body{font-size:18px;padding:24px} h1{font-size:27px} }
+  .aud{width:100%;margin:6px 0 10px;height:40px}
+  .aud.hidden{display:none}
+
+  .bn{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;font-weight:800;font-size:20px;flex:0 0 auto;margin-inline-end:8px;vertical-align:middle;padding:0 6px}
+  .bn.sm{min-width:24px;height:24px;font-size:14px;border-radius:7px;margin-inline-end:6px}
+  .law .n{flex:0 0 38px;height:38px;border-radius:11px;background:var(--brand);color:#fff;font-size:21px;font-weight:800;margin-top:2px}
+  .warn.wn{display:flex;gap:6px;align-items:flex-start}
+  .warn.wn .bn{background:#c0392b}
+  .warn.wn .wb{flex:1;min-width:0}
+  .acard{background:#fff7e6;border:1.5px solid #f3d9a4;border-radius:14px;padding:10px 12px;margin:10px 0}
+  .acard .at{font-size:16px;line-height:1.7;margin-bottom:4px}
+  .acard .at small{display:block;color:var(--muted);font-size:13.5px}
+  .acard .aud{margin:4px 0 0}
+
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15.5px}
+  th,td{border:1px solid var(--line);padding:8px 9px;text-align:right;vertical-align:top}
+  th{background:#eef2fa;color:var(--brand);font-weight:700}
+  tr:nth-child(even) td{background:#fafbfe}
+  details{background:#f7f9fe;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:9px 0}
+  details summary{cursor:pointer;font-weight:700;color:var(--brand);font-size:15.5px}
+  details p{margin:8px 0 2px;font-size:15.5px}
+  .navbtns{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:6px}
+  .navbtns a{flex:1;min-width:130px;text-align:center;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 10px;color:var(--brand);font-size:15.5px;font-weight:700}
+  .navbtns a.gold{background:var(--gold);border-color:var(--gold);color:#3a2a00}
+  .navbtns a.off{opacity:.45;pointer-events:none}
+  a{color:var(--brand2)}
+  .lead{font-size:16.5px}
+  .kv{background:#f7f9fe;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:9px 0;font-size:15.5px}
+  .kv b{color:var(--brand)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="card top">
+    <div class="kicker">العلوم • الصف الثالث الإعدادي • الترم الأول</div>
+    <h1>الدرس 8: الانتخاب الطبيعي والانتخاب الصناعي</h1>
+    <div class="sub">الوحدة الثالثة: تنوع الصفات في الكائنات الحية</div>
+  </div>
+
+  <div class="card">
+    <h2>هنعمل إيه في الدرس؟</h2>
+    <p>١) تعرف العوامل اللي بتتحكم في نمو الجماعة الحيوية.</p>
+    <p>٢) تفهم إزاي الانتخاب الطبيعي بيشتغل بمثال.</p>
+    <p>٣) تعرف يعني إيه انتخاب صناعي وأمثلته.</p>
+    <p>٤) تفرق بين النوعين في جدول.</p>
+  </div>
+
+  <div class="card">
+    <h2>١) نمو الجماعة الحيوية</h2>
+    <p>الجماعة الحيوية عدد الأفراد من نفس النوع في مكان معين. نمو الجماعة بيتأثر بمجموعة عوامل بتتحكم في زيادة أو نقص أعداد أفرادها مع الوقت، وبتتصنف لعوامل بيئية وعوامل حيوية.</p>
+    <table><tr><th>العامل</th><th>أمثلته</th></tr><tr><td>عوامل بيئية</td><td>الغذاء، الماء، درجة الحرارة، الضوء، المساحة المتاحة</td></tr><tr><td>عوامل حيوية</td><td>المفترسات، الأمراض، التنافس بين الأفراد</td></tr></table>
+  </div>
+
+  <div class="card">
+    <h2>٢) التنوع أساس الانتخاب</h2>
+    <p>جوه أي جماعة فيه أفراد مختلفين في صفاتهم. بعض الصفات بتدي ميزة في البيئة الحالية، وبعضها بيبقى عبء.</p>
+    <p>الأفراد اللي عندهم الصفة المفيدة بيعيشوا أطول وبيخلفوا أكتر، فالصفة بتنتشر في الأجيال الجديدة.</p>
+  </div>
+
+  <div class="card">
+    <h2>٣) الانتخاب الطبيعي</h2>
+    <p>الانتخاب الطبيعي معناه إن البيئة هي اللي بتختار الأفراد الأنسب، من غير تدخل من الإنسان.</p>
+    <p>المثال المشهور: الأشنات على جذوع الأشجار. الفراشات فاتحة اللون كانت مخفية على الجذوع المغطاة بالأشنات، فلما التلوث قتل الأشنات وبان لون الجذع الغامق، بقت الفراشات الغامقة هي المخفية والفاتحة بقت باينة ومكشوفة للمفترسات، فزاد عدد الغامق.</p>
+    <div class="note">الانتخاب الطبيعي مش بيخلق صفة جديدة، هو بس بيغير نسبة الأفراد اللي عندهم الصفة في الجماعة.</div>
+  </div>
+
+  <div class="card">
+    <h2>٤) الانتخاب الصناعي</h2>
+    <p>الانتخاب الصناعي معناه إن الإنسان هو اللي بيختار الصفات اللي عايزها ويزوّج الأفراد اللي فيها.</p>
+    <p>أمثلة: تربية أبقار بتدي لبن أكتر، دجاج بيضع بيض أكتر، نباتات بمحصول أعلى أو مقاومة للأمراض.</p>
+  </div>
+
+  <div class="card">
+    <h2>٥) الفرق بينهم</h2>
+    <table><tr><th>الوجه</th><th>الانتخاب الطبيعي</th><th>الانتخاب الصناعي</th></tr><tr><td>مين اللي بيختار</td><td>البيئة</td><td>الإنسان</td></tr><tr><td>الهدف</td><td>الأنسب للبقاء والتكاثر</td><td>صفة يرغبها الإنسان</td></tr><tr><td>السرعة</td><td>بطيء وبياخد أجيال كتير</td><td>أسرع نسبيًا</td></tr><tr><td>أمثلة</td><td>فراشات الأشنات، مقاومة البكتيريا للمضادات</td><td>سلالات الماشية والدواجن والمحاصيل</td></tr></table>
+  </div>
+
+  <div class="card">
+    <h2>٦) مثال حديث: مقاومة المضادات الحيوية</h2>
+    <p>لما المضاد الحيوي بيتاخد كتير أو بشكل ناقص، البكتيريا اللي عندها مقاومة بتعيش وتتكاثر، والبكتيريا الحساسة بتموت. مع الوقت تزيد نسبة البكتيريا المقاومة، وده انتخاب طبيعي عمله الإنسان بشكل غير مباشر.</p>
+  </div>
+
+  <div class="card">
+    <h2>أخطاء شائعة — خلّي بالك</h2>
+    <div class="warn wn" style="margin-top:8px"><span class="bn">١</span><div class="wb">ظن إن الانتخاب الطبيعي بيدّي الكائن إرادة يغيّر نفسه. الكائن ما بيختارش، البيئة هي اللي بتفضل أفراد معينين.</div></div>
+    <div class="warn wn" style="margin-top:8px"><span class="bn">٢</span><div class="wb">الخلط بين الانتخاب الصناعي والطبيعي. الصناعي الإنسان هو اللي بيختار.</div></div>
+    <div class="warn wn" style="margin-top:8px"><span class="bn">٣</span><div class="wb">اعتبار إن نمو الجماعة بيعتمد على الغذاء بس. فيه مفترسات وأمراض ومساحة وحرارة كمان.</div></div>
+  </div>
+
+  <div class="card">
+    <h2>تدريب سريع (٥ أسئلة)</h2>
+    <p style="color:var(--muted);font-size:15px">اختار الإجابة، ولو غلط هقولك السبب وترجع تجرب تاني.</p>
+    <div id="quiz"></div>
+    <div class="out" id="score"></div>
+  </div>
+
+  <div class="card">
+    <h2>أسئلة مقالية قصيرة</h2>
+    <details><summary>قارن بين الانتخاب الطبيعي والصناعي.</summary><p>الطبيعي: البيئة هي اللي بتختار الأفراد الأنسب للبقاء والتكاثر، وبياخد أجيال طويلة، ومثاله فراشات الأشنات. الصناعي: الإنسان هو اللي بيختار الصفة المرغوبة ويزوّج الأفراد، وأسرع نسبيًا، ومثاله تربية الأبقار والدواجن والمحاصيل.</p></details>
+    <details><summary>اشرح إزاي مقاومة البكتيريا للمضادات الحيوية مثال على الانتخاب الطبيعي.</summary><p>لما المضاد الحيوي يستخدم، البكتيريا الحساسة بتموت، والبكتيريا اللي عندها صفة مقاومة بتعيش وتتكاثر، فمع الأجيال تزيد نسبة المقاومة، والبيئة (وجود المضاد) هي اللي اختارت الأفراد الأنسب.</p></details>
+  </div>
+
+  <div class="card">
+    <h2>خطة الكورس (الترم الأول كله)</h2>
+    <ul class="plan">
+      <li class=""><span class="u">الوحدة الأولى: التفاعلات الكيميائية وآثارها البيئية</span><br>أنواع التفاعلات الكيميائية</li>
+      <li class=""><span class="u">الوحدة الأولى: التفاعلات الكيميائية وآثارها البيئية</span><br>تفاعلات الاحتراق والتلوث البيئي</li>
+      <li class=""><span class="u">الوحدة الأولى: التفاعلات الكيميائية وآثارها البيئية</span><br>التدخين ومخاطره</li>
+      <li class=""><span class="u">الوحدة الثانية: الكهربية والمغناطيسية</span><br>التيار الكهربي</li>
+      <li class=""><span class="u">الوحدة الثانية: الكهربية والمغناطيسية</span><br>الدوائر الكهربية</li>
+      <li class=""><span class="u">الوحدة الثانية: الكهربية والمغناطيسية</span><br>القوى الكهربية والمغناطيسية</li>
+      <li class=""><span class="u">الوحدة الثالثة: تنوع الصفات في الكائنات الحية</span><br>الوراثة وتنوع الصفات</li>
+      <li class="now"><span class="u">الوحدة الثالثة: تنوع الصفات في الكائنات الحية</span><br>الانتخاب الطبيعي والانتخاب الصناعي <span class="tag">دلوقتي</span></li>
+      <li class=""><span class="u">الوحدة الرابعة: تأريخ كوكب الأرض</span><br>السجل الحفري</li>
+      <li class=""><span class="u">الوحدة الرابعة: تأريخ كوكب الأرض</span><br>الأزمنة الجيولوجية</li>
+    </ul>
+    <div class="note">الترتيب ده من كتاب الوزارة «اكتشف وتعلم» للعلوم، الصف الثالث الإعدادي، الترم الأول 2026/2027.</div>
+  </div>
+
+  <div class="card">
+    <div class="navbtns">
+      <a href="lesson-7.html">→ الدرس اللي فات: الوراثة وتنوع الصفات</a>
+      <a href="index.html">كل دروس العلوم</a>
+      <a class="gold" href="lesson-9.html">الدرس الجاي: السجل الحفري ←</a>
+    </div>
+  </div>
+
+  <div class="foot">صنع بواسطة مؤمن · العلوم • الصف الثالث الإعدادي • الترم الأول</div>
+</div>
+
+<script>
+var QS = [{"q": "في الانتخاب الطبيعي، مين اللي بيختار؟", "o": ["الإنسان", "البيئة", "الفرد نفسه", "المزارع"], "c": 1, "w": "البيئة هي اللي بتفضل الأفراد الأنسب للبقاء."}, {"q": "أي واحد مثال على انتخاب صناعي؟", "o": ["فراشات الأشنات", "مقاومة البكتيريا للمضاد الحيوي", "تربية أبقار لإنتاج لبن أكتر", "انقراض الديناصورات"], "c": 2, "w": "الإنسان اختار صفة اللبن الغزير وربّى الأفراد اللي فيها."}, {"q": "من العوامل البيئية المؤثرة في نمو الجماعة:", "o": ["المفترسات", "الأمراض", "الماء ودرجة الحرارة", "التنافس"], "c": 2, "w": "الماء والحرارة والغذاء عوامل بيئية، أما المفترسات والأمراض فحيوية."}, {"q": "ليه الفراشات الغامقة زادت بعد التلوث؟", "o": ["بقت أقوى", "بقت مخفية على الجذوع الغامقة", "بقت أسرع", "التلوث قتل الفاتحة فقط"], "c": 1, "w": "لون الجذع بقى غامق، فالغامقة بقت مخفية ونجت أكتر من الفاتحة."}, {"q": "الانتخاب الطبيعي بيعمل إيه في الصفات؟", "o": ["بيخلق صفات جديدة", "بيغير نسبة الأفراد اللي عندهم الصفة", "بيلغي الصفات كلها", "مش بيأثر"], "c": 1, "w": "هو بيفضل أفراد موجودين أصلاً، فبيزود نسبتهم في الجماعة."}];
+var done = {}, right = 0;
+function build(){
+  var host = document.getElementById('quiz'); host.innerHTML = '';
+  QS.forEach(function(item, i){
+    var d = document.createElement('div'); d.className = 'q';
+    var opts = item.o.map(function(t, j){
+      return '<button data-i="'+i+'" data-j="'+j+'">'+t+'</button>';
+    }).join('');
+    d.innerHTML = '<div class="qt">'+(i+1)+') '+item.q+'</div><div class="opts">'+opts+'</div><div class="fb"></div>';
+    host.appendChild(d);
+  });
+  host.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    var i = +b.getAttribute('data-i'), j = +b.getAttribute('data-j');
+    if(done[i]) return;
+    var item = QS[i], box = b.closest('.q'), fb = box.querySelector('.fb');
+    if(j === item.c){ b.classList.add('ok'); done[i] = 1; right++; fb.textContent = 'صح ✓ ' + item.w; }
+    else { b.classList.add('no'); fb.textContent = 'غلط — جرّب تاني. ' + item.w; }
+    document.getElementById('score').textContent = 'نتيجتك: ' + right + ' من ' + QS.length;
+  });
+}
+build();
+</script>
+</body>
+</html>
