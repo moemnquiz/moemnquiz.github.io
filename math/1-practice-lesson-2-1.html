@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ورقة تدريب: الدالة التربيعية — رياضيات 3 إعدادي</title>
+<meta name="description" content="ورقة تدريب على الدرس 2-1 الدالة التربيعية — تالتة إعدادي الترم الأول، ١٢ سؤال من تمارين كتاب الوزارة بالحل.">
+<style>
+
+  :root{
+    --ink:#15213b; --muted:#5b6b8c; --line:#dfe5f2;
+    --brand:#2a3f7e; --brand2:#3f5fb0;
+    --gold:#f5a524; --gold-bg:#fff8e6;
+    --green:#1f8a4c; --green-bg:#e9f7ee;
+    --red:#c0392b; --red-bg:#fdecea;
+    --bg:#eef2fa; --card:#ffffff;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI","Tahoma",system-ui,-apple-system,"Noto Naskh Arabic",sans-serif;
+    font-size:17px; line-height:1.85; padding:14px 12px 40px;
+  }
+  .wrap{max-width:680px;margin:0 auto}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 18px;margin:0 0 14px;box-shadow:0 2px 10px rgba(20,35,80,.05)}
+  h1{font-size:23px;line-height:1.5;margin:6px 0 6px}
+  h2{font-size:19px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+  h3{font-size:17px;margin:14px 0 6px}
+  p{margin:8px 0}
+  .top{background:linear-gradient(160deg,#2a3f7e,#3f5fb0);color:#fff;border:none}
+  .top .kicker{font-size:13px;opacity:.9;letter-spacing:.2px}
+  .top h1{color:#fff;margin-top:8px}
+  .top .sub{font-size:14px;opacity:.92;margin-top:4px}
+  .badge{display:inline-block;background:var(--gold);color:#3a2a00;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-inline-start:6px;vertical-align:middle}
+  .voicebar{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  button{font-family:inherit;font-size:15px;cursor:pointer;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 14px}
+  button:active{transform:scale(.98)}
+  .btn-main{background:var(--gold);border-color:var(--gold);color:#3a2a00;font-weight:700}
+  .btn-ghost{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.45);color:#fff}
+  .spk{background:#eef2fa;border:1px solid var(--line);border-radius:10px;padding:2px 9px;font-size:14px;margin-inline-start:6px}
+  .num{font-family:"Cambria","Georgia",serif;font-weight:700;letter-spacing:.5px;white-space:nowrap;direction:ltr;display:inline-block;unicode-bidi:isolate}
+  .formula{background:var(--gold-bg);border:1px solid #f3d9a4;border-radius:14px;padding:12px;margin:10px 0;text-align:center;font-size:20px}
+  .law{display:flex;gap:10px;align-items:flex-start;border-bottom:1px dashed var(--line);padding:11px 0}
+  .law:last-child{border-bottom:none}
+  .law .n{flex:0 0 26px;height:26px;border-radius:8px;background:#eef2fa;color:var(--brand);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:4px}
+  .law .body{flex:1;min-width:0}
+  .law .rule{font-size:19px}
+  .law .why{color:var(--muted);font-size:14.5px}
+  .law .ex{font-size:15px;color:var(--brand)}
+  .note{background:var(--green-bg);border:1px solid #bfe6cd;border-radius:12px;padding:10px 12px;font-size:15.5px}
+  .warn{background:var(--red-bg);border:1px solid #f3c3bd;border-radius:12px;padding:10px 12px;font-size:15.5px}
+  .steps .st{background:#f7f9fe;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:16px}
+  .steps .st.hide{display:none}
+  .steps .st .lbl{color:var(--muted);font-size:13px;display:block}
+  .tool{background:#f7f9fe;border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .tabs button{font-size:14px;padding:7px 12px}
+  .tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+  .row label{font-size:14.5px;color:var(--muted)}
+  .row input[type=number]{width:74px;font-size:17px;padding:7px;border:1px solid var(--line);border-radius:10px;text-align:center;font-family:inherit}
+  .out{margin-top:10px;font-size:17px;min-height:28px}
+  .out .big{font-size:21px}
+  .q{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:#fff}
+  .q .qt{font-size:17px;margin-bottom:8px}
+  .opts{display:flex;flex-direction:column;gap:8px}
+  .opts button{text-align:right;font-size:16.5px;padding:10px 12px}
+  .opts button.ok{background:var(--green-bg);border-color:var(--green);color:#14603a;font-weight:700}
+  .opts button.no{background:var(--red-bg);border-color:var(--red);color:#8e2418}
+  .fb{font-size:15px;margin-top:8px;color:var(--muted)}
+  ul.plan{list-style:none;padding:0;margin:8px 0}
+  ul.plan li{padding:7px 0;border-bottom:1px dashed var(--line);font-size:15.5px}
+  ul.plan li:last-child{border-bottom:none}
+  ul.plan li .u{color:var(--muted);font-size:13px}
+  ul.plan li.now{background:var(--gold-bg);border-radius:10px;padding-inline:8px}
+  .tag{font-size:12px;background:var(--brand);color:#fff;border-radius:999px;padding:2px 8px;margin-inline-start:6px}
+  .foot{text-align:center;color:var(--muted);font-size:14px;margin-top:18px}
+  .vnote{display:none;font-size:13.5px;color:#8e2418;background:var(--red-bg);border-radius:10px;padding:8px 10px;margin-top:8px}
+  @media(min-width:720px){ body{font-size:18px;padding:24px} h1{font-size:27px} }
+  .aud{width:100%;margin:6px 0 10px;height:40px}
+  .aud.hidden{display:none}
+  canvas{width:100%;max-width:420px;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;display:block;margin:8px auto}
+  input[type=range]{width:100%}
+
+  .bn{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;font-weight:800;font-size:20px;flex:0 0 auto;margin-inline-end:8px;vertical-align:middle;padding:0 6px}
+  .bn.sm{min-width:24px;height:24px;font-size:14px;border-radius:7px;margin-inline-end:6px}
+  .law .n{flex:0 0 38px;height:38px;border-radius:11px;background:var(--brand);color:#fff;font-size:21px;font-weight:800;margin-top:2px}
+  .warn.wn{display:flex;gap:6px;align-items:flex-start}
+  .warn.wn .bn{background:#c0392b}
+  .warn.wn .wb{flex:1;min-width:0}
+  .acard{background:#fff7e6;border:1.5px solid #f3d9a4;border-radius:14px;padding:10px 12px;margin:10px 0}
+  .acard .at{font-size:16px;line-height:1.7;margin-bottom:4px}
+  .acard .at small{display:block;color:var(--muted);font-size:13.5px}
+  .acard .aud{margin:4px 0 0}
+
+
+  /* --- ورقة التدريب --- */
+  .hint{background:var(--gold-bg);border:1px solid #f3d9a4;border-radius:14px;padding:10px 12px;font-size:15.5px}
+  .fx{background:#f7f9fe;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:18px;text-align:center}
+  .fx .lbl{display:block;font-size:13.5px;color:var(--muted);margin-bottom:2px}
+  .q{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 14px;box-shadow:0 2px 10px rgba(20,35,80,.04)}
+  .qh{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .qn{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:32px;border-radius:10px;background:var(--brand);color:#fff;font-weight:800;font-size:17px;padding:0 6px}
+  .qlvl{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:#eef2fa;color:var(--brand)}
+  .qlvl.mid{background:#fff3d6;color:#8a5b00}
+  .qlvl.hard{background:var(--red-bg);color:#8e2418}
+  .qt{font-size:17.5px;line-height:1.9}
+  .qt .f{display:block;margin:8px 0;text-align:center;font-size:19px}
+  details.sol{margin-top:12px;border:1px solid #f3d9a4;border-radius:12px;background:#f7f9fe;overflow:hidden}
+  details.sol>summary{list-style:none;cursor:pointer;padding:10px 12px;text-align:center;font-weight:700;font-size:16px;color:#3a2a00;background:var(--gold);border-radius:11px}
+  details.sol>summary::-webkit-details-marker{display:none}
+  details.sol[open]>summary{background:#eef2fa;color:var(--brand);border-radius:11px 11px 0 0;border-bottom:1px dashed var(--line)}
+  details.sol[open]>summary::after{content:" ✓"}
+  .sol .st{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin:8px;font-size:16px}
+  .sol .st .lbl{color:var(--muted);font-size:13px;display:block}
+  .back{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+  .back a{display:inline-block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 14px;color:var(--brand);font-weight:700;font-size:15px}
+  .back a.gold{background:var(--gold);border-color:var(--gold);color:#3a2a00}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card top">
+    <div class="kicker">الرياضيات • الصف الثالث الإعدادي • الترم الأول</div>
+    <h1>ورقة تدريب: الدرس 2-1 الدالة التربيعية</h1>
+    <div class="sub">١٢ سؤال من تمارين كتاب الوزارة (صفحة ١٤ لـ ٢١) — من السهل للأصعب</div>
+  </div>
+
+  <div class="card">
+    <h2>القوانين اللي محتاجها بس</h2>
+    <div class="fx"><span class="lbl">محور التماثل</span>
+<span class="num" dir="ltr">x = −b / 2a</span></div>
+    <div class="fx"><span class="lbl">الرأس</span><span class="num" dir="ltr">( −b / 2a , f(−b / 2a) )</span></div>
+    <div class="hint">وإشارة <b>a</b> هي اللي تحدد الفتحة: <b>a &gt; 0</b> الفتحة لفوق والقيمة <b>صغرى</b> ، و <b>a &lt; 0</b> الفتحة لتحت والقيمة <b>عظمى</b>.</div>
+    <p style="color:var(--muted);font-size:15px;margin-bottom:0">حاول تحل السؤال في ورقة الأول، وبعدين دوس على «شوف الحل» عشان تتأكد من الخطوات.</p>
+  </div>
+
+  <div class="q">
+    <div class="qh"><span class="qn">١</span><span class="qlvl ">سهل</span></div>
+    <div class="qt">اكتب معاملات الصيغة القياسية للدالة <span class="num" dir="ltr">f(x) = 3x<sup>2</sup> − 5x + 2</span> يعني أوجد <b>a</b> و <b>b</b> و <b>c</b>.</div>
+    <details class="sol"><summary>شوف الحل</summary>
+      <div class="st"><span class="lbl">الصيغة القياسية</span>الصيغة القياسية للدالة التربيعية هي <span class="num" dir="ltr">f(x) = ax<sup>2</sup> + bx + c</span> ، و <b>a ≠ 0</b>.</div>
+      <div class="st"><span class="lbl">معامل x²</span>اللي قدام <span class="num" dir="ltr">x<sup>2</sup></span> هو <b>a = 3</b>.</div>
+      <div class="st"><span class="lbl">معامل x والحد المطلق</span>اللي قدام <b>x</b> بالعلامة اللي معاه <b>b = −5</b> ، والحد اللي لوحده <b>c = 2</b>.</div>
+    </details>
+  </div>
+
+  <div class="q">
+    <div class="qh"><span class="qn">٢</span><span class="qlvl ">سهل</span></div>
+    <div class="qt">إذا كانت <span class="num" dir="ltr">f(x) = (a + 4)x<sup>3</sup> + x<sup>2</sup> − 5x + 6</span> دالة تربيعية، فما قيمة <b>a</b> ؟</div>
+    <details class="sol"><summary>شوف الحل</summary>
+      <div class="st"><span class="lbl">يعني إيه تربيعية</span>الدالة التربيعية أعلى أس فيها <b>2</b> ، فمينفعش يكون فيها <span class="num" dir="ltr">x<sup>3</sup></span>.</div>
+      <div class="st"><span class="lbl">نساوي المعامل بصفر</span>عشان <span class="num" dir="ltr">x<sup>3</sup></span> تختفي لازم معاملها = 0: <span class="num" dir="ltr">a + 4 = 0</span>.</div>
+      <div class="st"><span class="lbl">النتيجة</span>إذن <b>a = −4</b> ، والدالة تبقى <span class="num" dir="ltr">f(x) = x<sup>2</sup> − 5x + 6</span>. <span style="color:var(--muted)">(ده سؤال ٥ من تقييم الدرس ص ٢٠)</span></div>
+    </details>
+  </div>
+
+  <div class="q">
+    <div class="qh"><span class="qn">٣</span><span class="qlvl ">سهل</span></div>
+    <div class="qt">الدالة <span class="num" dir="ltr">f(x) = −2x<sup>2</sup> + 8x − 3</span> — منحناها بيفتح لفوق ولا لتحت؟ وفيه قيمة عظمى ولا صغرى؟</div>
+    <details class="sol"><summary>شوف الحل</summary>
+      <div class="st"><span class="lbl">إشارة a</span><b>a = −2</b> وهو عدد سالب.</div>
+      <div class="st"><span class="lbl">اتجاه الفتحة</span>إشارة <b>a</b> هي اللي تحدد الفتحة: سالب ← الفتحة <b>لتحت</b> ↓.</div>
+      <div class="st"><span class="lbl">نوع القيمة</span>المنحنى اللي بيفتح لتحت رأسه أعلى نقطة فيه، فيبقى للدالة <b>قيمة عظمى</b>.</div>
+    </details>
+  </div>
+
+  <div class="q">
+    <div class="qh"><span class="qn">٤</span><span class="qlvl ">سهل</span></div>
+    <div class="qt">أوجد معادلة محور تماثل منحنى الدالة <span class="num" dir="ltr">f(x) = x<sup>2</sup> − 6x + 5</span>.</div>
+    <details class="sol"><summary>شوف الحل</summary>
+      <div class="st"><span class="lbl">نحدد a و b</span><b>a = 1</b> و <b>b = −6</b>.</div>
+      <div class="st"><span class="lbl">نعوّض في القانون</span><span class="num" dir="ltr">x = −b / 2a = −(−6) / (2 × 1)</span></div>
+      <div class="st"><span class="lbl">النتيجة</span>إذن محور التماثل هو <span class="num" dir="ltr">x = 3</span> — خد بالك من السالب في السالب بتبقى موجب.</div>
+    </details>
+  </div>
+
+  <div class="q">
+    <div class="qh"><span class="qn">٥</span><span class="qlvl mid">متوسط</span></div>
+    <div class="qt">أوجد رأس منحنى الدالة <span class="num" dir="ltr">f(x) = x<sup>2</sup> − 4x + 7</span> ، وهل هي قيمة عظمى ولا صغرى؟</div>
+    <details class="sol"><summary>شوف الحل</summary>
+      <div class="st"><span class="lbl">الإحداثي السيني</span><span class="num" dir="ltr">h = −b / 2a = −(−4) / 2 = 2</span></div>
+      <div class="st"><span class="lbl">الإحداثي الصادي</span><span class="num" dir="ltr">f(2) = 4 − 8 + 7 = 3</span> ← الرأس <b>(2 , 3)</b>.</div>
+      <div class="st"><span class="lbl">عظمى ولا صغرى</span>بما إن <b>a = 1</b> موجب فالفتحة لفوق، إذن الرأس <b>قيمة صغرى = 3</b>.</div>
+    </details>
+  </div>
+
+  <div class="q">
+    <div class="qh"><span class="qn">٦</span><span class="qlvl mid">متوسط</span></div>
+    <div class="qt">الدالة مكتوبة بصيغة الرأس: <span class="num" dir="ltr">f(x) = 2(x − 3)<sup>2</sup> + 1</span> — أوجد الرأس، والقيمة الصغرى أو العظمى.</div>
+    <details class="sol"><summary>شوف الحل</summary>
+      <div class="st"><span class="lbl">نطابق الصيغة</span>صيغة الرأس هي <span class="num" dir="ltr">f(x) = a(x − h)<sup>2</sup> + k</span> والرأس <b>(h , k)</b>.</div>
+      <div class="st"><span class="lbl">نطلع h و k</span><b>h = 3</b> و <b>k = 1</b> ← الرأس <b>(3 , 1)</b>.</div>
+      <div class="st"><span class="lbl">عظمى ولا صغرى</span><b>a = 2</b> موجب ← الفتحة لفوق ← <b>قيمة صغرى = 1</b>.</div>
+    </details>
+  </div>
+
+  <div class="q">
+    <div class="qh"><span class="qn">٧</span><span class="qlvl mid">متوسط</span></div>
+    <div class="qt">حوّل الدالة <span class="num" dir="ltr">f(x) = x<sup>2</sup> + 6x + 5</span> لصيغة الرأس، ثم اكتب الرأس.</div>
+    <details class="sol"><summary>شوف الحل</summary>
+      <div class="st"><span class="lbl">نص معامل x</span>6 ÷ 2 = 3 ، ومربعها <b>9</b>.</div>
+      <div class="st"><span class="lbl">نضيف ونطرح 9</span><span class="num" dir="ltr">x<sup>2</sup> + 6x + 9 − 9 + 5 = (x + 3)<sup>2</sup> − 4</span></div>
+      <div class="st"><span class="lbl">الرأس</span><b>h = −3</b> و <b>k = −4</b> ← الرأس <b>(−3 , −4)</b>.</div>
+    </details>
+  </div>
+
+  <div class="q">
+    <div class="qh"><span class="qn">٨</span><span class="qlvl mid">متوسط</span></div>
+    <div class="qt">الدالة <span class="num" dir="ltr">f(x) = x<sup>2</sup> − 6x + 14</span> — فين بتقطع محور الصادات؟ وإيه أصغر قيمة ليها؟</div>
+    <details class="sol"><summary>شوف الحل</summary>
+      <div class="st"><span class="lbl">التقاطع مع محور y</span>نعوّض <b>x = 0</b> ← <b>f(0) = 14</b> ← النقطة <b>(0 , 14)</b>.</div>
+      <div class="st"><span class="lbl">محور التماثل</span><span class="num" dir="ltr">x = −b / 2a = 6 / 2 = 3</span></div>
+      <div class="st"><span class="lbl">أصغر قيمة</span><span class="num" dir="ltr">f(3) = 9 − 18 + 14 = 5</span> ← <b>القيمة الصغرى = 5</b>.</div>
+    </details>
+  </div>
+
+  <div class="q">
+    <div class="qh"><span class="qn">٩</span><span class="qlvl hard">متوسط</span></div>
+    <div class="qt">كمّل جدول القيم للدالة <span class="num" dir="ltr">f(x) = x<sup>2</sup> − 2x − 3</span> عند <span class="num" dir="ltr">x = −1 , 0 , 1 , 2 , 3</span> ، وبعدين اكتب رأس المنحنى.</div>
+    <details class="sol"><summary>شوف الحل</summary>
+      <div class="st"><span class="lbl">نعوّض في الدالة</span><span class="num" dir="ltr">f(−1) = 1 + 2 − 3 = 0</span> ، <span class="num" dir="ltr">f(0) = −3</span> ، <span class="num" dir="ltr">f(1) = 1 − 2 − 3 = −4</span> ، <span class="num" dir="ltr">f(2) = 4 − 4 − 3 = −3</span> ، <span class="num" dir="ltr">f(3) = 9 − 6 − 3 = 0</span>.</div>
+      <div class="st"><span class="lbl">الجدول</span>(−1 , 0) ، (0 , −3) ، (1 , −4) ، (2 , −3) ، (3 , 0).</div>
+      <div class="st"><span class="lbl">الرأس</span>أقل قيمة في الجدول عند <b>x = 1</b> ← الرأس <b>(1 , −4)</b> وهي القيمة الصغرى، والمنحنى متماثل حواليها.</div>
+    </details>
+  </div>
+
+  <div class="q">
+    <div class="qh"><span class="qn">١٠</span><span class="qlvl hard">أصعب</span></div>
+    <div class="qt"><b>مسألة الدلافين (ص ١٤):</b> أثناء عرض أحد الدلافين، مسار الدلفين فوق سطح الماء بيتمثل بالدالة <span class="num" dir="ltr">f(x) = −0.2x<sup>2</sup> + 2x</span> حيث <b>f</b> الارتفاع بالمتر و <b>x</b> المسافة الأفقية بالمتر. إيه أقصى ارتفاع يوصل إليه الدلفين؟</div>
+    <details class="sol"><summary>شوف الحل</summary>
+      <div class="st"><span class="lbl">نوع القيمة</span><b>a = −0.2</b> سالب ← الفتحة لتحت ← الدالة لها <b>قيمة عظمى</b> عند رأس المنحنى.</div>
+      <div class="st"><span class="lbl">إحداثي الرأس</span><span class="num" dir="ltr">x = −b / 2a = −2 / (2 × −0.2) = 5</span> متر.</div>
+      <div class="st"><span class="lbl">أقصى ارتفاع</span><span class="num" dir="ltr">f(5) = −0.2(25) + 2(5) = −5 + 10 = 5</span> ← أقصى ارتفاع <b>5 متر</b> على مسافة 5 متر أفقياً.</div>
+    </details>
+  </div>
+
+  <div class="q">
+    <div class="qh"><span class="qn">١١</span><span class="qlvl hard">أصعب</span></div>
+    <div class="qt"><b>مسألة الكرة (ص ١٨ و٢١):</b> لاعب ركل كرة، وارتفاعها عن سطح الأرض بالمتر بعد <b>t</b> ثانية بيتمثل بالدالة <span class="num" dir="ltr">h(t) = −(t − 4)<sup>2</sup> + 16</span> حيث <span class="num" dir="ltr">0 ≤ t ≤ 8</span>. إيه أقصى ارتفاع توصل له الكرة؟ وفي أي ثانية؟</div>
+    <details class="sol"><summary>شوف الحل</summary>
+      <div class="st"><span class="lbl">نطابق صيغة الرأس</span>الصيغة <span class="num" dir="ltr">a(t − h)<sup>2</sup> + k</span> ← الرأس <b>(4 , 16)</b> و <b>a = −1</b> سالب.</div>
+      <div class="st"><span class="lbl">نوع القيمة</span>الفتحة لتحت ← الرأس <b>قيمة عظمى</b> ← أقصى ارتفاع <b>16 متر</b>.</div>
+      <div class="st"><span class="lbl">الزمن</span>أقصى ارتفاع بيحصل عند <b>t = 4</b> ثانية، وبعدها الكرة تنزل تاني.</div>
+    </details>
+  </div>
+
+  <div class="q">
+    <div class="qh"><span class="qn">١٢</span><span class="qlvl hard">أصعب</span></div>
+    <div class="qt"><b>تفكير إبداعي (ص ٢١):</b> إذا كانت <span class="num" dir="ltr">f(x) = x<sup>2</sup> − 10x + k</span> وكان رأس المنحنى <b>V</b> يبعد عن نقطة الأصل بمسافة <b>13</b> وحدة طول، فما قيم <b>k</b> الممكنة؟</div>
+    <details class="sol"><summary>شوف الحل</summary>
+      <div class="st"><span class="lbl">إحداثيات الرأس</span><span class="num" dir="ltr">h = 10 / 2 = 5</span> و <span class="num" dir="ltr">k<sub>v</sub> = f(5) = 25 − 50 + k = k − 25</span> ← الرأس <b>(5 , k − 25)</b>.</div>
+      <div class="st"><span class="lbl">نستخدم البعد عن الأصل</span>بفيثاغورس: <span class="num" dir="ltr">5<sup>2</sup> + (k − 25)<sup>2</sup> = 13<sup>2</sup></span> ← <span class="num" dir="ltr">25 + (k − 25)<sup>2</sup> = 169</span> ← <span class="num" dir="ltr">(k − 25)<sup>2</sup> = 144</span>.</div>
+      <div class="st"><span class="lbl">نأخذ الجذرين</span><span class="num" dir="ltr">k − 25 = ±12</span> ← <b>k = 37</b> أو <b>k = 13</b> (الحالتين صح، لأن الرأس ممكن يبقى فوق الأصل أو تحته).</div>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2>خلّصت الورقة؟</h2>
+    <div class="note">راجع الدرس تاني لو حاجة وقفت معاك، وجرّب الخمس أسئلة اللي في آخر صفحة الدرس كمان.</div>
+    <div class="back">
+      <a class="gold" href="lesson-3.html">ارجع لدرس الدالة التربيعية</a>
+      <a href="index.html">كل دروس الرياضيات</a>
+    </div>
+  </div>
+
+  <div class="foot">صنع بواسطة مؤمن · الرياضيات • الصف الثالث الإعدادي • الترم الأول</div>
+</div>
+</body>
+</html>
