@@ -6,89 +6,179 @@
 <meta name="theme-color" content="#0f5132">
 <title>تحميل السور</title>
 <link rel="stylesheet" href="app.css">
+<style>
+  .recs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}
+  .recs::-webkit-scrollbar{display:none}
+  .rec{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--green);
+    border-radius:999px;padding:8px 14px;font-size:14px;font-family:inherit;cursor:pointer;white-space:nowrap}
+  .rec.on{background:var(--green);border-color:var(--green);color:#fff}
+  .filters{display:flex;gap:8px;margin-top:2px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);background:#fff;color:var(--green);border-radius:999px;
+    padding:6px 12px;font-size:13px;font-family:inherit;cursor:pointer}
+  .chip.on{background:#eef6ef;border-color:#bcd8c6;font-weight:700}
+  .dlrow{display:flex;align-items:center;gap:9px;padding:9px 2px;border-bottom:1px solid var(--line)}
+  .dlrow .no{flex:0 0 34px;width:34px;height:34px;border-radius:10px;background:var(--soft);
+    color:var(--green);display:grid;place-items:center;font-size:13px;font-weight:700}
+  .dlrow .nm{flex:1;min-width:0}
+  .dlrow .nm b{display:block;font-size:15px;line-height:1.5}
+  .dlrow .nm small{color:var(--muted);font-size:11.5px}
+  .dlrow .acts{display:flex;gap:6px;flex:0 0 auto}
+  .mini{border:1px solid var(--line);background:#fff;color:var(--green);border-radius:10px;
+    padding:7px 10px;font-size:13px;font-family:inherit;cursor:pointer;white-space:nowrap}
+  .mini.solid{background:var(--green);color:#fff;border-color:var(--green)}
+  .nowplaying{position:sticky;top:44px;z-index:15;margin:0 0 8px;background:#eef6ef;
+    border:1px solid #bcd8c6;border-radius:12px;padding:8px 10px;font-size:13px;color:var(--green);
+    display:none;align-items:center;justify-content:space-between;gap:8px}
+  .nowplaying.on{display:flex}
+</style>
 </head>
 <body>
 <header class="top">
   <div class="in">
     <h1>تحميل السور</h1>
-    <p>اسمع أو نزّل أي سورة على هاتفك</p>
+    <p>اختار الشيخ واسمَع أو نزّل أي سورة</p>
   </div>
 </header>
 <nav class="nav" id="nav"></nav>
 <main class="wrap">
 
   <section class="card">
-    <h2>التلاوة</h2>
-    <div class="small">
-      القارئ: <b>مشاري راشد العفاسي</b><br>
-      المصدر: <b>mp3quran.net</b> (سيرفرات mp3quran) — الملفات تُشغَّل وتُنزَّل مباشرة من مصدرها،
-      وليست مخزّنة في الموقع.
-    </div>
-    <div class="muted small" style="margin-top:8px">
-      اضغط «تشغيل» للسماع، أو «تحميل» لحفظ الملف على الهاتف. السور الكبيرة قد تحتاج وقتًا أطول.
+    <h2>الشيوخ</h2>
+    <div class="recs" id="recs"></div>
+    <div class="muted small" id="recInfo"></div>
+    <div class="small" style="margin-top:8px">
+      الملفات تُشغَّل وتُنزَّل مباشرة من سيرفرات <b>mp3quran.net</b>، وليست مخزّنة في الموقع.
     </div>
   </section>
 
   <section class="card">
-    <h2>السور (١١٤)</h2>
-    <div id="list"></div>
+    <h2>السور</h2>
+    <div class="filters">
+      <button class="chip on" id="fAll">كل السور</button>
+      <button class="chip" id="fFam">السور المشهورة</button>
+    </div>
+    <div class="nowplaying" id="np">
+      <span id="npName"></span>
+      <button class="mini" id="npStop">إيقاف</button>
+    </div>
+    <div id="list" style="margin-top:8px"></div>
   </section>
 
 </main>
 <footer>
   <div class="credit">صنع بواسطة مؤمن</div>
-  <div>النص القرآني: مشروع تنزيل (tanzil.net) · الصوت: mp3quran.net</div>
+  <div>الصوت: mp3quran.net</div>
 </footer>
 <script src="site-data.js"></script>
+<script src="reciters-data.js"></script>
 <script src="app.js"></script>
 <script>
 (function(){
-  var BASE = 'https://cdn.mp3quran.net/audio/mishary-alafasy/r1/';
+  var A = window.APP;
+  var FAMOUS = [36, 55, 67, 56, 18, 19, 20, 32, 57, 29, 31, 44, 59, 78];
+  var listEl = document.getElementById('list');
+  var recsEl = document.getElementById('recs');
+  var infoEl = document.getElementById('recInfo');
+  var np = document.getElementById('np'), npName = document.getElementById('npName');
+  var cur = null, famOnly = false, audio = null, playingKey = null, playingBtn = null;
+
   function pad(n){ return ('00' + n).slice(-3); }
-  function url(n){ return BASE + pad(n) + '.mp3'; }
+  function arNum(v){ return String(v).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }).replace('.', '٫'); }
+  function fmtMB(mb){
+    if (!mb) return '—';
+    if (mb >= 1024) return arNum((mb / 1024).toFixed(1)) + ' جيجا';
+    return arNum(mb.toFixed(1)) + ' م.ب';
+  }
+  function ayahWord(n){
+    if (n === 1) return 'آية واحدة';
+    if (n === 2) return 'آيتان';
+    if (n >= 3 && n <= 10) return arNum(n) + ' آيات';
+    return arNum(n) + ' آية';
+  }
+  function url(rec, n){ return rec.server + pad(n) + '.mp3'; }
 
-  var list = document.getElementById('list');
-  list.innerHTML = window.SURAHS.map(function(s){
-    return '<div class="dlrow">' +
-      '<div class="no">' + s.n + '</div>' +
-      '<div class="nm"><b>' + s.name + '</b><small>' + s.count + ' آية · ' + s.mb + ' م.ب</small></div>' +
-      '<div class="acts">' +
-        '<button class="mini" data-play="' + s.n + '">تشغيل</button>' +
-        '<button class="mini solid" data-dl="' + s.n + '">تحميل</button>' +
-      '</div></div>';
-  }).join('');
-
-  var audio = null, playingRow = null;
-  function stopAudio(){
-    if (audio){ audio.pause(); audio.src = ''; audio = null; }
-    if (playingRow){ playingRow.textContent = 'تشغيل'; playingRow = null; }
+  function pickReciter(slug){
+    var r = window.RECITERS.filter(function(x){ return x.slug === slug; })[0] || window.RECITERS[0];
+    cur = r;
+    A.set('reciter', r.slug);
+    if (('#' + location.hash) !== '#r=' + r.slug) {
+      history.replaceState(null, '', '#r=' + r.slug);
+    }
+    recsEl.querySelectorAll('.rec').forEach(function(b){
+      b.classList.toggle('on', b.getAttribute('data-r') === r.slug);
+    });
+    var total = r.mb.reduce(function(a,b){ return a + (b || 0); }, 0);
+    var totTxt = total >= 1024 ? arNum((total / 1024).toFixed(1)) + ' جيجا' : arNum(Math.round(total)) + ' م.ب';
+    infoEl.textContent = 'الشيخ ' + r.name + ' · ١١٤ سورة · حوالي ' + totTxt + ' للمصحف كامل';
+    renderList();
+    var b = recsEl.querySelector('[data-r="' + r.slug + '"]');
+    if (b && b.scrollIntoView) b.scrollIntoView({ block:'nearest', inline:'center' });
   }
 
-  list.addEventListener('click', function(e){
+  function renderList(){
+    var rows = famOnly
+      ? FAMOUS.map(function(n){ return window.SURAHS[n - 1]; })
+      : window.SURAHS.slice();
+    listEl.innerHTML = rows.map(function(s){
+      var mb = cur.mb[s.n - 1] || 0;
+      return '<div class="dlrow">' +
+        '<div class="no">' + s.n + '</div>' +
+        '<div class="nm"><b>' + s.name + '</b><small>' + ayahWord(s.count) + ' · ' +
+          fmtMB(mb) + '</small></div>' +
+        '<div class="acts">' +
+          '<button class="mini" data-play="' + s.n + '">تشغيل</button>' +
+          '<button class="mini solid" data-dl="' + s.n + '">تحميل</button>' +
+        '</div></div>';
+    }).join('');
+    if (playingKey && playingBtn) {
+      var still = listEl.querySelector('[data-play="' + playingKey + '"]');
+      if (still) { still.textContent = 'إيقاف'; playingBtn = still; } else { playingBtn = null; }
+    }
+  }
+
+  recsEl.innerHTML = window.RECITERS.map(function(r){
+    return '<button class="rec" data-r="' + r.slug + '">' + r.name + '</button>';
+  }).join('');
+  recsEl.addEventListener('click', function(e){
+    var b = e.target.closest('button');
+    if (!b) return;
+    stopAudio();
+    pickReciter(b.getAttribute('data-r'));
+  });
+
+  function stopAudio(){
+    if (audio) { audio.pause(); audio.src = ''; audio = null; }
+    if (playingBtn) { playingBtn.textContent = 'تشغيل'; playingBtn = null; }
+    playingKey = null;
+    np.classList.remove('on');
+  }
+  document.getElementById('npStop').addEventListener('click', stopAudio);
+
+  listEl.addEventListener('click', function(e){
     var b = e.target.closest('button');
     if (!b) return;
     var n = parseInt(b.getAttribute('data-play') || b.getAttribute('data-dl'), 10);
     var s = window.SURAHS[n - 1];
-    if (b.hasAttribute('data-play')){
-      if (playingRow === b){ stopAudio(); return; }
+    if (b.hasAttribute('data-play')) {
+      if (playingBtn === b) { stopAudio(); return; }
       stopAudio();
-      audio = new Audio(url(n));
+      audio = new Audio(url(cur, n));
       audio.preload = 'none';
-      audio.play().catch(function(){
-        stopAudio();
-        window.open(url(n), '_blank');
-      });
+      audio.play().catch(function(){ stopAudio(); window.open(url(cur, n), '_blank'); });
       b.textContent = 'إيقاف';
-      playingRow = b;
+      playingBtn = b; playingKey = n;
+      npName.textContent = 'بيشتغل: ' + s.name + ' — ' + cur.name;
+      np.classList.add('on');
       audio.addEventListener('ended', stopAudio);
     } else {
-      download(s);
+      download(s, n);
     }
   });
 
-  function download(s){
-    var u = url(s.n), name = 'سورة-' + s.name + '.mp3';
-    if (s.mb > 12){ window.open(u, '_blank'); return; }
+  function download(s, n){
+    var u = url(cur, n), name = 'سورة-' + s.name + ' - ' + cur.name + '.mp3';
+    var mb = cur.mb[n - 1] || 0;
+    if (mb > 12) { window.open(u, '_blank'); return; }
     fetch(u).then(function(r){
       if (!r.ok) throw new Error('bad');
       return r.blob();
@@ -103,10 +193,25 @@
     }).catch(function(){ window.open(u, '_blank'); });
   }
 
-  if (location.hash.indexOf('#s') === 0){
-    var target = document.querySelector('[data-play="' + location.hash.slice(2) + '"]');
-    if (target) target.scrollIntoView({ block: 'center' });
-  }
+  document.getElementById('fAll').addEventListener('click', function(){
+    famOnly = false;
+    this.classList.add('on');
+    document.getElementById('fFam').classList.remove('on');
+    renderList();
+  });
+  document.getElementById('fFam').addEventListener('click', function(){
+    famOnly = true;
+    this.classList.add('on');
+    document.getElementById('fAll').classList.remove('on');
+    renderList();
+  });
+
+  var fromHash = (location.hash.match(/r=([a-z0-9-]+)/) || [])[1];
+  pickReciter(fromHash || A.get('reciter', window.RECITERS[0].slug));
+  window.addEventListener('hashchange', function(){
+    var h = (location.hash.match(/r=([a-z0-9-]+)/) || [])[1];
+    if (h && (!cur || h !== cur.slug)) { stopAudio(); pickReciter(h); }
+  });
 })();
 </script>
 </body>
