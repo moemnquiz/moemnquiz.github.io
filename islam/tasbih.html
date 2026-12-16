@@ -6,29 +6,171 @@
 <meta name="theme-color" content="#0f5132">
 <title>السبحة الرقمية</title>
 <link rel="stylesheet" href="app.css">
+<style>
+  body.tpage{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+  .tpage .top{padding:12px 14px 10px}
+  .tpage .top h1{font-size:17px}
+  .tpage .top p{font-size:11.5px}
+  .tmain{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+  .scene{position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:center;
+    justify-content:center;perspective:1100px;perspective-origin:50% 48%;
+    touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;
+    -webkit-tap-highlight-color:transparent;overflow:hidden}
+  .scene.dragging{cursor:grabbing}
+  .obj{position:relative;width:232px;height:302px;transform-style:preserve-3d;will-change:transform;
+    --p1:#5ec8e8;--p2:#2aa3d4;--p3:#15739e;--p4:#0b4d6d;--pgloss:rgba(255,255,255,.55)}
+  .obj[data-theme="blue"]{--p1:#5ec8e8;--p2:#2aa3d4;--p3:#15739e;--p4:#0b4d6d}
+  .obj[data-theme="black"]{--p1:#5a6167;--p2:#2b2f33;--p3:#171a1d;--p4:#080a0b;--pgloss:rgba(255,255,255,.32)}
+  .obj[data-theme="green"]{--p1:#63d69c;--p2:#25a56d;--p3:#12744b;--p4:#08402a}
+  .obj[data-theme="red"]{--p1:#f07f6a;--p2:#d4442f;--p3:#96281a;--p4:#5e150c}
+  .obj[data-theme="white"]{--p1:#ffffff;--p2:#e9edf1;--p3:#c3cad2;--p4:#8f98a1;--pgloss:rgba(255,255,255,.9)}
+
+  .shape{position:absolute;inset:0;border-radius:46% 46% 41% 41%/31% 31% 29% 29%}
+  .slice{background:var(--p3)}
+  .slice.deep{background:var(--p4)}
+  .back{transform:translateZ(-18px);
+    background:radial-gradient(120% 90% at 30% 0%,var(--p3),var(--p4) 90%);
+    box-shadow:0 18px 26px rgba(6,40,60,.22)}
+  .ring{position:absolute;left:50%;bottom:-24px;width:112px;height:84px;margin-left:-56px;
+    border-radius:50%;border:13px solid var(--p3);transform:translateZ(-26px);
+    box-shadow:inset 0 5px 9px rgba(0,0,0,.4),0 8px 16px rgba(0,0,0,.16)}
+  .finger{position:absolute;left:50%;bottom:-16px;width:62px;height:52px;margin-left:-31px;
+    border-radius:50% 50% 46% 46%;background:linear-gradient(180deg,#dcae88,#bd8a66);
+    filter:blur(2.5px);opacity:.55;transform:translateZ(-34px)}
+
+  .body{transform:translateZ(0);
+    background:radial-gradient(120% 90% at 30% -6%,var(--p1) 0%,var(--p2) 42%,var(--p3) 88%,var(--p4) 100%);
+    box-shadow:
+      inset 0 3px 6px var(--pgloss),
+      inset 0 -9px 18px rgba(0,0,0,.3),
+      inset 7px 0 16px rgba(255,255,255,.15),
+      inset -7px 0 16px rgba(0,0,0,.16),
+      0 12px 24px rgba(6,40,60,.26)}
+  .body:after{content:"";position:absolute;left:14%;right:14%;top:4%;height:15%;
+    border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0));
+    filter:blur(2px);pointer-events:none}
+
+  .bezel{position:absolute;left:22px;right:22px;top:30px;height:112px;border-radius:16px;
+    background:linear-gradient(180deg,#132a38,#0a1b25 70%,#071620);
+    box-shadow:inset 0 2px 4px rgba(0,0,0,.65),inset 0 -1px 2px rgba(255,255,255,.08),
+      0 2px 5px rgba(0,0,0,.25)}
+  .lcdtop{position:absolute;left:9px;right:9px;top:8px;height:11px;border-radius:6px 6px 2px 2px;
+    background:linear-gradient(180deg,#e2e9e5,#b6c0bc);
+    box-shadow:inset 0 -1px 2px rgba(0,0,0,.18)}
+  .lcd{position:absolute;left:9px;right:9px;top:19px;bottom:9px;border-radius:4px 4px 8px 8px;
+    background:linear-gradient(165deg,#b3c7b9 0%,#a6bbae 40%,#9db3a6 100%);
+    box-shadow:inset 0 2px 6px rgba(0,0,0,.32),inset 0 -2px 4px rgba(255,255,255,.28);
+    overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .lcd:after{content:"";position:absolute;left:-10%;top:-60%;width:70%;height:150%;
+    background:linear-gradient(115deg,rgba(255,255,255,.4),rgba(255,255,255,0) 60%);
+    transform:rotate(8deg);pointer-events:none}
+  .lcdnotch{position:absolute;left:50%;bottom:0;width:26px;height:7px;margin-left:-13px;
+    background:#0a1b25;border-radius:6px 6px 0 0;opacity:.85}
+  .digits{display:flex;gap:6px;align-items:center;direction:ltr;margin-top:-2px}
+  .digits svg{display:block}
+
+  .btnBig{position:absolute;left:50%;top:176px;width:82px;height:82px;margin-left:-44px;
+    border-radius:50%;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    background:radial-gradient(circle at 36% 28%,#ffffff 0%,#e8edf0 14%,#b9c2c8 34%,#8b959c 56%,#5d666c 78%,#3d4449 100%);
+    box-shadow:0 6px 0 #14415c,0 10px 16px rgba(0,0,0,.35),
+      inset 0 2px 3px rgba(255,255,255,.9),inset 0 -6px 12px rgba(0,0,0,.35);
+    transition:transform .12s ease,box-shadow .12s ease}
+  .btnBig:before{content:"";position:absolute;left:16%;top:12%;width:42%;height:30%;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.95),rgba(255,255,255,0) 70%);
+    filter:blur(1px);pointer-events:none}
+  .btnBig.pressed{transform:translateY(7px) scale(.955);
+    box-shadow:0 1px 0 #14415c,0 2px 5px rgba(0,0,0,.32),
+      inset 0 3px 8px rgba(0,0,0,.42),inset 0 -2px 4px rgba(255,255,255,.3)}
+  .btnSmall{position:absolute;left:50%;top:184px;margin-left:42px;width:26px;height:26px;
+    border-radius:50%;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    background:radial-gradient(circle at 36% 28%,#ffffff 0%,#dfe6ea 20%,#a9b3ba 52%,#6f787e 80%,#4a5157 100%);
+    box-shadow:0 3px 0 #14415c,0 5px 9px rgba(0,0,0,.28),inset 0 1px 2px rgba(255,255,255,.9);
+    transition:transform .12s ease,box-shadow .12s ease}
+  .btnSmall.pressed{transform:translateY(3px);
+    box-shadow:0 0 0 #14415c,0 2px 4px rgba(0,0,0,.25),inset 0 2px 4px rgba(0,0,0,.3)}
+
+  .controls{flex:0 0 auto;padding:4px 10px 6px;background:var(--bg)}
+  .trow{display:flex;gap:7px;justify-content:center;align-items:center;flex-wrap:nowrap}
+  .pill{border:1px solid var(--line);background:#fff;color:var(--green);border-radius:999px;
+    padding:8px 13px;font-size:14px;font-family:inherit;cursor:pointer;line-height:1}
+  .pill.on{background:var(--green);border-color:var(--green);color:#fff}
+  .pill.ic{width:38px;padding:8px 0;font-size:16px;text-align:center}
+  .swatches{display:flex;gap:9px;justify-content:center;align-items:center;flex-wrap:nowrap;
+    margin-top:8px}
+  .sw{width:27px;height:27px;border-radius:50%;border:2px solid #fff;cursor:pointer;padding:0;
+    box-shadow:0 0 0 1px var(--line),0 2px 4px rgba(40,28,4,.16);flex:0 0 auto}
+  .sw.on{box-shadow:0 0 0 2px var(--green),0 2px 6px rgba(40,28,4,.2)}
+  .cw{position:relative;width:27px;height:27px;border-radius:50%;border:2px solid #fff;
+    box-shadow:0 0 0 1px var(--line),0 2px 4px rgba(40,28,4,.16);overflow:hidden;flex:0 0 auto;
+    background:conic-gradient(#ff3b30,#ffcc00,#34c759,#32d0e0,#0a84ff,#bf5af2,#ff3b30);cursor:pointer}
+  .cw input{position:absolute;inset:-8px;width:calc(100% + 16px);height:calc(100% + 16px);
+    opacity:0;border:0;padding:0;cursor:pointer}
+  .cw.on{box-shadow:0 0 0 2px var(--green),0 2px 6px rgba(40,28,4,.2)}
+  .dhikrrow{display:flex;gap:7px;overflow-x:auto;padding:8px 2px 2px;scrollbar-width:none}
+  .dhikrrow::-webkit-scrollbar{display:none}
+  .dhikrrow .pill{flex:0 0 auto;font-size:13px;padding:7px 12px}
+  .tog{padding:6px 10px;font-size:11.5px;flex:0 0 auto}
+  .tog.off{opacity:.42;filter:grayscale(1)}
+  .statusline{text-align:center;font-size:11.5px;color:var(--muted);margin-top:6px}
+  .tpage footer{padding:4px 10px 8px;font-size:11px}
+  .tpage footer .credit{font-size:12.5px;margin-bottom:0}
+
+  body.fs .top,body.fs .nav,body.fs footer,body.fs .dhikrrow,body.fs .swatches,
+  body.fs .statusline{display:none}
+  body.fs .controls{padding-bottom:10px}
+  #exitFs{display:none}
+  body.fs #exitFs{display:inline-flex}
+</style>
 </head>
-<body>
+<body class="tpage">
 <header class="top">
   <div class="in">
     <h1>السبحة الرقمية</h1>
-    <p>اضغط الزر في كل مرة تسبّح</p>
+    <p>اضغط لتسبّح · اسحب لتدويرها · قرّب بإصبعين</p>
   </div>
 </header>
 <nav class="nav" id="nav"></nav>
-<main class="wrap tasbih">
-  <section class="card center">
-    <div class="count" id="count">0</div>
-    <div class="muted" id="zikrName">سبحان الله</div>
-    <button class="tapbtn" id="tap" style="margin-top:14px">اضغط للتسبيح</button>
-    <div class="row" style="justify-content:center;margin-top:14px">
-      <button class="btn ghost" id="reset">تصفير</button>
+<main class="tmain">
+  <div class="scene" id="scene">
+    <div class="obj" id="obj" data-theme="blue">
+      <div class="finger"></div>
+      <div class="ring"></div>
+      <div class="slices" id="slices"></div>
+      <div class="shape back"></div>
+      <div class="shape body">
+        <div class="bezel">
+          <div class="lcdtop"></div>
+          <div class="lcd">
+            <div class="digits" id="digits"></div>
+            <div class="lcdnotch"></div>
+          </div>
+        </div>
+        <button class="btnBig" id="btnBig" aria-label="عدّ التسبيح"></button>
+        <button class="btnSmall" id="btnSmall" aria-label="تصفير"></button>
+      </div>
     </div>
-    <div class="muted small" style="margin-top:10px">العدد محفوظ في هاتفك حتى لو أغلقت الصفحة.</div>
-  </section>
-  <section class="card">
-    <h2>اختر الذكر</h2>
-    <div class="row" id="picks"></div>
-  </section>
+  </div>
+
+  <div class="controls">
+    <div class="trow">
+      <button class="pill on" id="t33">٣٣</button>
+      <button class="pill" id="t99">٩٩</button>
+      <button class="pill ic" id="zOut" aria-label="تصغير">−</button>
+      <button class="pill ic" id="zIn" aria-label="تكبير">+</button>
+      <button class="pill ic" id="fs" aria-label="ملء الشاشة" title="ملء الشاشة">⛶</button>
+      <button class="pill ic" id="exitFs" aria-label="خروج من ملء الشاشة">✕</button>
+    </div>
+    <div class="swatches">
+      <span id="swatches" style="display:contents"></span>
+      <label class="cw" id="cw" title="اختر أي لون" aria-label="اختر أي لون">
+        <input type="color" id="pick" value="#2aa3d4">
+      </label>
+      <button class="pill tog" id="snd" aria-label="الصوت" title="الصوت">الصوت</button>
+      <button class="pill tog" id="vib" aria-label="الاهتزاز" title="الاهتزاز">الاهتزاز</button>
+    </div>
+    <div class="dhikrrow" id="picks"></div>
+    <div class="statusline" id="status"></div>
+  </div>
 </main>
 <footer>
   <div class="credit">صنع بواسطة مؤمن</div>
@@ -37,38 +179,376 @@
 <script>
 (function(){
   var A = window.APP;
-  var PICKS = ['سبحان الله', 'الحمد لله', 'الله أكبر', 'لا إله إلا الله', 'أستغفر الله', 'لا حول ولا قوة إلا بالله'];
-  var count = A.get('tasbih', 0), which = A.get('tasbihName', PICKS[0]);
-  var el = document.getElementById('count'), nameEl = document.getElementById('zikrName');
+  var PICKS = ['سبحان الله', 'الحمد لله', 'الله أكبر', 'لا إله إلا الله', 'أستغفر الله',
+    'لا حول ولا قوة إلا بالله'];
+  var THEMES = [
+    { id: 'blue', name: 'أزرق', sw: 'radial-gradient(circle at 34% 26%,#7fd8f0,#2aa3d4 45%,#14709b)' },
+    { id: 'black', name: 'أسود', sw: 'radial-gradient(circle at 34% 26%,#6a7176,#2b2f33 45%,#0d1012)' },
+    { id: 'green', name: 'أخضر', sw: 'radial-gradient(circle at 34% 26%,#7fe0b0,#25a56d 45%,#12734a)' },
+    { id: 'red', name: 'أحمر', sw: 'radial-gradient(circle at 34% 26%,#f59a88,#d4442f 45%,#98281a)' },
+    { id: 'white', name: 'أبيض', sw: 'radial-gradient(circle at 34% 26%,#ffffff,#e9edf1 45%,#c3cad2)' }
+  ];
+  var SLICES = 12, THICK = 1.15, MINZ = 0.55, MAXZ = 3.4;
 
-  function paint(){
-    el.textContent = count;
-    nameEl.textContent = which;
+  var st = A.get('tasbih4', null);
+  if (!st || typeof st.c !== 'number') {
+    st = { c: 0, t: 33, r: 1, d: PICKS[0], th: 'blue', snd: true, vib: true, z: null, hex: '#2aa3d4' };
   }
-  document.getElementById('tap').addEventListener('click', function(){
-    count++;
-    A.set('tasbih', count);
-    paint();
-    if (navigator.vibrate) { try { navigator.vibrate(12); } catch (e) {} }
+  if (st.t !== 99) st.t = 33;
+  if (!st.r) st.r = 1;
+  if (!st.d) st.d = PICKS[0];
+  if (!st.th) st.th = 'blue';
+  if (typeof st.snd !== 'boolean') st.snd = true;
+  if (typeof st.vib !== 'boolean') st.vib = true;
+  if (typeof st.z !== 'number') st.z = null;
+  if (!st.hex) st.hex = '#2aa3d4';
+
+  var scene = document.getElementById('scene');
+  var obj = document.getElementById('obj');
+  var digitsEl = document.getElementById('digits');
+  var btnBig = document.getElementById('btnBig');
+  var btnSmall = document.getElementById('btnSmall');
+  var statusEl = document.getElementById('status');
+  var zoom = 1, fitZ = 1;
+
+  (function buildSlices(){
+    var h = '';
+    for (var i = 1; i <= SLICES; i++) {
+      var f = i / SLICES;
+      h += '<div class="shape slice' + (i === SLICES ? ' deep' : '') +
+        '" style="transform:translateZ(-' + (i * THICK).toFixed(2) + 'px) scale(' +
+        (1 - f * 0.035).toFixed(3) + ');filter:brightness(' + (1 - f * 0.22).toFixed(2) + ')"></div>';
+    }
+    document.getElementById('slices').innerHTML = h;
+  })();
+
+  /* ---------- LCD ---------- */
+  var SEG = { '0': 'abcdef', '1': 'bc', '2': 'abged', '3': 'abgcd', '4': 'fgbc',
+    '5': 'afgcd', '6': 'afgecd', '7': 'abc', '8': 'abcdefg', '9': 'abcdfg' };
+  var SEGPATH = { a: 'M7 4 H33', b: 'M35 6 V28', c: 'M35 34 V56', d: 'M7 58 H33',
+    e: 'M5 34 V56', f: 'M5 6 V28', g: 'M7 31 H33' };
+  function digitSVG(ch, size) {
+    var on = SEG[ch] || '', p = '';
+    for (var k in SEGPATH) {
+      var lit = on.indexOf(k) > -1;
+      p += '<path d="' + SEGPATH[k] + '" fill="none" stroke-linecap="round" stroke-linejoin="round" ' +
+        'stroke-width="6.4" stroke="' + (lit ? '#2f4238' : 'rgba(47,66,56,.09)') + '"/>';
+    }
+    return '<svg viewBox="0 0 40 64" width="' + Math.round(size * 0.625) + '" height="' + size +
+      '" aria-hidden="true">' + p + '</svg>';
+  }
+  function paintDigits() {
+    digitsEl.innerHTML = ('000' + st.c).slice(-3).split('')
+      .map(function (ch) { return digitSVG(ch, 52); }).join('');
+  }
+  function paintStatus() {
+    document.getElementById('t33').classList.toggle('on', st.t === 33);
+    document.getElementById('t99').classList.toggle('on', st.t === 99);
+    document.getElementById('snd').classList.toggle('off', !st.snd);
+    document.getElementById('vib').classList.toggle('off', !st.vib);
+    var extra = st.c >= st.t ? ' · تمّ ' + A.toAr(st.t) : (st.t === 99 ? ' · الدور ' + A.toAr(st.r) + '/٣' : '');
+    statusEl.textContent = st.d + ' · ' + A.toAr(st.c) + ' من ' + A.toAr(st.t) + extra;
+  }
+  function save() { A.set('tasbih4', st); }
+
+  /* ---------- sound ---------- */
+  var actx = null;
+  function clickSound() {
+    if (!st.snd) return;
+    try {
+      if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === 'suspended') actx.resume();
+      var t = actx.currentTime;
+      var n = Math.floor(actx.sampleRate * 0.02);
+      var buf = actx.createBuffer(1, n, actx.sampleRate);
+      var d = buf.getChannelData(0);
+      for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+      var src = actx.createBufferSource(); src.buffer = buf;
+      var bp = actx.createBiquadFilter(); bp.type = 'bandpass';
+      bp.frequency.value = 2600; bp.Q.value = 1.1;
+      var g = actx.createGain();
+      g.gain.setValueAtTime(0.22, t);
+      g.gain.exponentialRampToValueAtTime(0.0008, t + 0.05);
+      src.connect(bp); bp.connect(g); g.connect(actx.destination); src.start(t);
+      var o = actx.createOscillator(); o.type = 'sine';
+      o.frequency.setValueAtTime(300, t);
+      o.frequency.exponentialRampToValueAtTime(130, t + 0.06);
+      var g2 = actx.createGain();
+      g2.gain.setValueAtTime(0.16, t);
+      g2.gain.exponentialRampToValueAtTime(0.0008, t + 0.08);
+      o.connect(g2); g2.connect(actx.destination); o.start(t); o.stop(t + 0.09);
+    } catch (e) {}
+  }
+  function buzz() { if (st.vib && navigator.vibrate) { try { navigator.vibrate(13); } catch (e) {} } }
+
+  function count() {
+    if (st.c >= st.t) return;
+    st.c += 1;
+    if (st.t === 99 && st.c % 33 === 0 && st.c < 99) st.r = st.c / 33 + 1;
+    save(); paintDigits(); paintStatus(); clickSound(); buzz();
+  }
+  function reset() { st.c = 0; st.r = 1; save(); paintDigits(); paintStatus(); buzz(); }
+
+  /* ---------- rotation + zoom ---------- */
+  var rx = 0, ry = 0, vx = 0, vy = 0;
+  var dragging = false, moved = false, startX = 0, startY = 0, lastX = 0, lastY = 0, lastT = 0;
+  var pressTarget = null;
+  var pointers = new Map(), pinch0 = 0, zoom0 = 1;
+
+  function apply() {
+    obj.style.transform = 'scale(' + zoom.toFixed(3) + ') rotateX(' + rx.toFixed(2) +
+      'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+  }
+  function clampRot() {
+    if (rx > 72) rx = 72; if (rx < -72) rx = -72;
+    if (ry > 85) ry = 85; if (ry < -85) ry = -85;
+  }
+  function setZoom(z, remember) {
+    zoom = Math.max(MINZ, Math.min(MAXZ, z));
+    apply();
+    if (remember) { st.z = zoom; save(); }
+  }
+  function fitZoom() {
+    var r = scene.getBoundingClientRect();
+    var z = Math.min((r.width - 26) / 232, (r.height - 26) / 384);
+    return Math.max(0.6, Math.min(MAXZ, z));
+  }
+  function pinchDist() {
+    var a = Array.from(pointers.values());
+    return Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y);
+  }
+
+  scene.addEventListener('pointerdown', function (e) {
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 2) {
+      pinch0 = pinchDist(); zoom0 = zoom;
+      moved = true;
+      if (pressTarget) { pressTarget.classList.remove('pressed'); pressTarget = null; }
+      try { scene.setPointerCapture(e.pointerId); } catch (err) {}
+      e.preventDefault();
+      return;
+    }
+    if (pointers.size > 2) return;
+    dragging = true; moved = false;
+    startX = lastX = e.clientX; startY = lastY = e.clientY; lastT = performance.now();
+    vx = vy = 0;
+    pressTarget = e.target.closest ? e.target.closest('button') : null;
+    if (pressTarget) pressTarget.classList.add('pressed');
+    try { scene.setPointerCapture(e.pointerId); } catch (err) {}
+    scene.classList.add('dragging');
+    e.preventDefault();
   });
-  document.getElementById('reset').addEventListener('click', function(){
-    count = 0;
-    A.set('tasbih', count);
-    paint();
+
+  scene.addEventListener('pointermove', function (e) {
+    if (!pointers.has(e.pointerId)) return;
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size >= 2) {
+      if (pinch0 > 0) setZoom(zoom0 * (pinchDist() / pinch0), false);
+      return;
+    }
+    if (!dragging) return;
+    var dx = e.clientX - lastX, dy = e.clientY - lastY;
+    if (!moved && Math.sqrt((e.clientX - startX) * (e.clientX - startX) +
+        (e.clientY - startY) * (e.clientY - startY)) > 6) {
+      moved = true;
+      if (pressTarget) { pressTarget.classList.remove('pressed'); pressTarget = null; }
+    }
+    if (moved) {
+      var now = performance.now(), dt = Math.max(8, now - lastT);
+      ry += dx * 0.55; rx -= dy * 0.45;
+      vx = (-dy * 0.45) * (16 / dt);
+      vy = (dx * 0.55) * (16 / dt);
+      clampRot(); apply();
+    }
+    lastX = e.clientX; lastY = e.clientY; lastT = performance.now();
   });
-  document.getElementById('picks').innerHTML = PICKS.map(function(p){
-    return '<button class="mini' + (p === which ? ' solid' : '') + '" data-p="' + p + '">' + p + '</button>';
+
+  function endDrag(e) {
+    if (e) pointers.delete(e.pointerId);
+    if (pointers.size >= 2) return;
+    pinch0 = 0;
+    if (pointers.size === 1) {
+      var p = Array.from(pointers.values())[0];
+      lastX = startX = p.x; lastY = startY = p.y; lastT = performance.now();
+      dragging = true; moved = true; pressTarget = null;
+      return;
+    }
+    if (!dragging) return;
+    dragging = false;
+    scene.classList.remove('dragging');
+    if (pressTarget) {
+      pressTarget.classList.remove('pressed');
+      if (!moved) {
+        if (pressTarget === btnBig) count();
+        else if (pressTarget === btnSmall) reset();
+      }
+      pressTarget = null;
+    }
+    if (!moved) { vx = vy = 0; }
+    if (e) { try { scene.releasePointerCapture(e.pointerId); } catch (err) {} }
+  }
+  scene.addEventListener('pointerup', function (e) {
+    var wasPinch = pointers.size >= 2;
+    endDrag(e);
+    if (wasPinch) { st.z = zoom; save(); }
+  });
+  scene.addEventListener('pointercancel', endDrag);
+
+  btnBig.addEventListener('click', function (e) { if (e.detail === 0) count(); });
+  btnSmall.addEventListener('click', function (e) { if (e.detail === 0) reset(); });
+
+  function loop() {
+    if (!dragging) {
+      if (Math.abs(vx) > 0.25 || Math.abs(vy) > 0.25) {
+        rx += vx; ry += vy; vx *= 0.90; vy *= 0.90;
+        clampRot(); apply();
+      } else if (Math.abs(rx) > 0.15 || Math.abs(ry) > 0.15) {
+        rx *= 0.86; ry *= 0.86;
+        if (Math.abs(rx) < 0.15 && Math.abs(ry) < 0.15) { rx = 0; ry = 0; }
+        apply();
+      }
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  /* ---------- zoom + fullscreen controls ---------- */
+  document.getElementById('zIn').addEventListener('click', function () { setZoom(zoom * 1.18, true); });
+  document.getElementById('zOut').addEventListener('click', function () { setZoom(zoom / 1.18, true); });
+
+  var fsBtn = document.getElementById('fs');
+  var exitBtn = document.getElementById('exitFs');
+  function toggleFs(on) {
+    document.body.classList.toggle('fs', on);
+    if (on) {
+      try {
+        var p = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+        if (p && p.catch) p.catch(function () {});
+      } catch (e) {}
+    } else {
+      try {
+        var q = document.exitFullscreen && document.exitFullscreen();
+        if (q && q.catch) q.catch(function () {});
+      } catch (e) {}
+    }
+    setTimeout(function () {
+      if (st.z === null || Math.abs(zoom - fitZ) < 0.02) { fitZ = fitZoom(); setZoom(fitZ, false); }
+      apply();
+    }, 120);
+  }
+  fsBtn.addEventListener('click', function () { toggleFs(true); });
+  exitBtn.addEventListener('click', function () { toggleFs(false); });
+  document.addEventListener('fullscreenchange', function () {
+    if (!document.fullscreenElement) document.body.classList.remove('fs');
+  });
+
+  /* ---------- target / sound / vibration / dhikr / colours ---------- */
+  document.getElementById('snd').addEventListener('click', function () {
+    st.snd = !st.snd; save(); paintStatus(); if (st.snd) clickSound();
+  });
+  document.getElementById('vib').addEventListener('click', function () {
+    st.vib = !st.vib; save(); paintStatus(); buzz();
+  });
+  document.getElementById('t33').addEventListener('click', function () {
+    if (st.t === 33) return; st.t = 33; reset();
+  });
+  document.getElementById('t99').addEventListener('click', function () {
+    if (st.t === 99) return; st.t = 99; reset();
+  });
+
+  var picksEl = document.getElementById('picks');
+  picksEl.innerHTML = PICKS.map(function (p) {
+    return '<button class="pill' + (p === st.d ? ' on' : '') + '" data-p="' + p + '">' + p + '</button>';
   }).join('');
-  document.getElementById('picks').addEventListener('click', function(e){
+  picksEl.addEventListener('click', function (e) {
     var b = e.target.closest('button');
     if (!b) return;
-    which = b.getAttribute('data-p');
-    A.set('tasbihName', which);
-    document.querySelectorAll('#picks button').forEach(function(x){ x.classList.remove('solid'); });
-    b.classList.add('solid');
-    paint();
+    st.d = b.getAttribute('data-p');
+    save();
+    picksEl.querySelectorAll('button').forEach(function (x) { x.classList.remove('on'); });
+    b.classList.add('on');
+    paintStatus();
   });
-  paint();
+
+  var swEl = document.getElementById('swatches');
+  swEl.innerHTML = THEMES.map(function (t) {
+    return '<button class="sw' + (t.id === st.th ? ' on' : '') + '" data-th="' + t.id +
+      '" aria-label="' + t.name + '" title="' + t.name + '" style="background:' + t.sw + '"></button>';
+  }).join('');
+
+  var CW = document.getElementById('cw');
+  var PICK = document.getElementById('pick');
+  var VARS = ['--p1', '--p2', '--p3', '--p4', '--pgloss'];
+  function hexToHsl(hex) {
+    var r = parseInt(hex.substr(1, 2), 16) / 255, g = parseInt(hex.substr(3, 2), 16) / 255,
+      b = parseInt(hex.substr(5, 2), 16) / 255;
+    var mx = Math.max(r, g, b), mn = Math.min(r, g, b), h = 0, s = 0, d = mx - mn;
+    var l = (mx + mn) / 2;
+    if (d) {
+      s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+      if (mx === r) h = (g - b) / d + (g < b ? 6 : 0);
+      else if (mx === g) h = (b - r) / d + 2;
+      else h = (r - g) / d + 4;
+      h *= 60;
+    }
+    return { h: Math.round(h), s: Math.round(s * 100), l: Math.round(l * 100) };
+  }
+  function hsl(h, s, l) {
+    s = Math.max(0, Math.min(100, s)); l = Math.max(0, Math.min(97, l));
+    return 'hsl(' + h + ',' + s + '%,' + l + '%)';
+  }
+  function applyCustom(hex) {
+    var c = hexToHsl(hex);
+    obj.style.setProperty('--p1', hsl(c.h, c.s + 8, c.l + 17));
+    obj.style.setProperty('--p2', hex);
+    obj.style.setProperty('--p3', hsl(c.h, c.s - 4, c.l - 17));
+    obj.style.setProperty('--p4', hsl(c.h, c.s - 8, c.l - 30));
+    obj.style.setProperty('--pgloss', c.l > 68 ? 'rgba(255,255,255,.9)' : 'rgba(255,255,255,.45)');
+    swEl.querySelectorAll('.sw').forEach(function (b) { b.classList.remove('on'); });
+    CW.classList.add('on');
+    PICK.value = hex;
+  }
+  function clearCustom() {
+    VARS.forEach(function (v) { obj.style.removeProperty(v); });
+    CW.classList.remove('on');
+  }
+  function applyTheme(id) {
+    if (id === 'custom') { applyCustom(st.hex || '#2aa3d4'); return; }
+    clearCustom();
+    var t = THEMES.filter(function (x) { return x.id === id; })[0] || THEMES[0];
+    obj.setAttribute('data-theme', t.id);
+    swEl.querySelectorAll('.sw').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-th') === t.id);
+    });
+  }
+  swEl.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    st.th = b.getAttribute('data-th');
+    save();
+    applyTheme(st.th);
+  });
+  PICK.addEventListener('input', function () {
+    st.th = 'custom'; st.hex = PICK.value;
+    save(); applyCustom(st.hex);
+  });
+
+  /* ---------- boot ---------- */
+  applyTheme(st.th);
+  paintDigits();
+  paintStatus();
+  fitZ = fitZoom();
+  zoom = (typeof st.z === 'number') ? st.z : fitZ;
+  apply();
+
+  var rz = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(rz);
+    rz = setTimeout(function () {
+      fitZ = fitZoom();
+      if (st.z === null) setZoom(fitZ, false);
+    }, 150);
+  });
 })();
 </script>
 </body>
