@@ -118,7 +118,8 @@
   .back a{display:inline-block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 14px;color:var(--brand);font-weight:700;font-size:15px}
   .back a.gold{background:var(--gold);border-color:var(--gold);color:#3a2a00}
 
-</style>
+
+  .st .num,.fx .num,.hint .num{white-space:normal}</style>
 </head>
 <body>
 <div class="wrap">
@@ -134,7 +135,7 @@
     <div class="fx"><span class="lbl">التحليل: x² + bx + c</span>دور على رقمين <b>ضربهم = c</b> و <b>مجموعهم = b</b>.</div>
     <div class="fx"><span class="lbl">حاصل ضرب = صفر</span>يبقى واحد من العوامل = صفر، ونساوي كل عامل بصفر لوحده.</div>
     <div class="fx"><span class="lbl">المميز</span><span class="num" dir="ltr">Δ = b² − 4ac</span></div>
-    <div class="hint">والمميز بيقولك كام صفر: <b>Δ &gt; 0</b> صفرين مختلفين ، <b>Δ = 0</b> صفر واحد ، <b>Δ &lt; 0</b> مفيش أصفار حقيقية ونكتب <span class="num" dir="ltr">∅</span>.</div>
+    <div class="hint">والمميز بيقولك كام صفر: <span class="num" dir="ltr">Δ &gt; 0</span> صفرين مختلفين ، <span class="num" dir="ltr">Δ = 0</span> صفر واحد ، <span class="num" dir="ltr">Δ &lt; 0</span> مفيش أصفار حقيقية ونكتب <span class="num" dir="ltr">∅</span>.</div>
     <p style="color:var(--muted);font-size:15px;margin-bottom:0">حاول تحل السؤال في ورقة الأول، وبعدين دوس على «شوف الحل» عشان تتأكد من الخطوات.</p>
   </div>
 
@@ -150,7 +151,7 @@
 
   <div class="q">
     <div class="qh"><span class="qn">٢</span><span class="qlvl ">سهل</span></div>
-    <div class="qt">أوجد مجموعة أصفار الدالة <span class="num" dir="ltr">f(x) = (x − 4)(x + 1)</span>.</div>
+    <div class="qt">أوجد مجموعة أصفار الدالة <span class="num" dir="ltr">f(x) = (x − 4)(x + 1)</span></div>
     <details class="sol"><summary>شوف الحل</summary>
       <div class="st"><span class="lbl">نساوي الدالة بصفر</span><span class="num" dir="ltr">f(x) = 0</span> ← <span class="num" dir="ltr">(x − 4)(x + 1) = 0</span></div>
       <div class="st"><span class="lbl">حاصل ضرب = صفر</span>يبقى واحد من العوامل = صفر: <span class="num" dir="ltr">x − 4 = 0</span> ← <span class="num" dir="ltr">x = 4</span> ، أو <span class="num" dir="ltr">x + 1 = 0</span> ← <span class="num" dir="ltr">x = −1</span></div>
@@ -160,27 +161,27 @@
 
   <div class="q">
     <div class="qh"><span class="qn">٣</span><span class="qlvl ">سهل</span></div>
-    <div class="qt">أوجد مجموعة أصفار الدالة <span class="num" dir="ltr">f(x) = x<sup>2</sup> − 7x + 12</span>.</div>
+    <div class="qt">أوجد مجموعة أصفار الدالة <span class="num" dir="ltr">f(x) = x<sup>2</sup> − 7x + 12</span></div>
     <details class="sol"><summary>شوف الحل</summary>
       <div class="st"><span class="lbl">نساوي الدالة بصفر</span><span class="num" dir="ltr">x<sup>2</sup> − 7x + 12 = 0</span></div>
-      <div class="st"><span class="lbl">نحلل</span>دور على رقمين ضربهم = <b>12</b> ومجموعهم = <b>−7</b> ← <b>−3</b> و <b>−4</b> ← <span class="num" dir="ltr">(x − 3)(x − 4) = 0</span></div>
+      <div class="st"><span class="lbl">نحلل</span>دور على رقمين ضربهم = <b>12</b> ومجموعهم = <span class="num" dir="ltr"><b>−7</b></span> ← <span class="num" dir="ltr"><b>−3</b></span> و <span class="num" dir="ltr"><b>−4</b></span> ← <span class="num" dir="ltr">(x − 3)(x − 4) = 0</span></div>
       <div class="st"><span class="lbl">كل عامل بصفر</span><span class="num" dir="ltr">x − 3 = 0</span> ← <span class="num" dir="ltr">x = 3</span> ، أو <span class="num" dir="ltr">x − 4 = 0</span> ← <span class="num" dir="ltr">x = 4</span> ← مجموعة الأصفار <span class="num" dir="ltr">{3 , 4}</span></div>
     </details>
   </div>
 
   <div class="q">
     <div class="qh"><span class="qn">٤</span><span class="qlvl mid">متوسط</span></div>
-    <div class="qt">أوجد مجموعة أصفار الدالة <span class="num" dir="ltr">f(x) = x<sup>2</sup> + 2x − 15</span>.</div>
+    <div class="qt">أوجد مجموعة أصفار الدالة <span class="num" dir="ltr">f(x) = x<sup>2</sup> + 2x − 15</span></div>
     <details class="sol"><summary>شوف الحل</summary>
       <div class="st"><span class="lbl">نساوي الدالة بصفر</span><span class="num" dir="ltr">x<sup>2</sup> + 2x − 15 = 0</span></div>
-      <div class="st"><span class="lbl">نحلل</span>رقمين ضربهم = <b>−15</b> ومجموعهم = <b>2</b> ← <b>5</b> و <b>−3</b> ← <span class="num" dir="ltr">(x + 5)(x − 3) = 0</span></div>
+      <div class="st"><span class="lbl">نحلل</span>رقمين ضربهم = <span class="num" dir="ltr"><b>−15</b></span> ومجموعهم = <b>2</b> ← <b>5</b> و <span class="num" dir="ltr"><b>−3</b></span> ← <span class="num" dir="ltr">(x + 5)(x − 3) = 0</span></div>
       <div class="st"><span class="lbl">كل عامل بصفر</span><span class="num" dir="ltr">x + 5 = 0</span> ← <span class="num" dir="ltr">x = −5</span> ، أو <span class="num" dir="ltr">x − 3 = 0</span> ← <span class="num" dir="ltr">x = 3</span> ← مجموعة الأصفار <span class="num" dir="ltr">{−5 , 3}</span></div>
     </details>
   </div>
 
   <div class="q">
     <div class="qh"><span class="qn">٥</span><span class="qlvl mid">متوسط</span></div>
-    <div class="qt">أوجد مجموعة أصفار الدالة <span class="num" dir="ltr">f(x) = x<sup>2</sup> − 5x</span>.</div>
+    <div class="qt">أوجد مجموعة أصفار الدالة <span class="num" dir="ltr">f(x) = x<sup>2</sup> − 5x</span></div>
     <details class="sol"><summary>شوف الحل</summary>
       <div class="st"><span class="lbl">نساوي الدالة بصفر</span><span class="num" dir="ltr">x<sup>2</sup> − 5x = 0</span></div>
       <div class="st"><span class="lbl">عامل مشترك</span>ناخد <b>x</b> عامل مشترك: <span class="num" dir="ltr">x(x − 5) = 0</span> . <span style="color:var(--muted)">(ما نقسمش على x عشان ما نضيّعش الصفر)</span></div>
@@ -190,7 +191,7 @@
 
   <div class="q">
     <div class="qh"><span class="qn">٦</span><span class="qlvl mid">متوسط</span></div>
-    <div class="qt">أوجد مجموعة أصفار الدالة <span class="num" dir="ltr">f(x) = x<sup>3</sup> − 4x</span>.</div>
+    <div class="qt">أوجد مجموعة أصفار الدالة <span class="num" dir="ltr">f(x) = x<sup>3</sup> − 4x</span></div>
     <details class="sol"><summary>شوف الحل</summary>
       <div class="st"><span class="lbl">نساوي الدالة بصفر</span><span class="num" dir="ltr">x<sup>3</sup> − 4x = 0</span></div>
       <div class="st"><span class="lbl">عامل مشترك</span>ناخد <b>x</b> عامل مشترك: <span class="num" dir="ltr">x(x<sup>2</sup> − 4) = 0</span></div>
@@ -200,7 +201,7 @@
 
   <div class="q">
     <div class="qh"><span class="qn">٧</span><span class="qlvl mid">متوسط</span></div>
-    <div class="qt">أوجد مجموعة أصفار الدالة <span class="num" dir="ltr">f(x) = x<sup>2</sup> − 9</span>.</div>
+    <div class="qt">أوجد مجموعة أصفار الدالة <span class="num" dir="ltr">f(x) = x<sup>2</sup> − 9</span></div>
     <details class="sol"><summary>شوف الحل</summary>
       <div class="st"><span class="lbl">نساوي الدالة بصفر</span><span class="num" dir="ltr">x<sup>2</sup> − 9 = 0</span></div>
       <div class="st"><span class="lbl">فرق بين مربعين</span><span class="num" dir="ltr">x<sup>2</sup> − 3<sup>2</sup> = 0</span> ← <span class="num" dir="ltr">(x − 3)(x + 3) = 0</span></div>
@@ -210,7 +211,7 @@
 
   <div class="q">
     <div class="qh"><span class="qn">٨</span><span class="qlvl mid">متوسط</span></div>
-    <div class="qt">أوجد مجموعة أصفار الدالة <span class="num" dir="ltr">f(x) = x<sup>2</sup> − 6x + 9</span>.</div>
+    <div class="qt">أوجد مجموعة أصفار الدالة <span class="num" dir="ltr">f(x) = x<sup>2</sup> − 6x + 9</span></div>
     <details class="sol"><summary>شوف الحل</summary>
       <div class="st"><span class="lbl">نساوي الدالة بصفر ونحلل</span><span class="num" dir="ltr">x<sup>2</sup> − 6x + 9 = 0</span> ← <span class="num" dir="ltr">(x − 3)<sup>2</sup> = 0</span></div>
       <div class="st"><span class="lbl">نحل</span><span class="num" dir="ltr">(x − 3)<sup>2</sup> = 0</span> ← <span class="num" dir="ltr">x − 3 = 0</span> ← <span class="num" dir="ltr">x = 3</span></div>
@@ -230,11 +231,11 @@
 
   <div class="q">
     <div class="qh"><span class="qn">١٠</span><span class="qlvl hard">أصعب</span></div>
-    <div class="qt">من غير ما تحل المعادلة، استخدم المميز عشان تقول كل دالة من دول ليها كام صفر حقيقي: <b>(أ)</b> <span class="num" dir="ltr">f(x) = x<sup>2</sup> − 4x + 1</span> ، <b>(ب)</b> <span class="num" dir="ltr">f(x) = x<sup>2</sup> − 6x + 9</span> ، <b>(ج)</b> <span class="num" dir="ltr">f(x) = x<sup>2</sup> + 2x + 5</span>.</div>
+    <div class="qt">من غير ما تحل المعادلة، استخدم المميز عشان تحدد عدد الأصفار الحقيقية لكل دالة من التلاتة دي:<br>الدالة الأولى <span class="num" dir="ltr">f(x) = x<sup>2</sup> − 4x + 1</span><br>الدالة التانية <span class="num" dir="ltr">f(x) = x<sup>2</sup> − 6x + 9</span><br>الدالة التالتة <span class="num" dir="ltr">f(x) = x<sup>2</sup> + 2x + 5</span></div>
     <details class="sol"><summary>شوف الحل</summary>
-      <div class="st"><span class="lbl">(أ)</span><span class="num" dir="ltr">Δ = (−4)<sup>2</sup> − 4(1)(1) = 16 − 4 = 12</span> ← <b>Δ &gt; 0</b> ← صفرين مختلفين.</div>
-      <div class="st"><span class="lbl">(ب)</span><span class="num" dir="ltr">Δ = (−6)<sup>2</sup> − 4(1)(9) = 36 − 36 = 0</span> ← <b>Δ = 0</b> ← صفر واحد.</div>
-      <div class="st"><span class="lbl">(ج)</span><span class="num" dir="ltr">Δ = 2<sup>2</sup> − 4(1)(5) = 4 − 20 = −16</span> ← <b>Δ &lt; 0</b> ← مفيش أصفار حقيقية ← <span class="num" dir="ltr">∅</span></div>
+      <div class="st"><span class="lbl">الدالة الأولى</span><span class="num" dir="ltr">Δ = (−4)<sup>2</sup> − 4(1)(1) = 16 − 4 = 12</span> ← <span class="num" dir="ltr">Δ &gt; 0</span> ← صفرين مختلفين.</div>
+      <div class="st"><span class="lbl">الدالة التانية</span><span class="num" dir="ltr">Δ = (−6)<sup>2</sup> − 4(1)(9) = 36 − 36 = 0</span> ← <span class="num" dir="ltr">Δ = 0</span> ← صفر واحد.</div>
+      <div class="st"><span class="lbl">الدالة التالتة</span><span class="num" dir="ltr">Δ = 2<sup>2</sup> − 4(1)(5) = 4 − 20 = −16</span> ← <span class="num" dir="ltr">Δ &lt; 0</span> ← مفيش أصفار حقيقية ← <span class="num" dir="ltr">∅</span></div>
     </details>
   </div>
 
@@ -250,11 +251,11 @@
 
   <div class="q">
     <div class="qh"><span class="qn">١٢</span><span class="qlvl hard">أصعب</span></div>
-    <div class="qt"><b>مسألة:</b> حاصل ضرب عددين صحيحين متتاليين = <b>56</b>. أوجد العددين.</div>
+    <div class="qt"><b>مسألة:</b> حاصل ضرب عددين صحيحين متتاليين يساوي <b>56</b>. أوجد العددين.</div>
     <details class="sol"><summary>شوف الحل</summary>
       <div class="st"><span class="lbl">نفرض ونكتب المعادلة</span>نفرض العدد <b>x</b> والتالي ليه <b>x + 1</b> ← <span class="num" dir="ltr">x(x + 1) = 56</span> ← <span class="num" dir="ltr">x<sup>2</sup> + x − 56 = 0</span></div>
-      <div class="st"><span class="lbl">نحلل</span>رقمين ضربهم = <b>−56</b> ومجموعهم = <b>1</b> ← <b>8</b> و <b>−7</b> ← <span class="num" dir="ltr">(x + 8)(x − 7) = 0</span></div>
-      <div class="st"><span class="lbl">نحل ونكتب المجموعة</span><span class="num" dir="ltr">x + 8 = 0</span> ← <span class="num" dir="ltr">x = −8</span> ، أو <span class="num" dir="ltr">x − 7 = 0</span> ← <span class="num" dir="ltr">x = 7</span> ← مجموعة الأصفار <span class="num" dir="ltr">{7 , −8}</span> ← العددين <b>7</b> و <b>8</b> ، أو <b>−8</b> و <b>−7</b> (الاتنين حاصل ضربهم 56).</div>
+      <div class="st"><span class="lbl">نحلل</span>رقمين ضربهم = <span class="num" dir="ltr"><b>−56</b></span> ومجموعهم = <b>1</b> ← <b>8</b> و <span class="num" dir="ltr"><b>−7</b></span> ← <span class="num" dir="ltr">(x + 8)(x − 7) = 0</span></div>
+      <div class="st"><span class="lbl">نحل ونكتب المجموعة</span><span class="num" dir="ltr">x + 8 = 0</span> ← <span class="num" dir="ltr">x = −8</span> ، أو <span class="num" dir="ltr">x − 7 = 0</span> ← <span class="num" dir="ltr">x = 7</span> ← مجموعة الأصفار <span class="num" dir="ltr">{7 , −8}</span> ← العددين <b>7</b> و <b>8</b> ، أو <span class="num" dir="ltr"><b>−8</b></span> و <span class="num" dir="ltr"><b>−7</b></span> (الاتنين حاصل ضربهم 56).</div>
     </details>
   </div>
   <div class="card">
