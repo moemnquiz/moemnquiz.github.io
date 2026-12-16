@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f5132">
+<title>مواقيت الصلاة</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <h1>مواقيت الصلاة</h1>
+    <p>تُحسب في هاتفك من موقعك أو من مدينتك</p>
+  </div>
+</header>
+<nav class="nav" id="nav"></nav>
+<main class="wrap">
+
+  <section class="card">
+    <h2>المكان</h2>
+    <div id="locLine" class="muted small" style="margin-bottom:10px">—</div>
+    <div class="row">
+      <button class="btn" id="gpsBtn">استخدم موقعي</button>
+      <select id="citySel" aria-label="اختر المدينة"></select>
+    </div>
+    <div class="muted small" id="gpsMsg" style="margin-top:8px"></div>
+  </section>
+
+  <section class="card">
+    <h2>مواقيت اليوم</h2>
+    <div id="times"></div>
+    <div class="muted small" id="nextLine" style="margin-top:10px"></div>
+  </section>
+
+  <section class="card">
+    <h2>طريقة الحساب</h2>
+    <div class="small">
+      الهيئة المصرية العامة للمسح: الفجر بزاوية ١٩.٥°، والعشاء بزاوية ١٧.٥°، والعصر على المذهب الشافعي
+      (طول الظل مثل الشيء). الحساب يتم داخل المتصفح من إحداثيات المكان، ولا يحتاج أي سيرفر.
+      قد تختلف النتيجة دقيقة أو دقيقتين عن تقويم مسجدك، فالأفضل اتباع أذان مسجدك.
+    </div>
+    <div class="muted small" id="coordLine" style="margin-top:8px"></div>
+  </section>
+
+</main>
+<footer>
+  <div class="credit">صنع بواسطة مؤمن</div>
+</footer>
+<script src="site-data.js"></script>
+<script src="app.js"></script>
+<script>
+(function(){
+  var A = window.APP;
+  var DEFAULT = { lat: 30.0444, lon: 31.2357, label: 'القاهرة', src: 'city' };
+  var loc = A.get('loc', null) || DEFAULT;
+
+  var sel = document.getElementById('citySel');
+  var list = window.CITIES || [];
+  sel.innerHTML = list.map(function(c, i){
+    return '<option value="' + i + '">' + c.name + '</option>';
+  }).join('');
+  var ci = -1;
+  for (var i = 0; i < list.length; i++) { if (list[i].name === loc.label) ci = i; }
+  if (ci >= 0) sel.value = ci;
+
+  function save(o){ loc = o; A.set('loc', o); render(); }
+
+  sel.addEventListener('change', function(){
+    var c = list[parseInt(sel.value, 10)];
+    if (!c) return;
+    save({ lat: c.lat, lon: c.lon, label: c.name, src: 'city' });
+    document.getElementById('gpsMsg').textContent = '';
+  });
+
+  document.getElementById('gpsBtn').addEventListener('click', function(){
+    var msg = document.getElementById('gpsMsg');
+    if (!navigator.geolocation) { msg.textContent = 'هاتفك لا يدعم تحديد الموقع، اختر مدينتك من القائمة.'; return; }
+    msg.textContent = 'جارٍ تحديد موقعك…';
+    navigator.geolocation.getCurrentPosition(function(pos){
+      var lat = pos.coords.latitude, lon = pos.coords.longitude;
+      var near = A.nearestCity(lat, lon);
+      var label = near.city ? near.city.name : 'موقعك';
+      save({ lat: lat, lon: lon, label: label, src: 'gps' });
+      msg.textContent = 'تم استخدام موقعك.';
+    }, function(){
+      msg.textContent = 'لم نتمكن من قراءة موقعك (مرفوض أو غير متاح). اختر مدينتك من القائمة.';
+    }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 600000 });
+  });
+
+  function render(){
+    var now = new Date();
+    var t = A.prayerTimes(now, loc.lat, loc.lon);
+    var nxt = A.nextPrayer(loc.lat, loc.lon);
+    var order = ['fajr','sunrise','dhuhr','asr','maghrib','isha'];
+    var html = order.map(function(k){
+      var isNext = (k === nxt.key && nxt.day === 0);
+      var tag = k === 'sunrise' ? '' : (isNext ? '<span class="tag">القادمة</span>' : '');
+      return '<div class="prow' + (isNext ? ' next' : '') + '">' +
+        '<span>' + A.NAMES_AR[k] + tag + '</span>' +
+        '<span class="v">' + A.hhmm(t[k]) + '</span></div>';
+    }).join('');
+    document.getElementById('times').innerHTML = html;
+
+    var srcTxt = loc.src === 'gps' ? 'موقعك من الجهاز (أقرب مدينة: ' + loc.label + ')' : 'مدينة ' + loc.label;
+    document.getElementById('locLine').textContent = 'المكان المستخدم: ' + srcTxt;
+    document.getElementById('coordLine').textContent =
+      'الإحداثيات: ' + loc.lat.toFixed(4) + ' / ' + loc.lon.toFixed(4) +
+      ' — ' + A.gregorian(now) + ' — ' + A.hijri(now);
+
+    var c = A.countdown(loc.lat, loc.lon);
+    document.getElementById('nextLine').textContent =
+      'الصلاة القادمة: ' + c.name + (c.tomorrow ? ' (غدًا)' : '') + ' — ' + c.time + ' — باقي ' + c.text;
+  }
+
+  render();
+  setInterval(render, 1000);
+})();
+</script>
+</body>
+</html>

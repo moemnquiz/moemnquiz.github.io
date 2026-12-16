@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f5132">
+<title>أسماء الله الحسنى</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <h1>أسماء الله الحسنى</h1>
+    <p>٩٩ اسمًا مع معنى مختصر لكل اسم</p>
+  </div>
+</header>
+<nav class="nav" id="nav"></nav>
+<main class="wrap">
+  <section class="card">
+    <div class="small">
+      الأسماء كما وردت في رواية الوليد بن مسلم عن الترمذي، والمعاني مختصرة من شروح أهل العلم
+      (تفسير أسماء الله الحسنى للسعدي، وشرح أسماء الله الحسنى للقحطاني).
+    </div>
+  </section>
+  <div class="namegrid" id="list"></div>
+</main>
+<footer>
+  <div class="credit">صنع بواسطة مؤمن</div>
+</footer>
+<script src="names-data.js"></script>
+<script src="app.js"></script>
+<script>
+(function(){
+  document.getElementById('list').innerHTML = window.NAMES99.map(function(x, i){
+    return '<div class="name"><div class="i">' + (i + 1) + '</div><div><b>' + x.n + '</b>' +
+      '<span>' + x.m + '</span></div></div>';
+  }).join('');
+})();
+</script>
+</body>
+</html>

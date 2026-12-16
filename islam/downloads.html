@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f5132">
+<title>تحميل السور</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <h1>تحميل السور</h1>
+    <p>اسمع أو نزّل أي سورة على هاتفك</p>
+  </div>
+</header>
+<nav class="nav" id="nav"></nav>
+<main class="wrap">
+
+  <section class="card">
+    <h2>التلاوة</h2>
+    <div class="small">
+      القارئ: <b>مشاري راشد العفاسي</b><br>
+      المصدر: <b>mp3quran.net</b> (سيرفرات mp3quran) — الملفات تُشغَّل وتُنزَّل مباشرة من مصدرها،
+      وليست مخزّنة في الموقع.
+    </div>
+    <div class="muted small" style="margin-top:8px">
+      اضغط «تشغيل» للسماع، أو «تحميل» لحفظ الملف على الهاتف. السور الكبيرة قد تحتاج وقتًا أطول.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>السور (١١٤)</h2>
+    <div id="list"></div>
+  </section>
+
+</main>
+<footer>
+  <div class="credit">صنع بواسطة مؤمن</div>
+  <div>النص القرآني: مشروع تنزيل (tanzil.net) · الصوت: mp3quran.net</div>
+</footer>
+<script src="site-data.js"></script>
+<script src="app.js"></script>
+<script>
+(function(){
+  var BASE = 'https://cdn.mp3quran.net/audio/mishary-alafasy/r1/';
+  function pad(n){ return ('00' + n).slice(-3); }
+  function url(n){ return BASE + pad(n) + '.mp3'; }
+
+  var list = document.getElementById('list');
+  list.innerHTML = window.SURAHS.map(function(s){
+    return '<div class="dlrow">' +
+      '<div class="no">' + s.n + '</div>' +
+      '<div class="nm"><b>' + s.name + '</b><small>' + s.count + ' آية · ' + s.mb + ' م.ب</small></div>' +
+      '<div class="acts">' +
+        '<button class="mini" data-play="' + s.n + '">تشغيل</button>' +
+        '<button class="mini solid" data-dl="' + s.n + '">تحميل</button>' +
+      '</div></div>';
+  }).join('');
+
+  var audio = null, playingRow = null;
+  function stopAudio(){
+    if (audio){ audio.pause(); audio.src = ''; audio = null; }
+    if (playingRow){ playingRow.textContent = 'تشغيل'; playingRow = null; }
+  }
+
+  list.addEventListener('click', function(e){
+    var b = e.target.closest('button');
+    if (!b) return;
+    var n = parseInt(b.getAttribute('data-play') || b.getAttribute('data-dl'), 10);
+    var s = window.SURAHS[n - 1];
+    if (b.hasAttribute('data-play')){
+      if (playingRow === b){ stopAudio(); return; }
+      stopAudio();
+      audio = new Audio(url(n));
+      audio.preload = 'none';
+      audio.play().catch(function(){
+        stopAudio();
+        window.open(url(n), '_blank');
+      });
+      b.textContent = 'إيقاف';
+      playingRow = b;
+      audio.addEventListener('ended', stopAudio);
+    } else {
+      download(s);
+    }
+  });
+
+  function download(s){
+    var u = url(s.n), name = 'سورة-' + s.name + '.mp3';
+    if (s.mb > 12){ window.open(u, '_blank'); return; }
+    fetch(u).then(function(r){
+      if (!r.ok) throw new Error('bad');
+      return r.blob();
+    }).then(function(blob){
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 60000);
+    }).catch(function(){ window.open(u, '_blank'); });
+  }
+
+  if (location.hash.indexOf('#s') === 0){
+    var target = document.querySelector('[data-play="' + location.hash.slice(2) + '"]');
+    if (target) target.scrollIntoView({ block: 'center' });
+  }
+})();
+</script>
+</body>
+</html>
