@@ -9,7 +9,9 @@
     ['athkar.html', 'الأذكار'],
     ['duas.html', 'أدعية'],
     ['names.html', 'أسماء الله'],
+    ['qibla.html', 'القبلة'],
     ['tasbih.html', 'السبحة'],
+    ['radio.html', 'الإذاعة'],
     ['downloads.html', 'تحميل السور']
   ];
 
