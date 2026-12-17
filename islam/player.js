@@ -74,8 +74,15 @@
     writeState(st);
   });
   audio.addEventListener('durationchange', paint);
-  audio.addEventListener('play', function () { st.playing = true; writeState(st); paint(); });
-  audio.addEventListener('pause', function () { st.playing = false; writeState(st); paint(); });
+  function broadcast() {
+    try {
+      document.dispatchEvent(new CustomEvent('player:state', {
+        detail: { url: st.url, name: st.name, reciter: st.reciter, playing: !audio.paused }
+      }));
+    } catch (e) {}
+  }
+  audio.addEventListener('play', function () { st.playing = true; writeState(st); paint(); broadcast(); });
+  audio.addEventListener('pause', function () { st.playing = false; writeState(st); paint(); broadcast(); });
   audio.addEventListener('error', function () {
     mName.textContent = 'مش قادر يشغّل السورة';
     mRec.textContent = 'اتأكد من النت';
@@ -106,6 +113,7 @@
       audio.paused ? audio.play().catch(function(){}) : audio.pause();
     }
     paint();
+    broadcast();
   }
 
   mPlay.addEventListener('click', function () {
@@ -136,7 +144,7 @@
   });
   mSeek.addEventListener('pointerup', function () { dragging = false; });
 
-  window.PLAYER = { play: play, audio: audio };
+  window.PLAYER = { play: play, audio: audio, state: function () { return { url: st.url, name: st.name, reciter: st.reciter, playing: !audio.paused, t: audio.currentTime || 0, dur: audio.duration || 0 }; } };
 
   /* ---------- restore after (soft) navigation ---------- */
   function restore() {
@@ -213,9 +221,9 @@
       else if (n && !o) document.body.appendChild(document.importNode(n, true));
       else if (!n && o) o.remove();
     });
+    if (push !== false) { try { history.pushState({ soft: 1 }, '', href); } catch (e) {} }
     if (window.APP && window.APP.renderNav) window.APP.renderNav();
     runInline(doc);
-    if (push !== false) { try { history.pushState({ soft: 1 }, '', href); } catch (e) {} }
     window.scrollTo(0, 0);
   }
 

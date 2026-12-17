@@ -6,6 +6,13 @@
 <meta name="theme-color" content="#0f5132">
 <title>القرآن الكريم</title>
 <link rel="stylesheet" href="app.css">
+<style>
+  .sgrid a{position:relative;padding-bottom:8px}
+  .sqp{position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;
+    border:1px solid var(--line);background:#fff;color:var(--green);font-size:10px;
+    display:grid;place-items:center;padding:0;cursor:pointer;font-family:inherit}
+  .sqp.on{background:var(--green);color:#fff;border-color:var(--green)}
+</style>
 </head>
 <body>
 <header class="top">
@@ -36,6 +43,7 @@
       <div class="row" style="justify-content:space-between">
         <a class="btn ghost" href="#" id="back">&larr; كل السور</a>
         <a class="btn ghost" id="dlLink" href="downloads.html">تحميل السورة</a>
+        <button class="btn" id="playSurah">استمع للسورة</button>
       </div>
       <h2 id="rtitle" style="margin:14px 0 2px;font-size:22px"></h2>
       <div class="muted small" id="rmeta"></div>
@@ -55,6 +63,7 @@
 </footer>
 <script src="site-data.js"></script>
 <script src="quran-data.js"></script>
+<script src="reciters-data.js"></script>
 <script src="app.js"></script>
 <script>
 (function(){
@@ -65,8 +74,38 @@
   var results = document.getElementById('results');
 
   sgrid.innerHTML = Q.surahs.map(function(s){
-    return '<a href="#s=' + s.n + '">' + s.name + '<small>' + A.toAr(s.count) + ' آية</small></a>';
+    return '<a href="#s=' + s.n + '" data-s="' + s.n + '">' +
+      '<button class="sqp" data-play-s="' + s.n + '" aria-label="استمع">▶</button>' +
+      s.name + '<small>' + A.toAr(s.count) + ' آية</small></a>';
   }).join('');
+
+  /* ---------- listening (shared global player) ---------- */
+  function reciter(){
+    var slug = A.get('reciter', 'yasser-dosari');
+    var list = window.RECITERS || [];
+    for (var i = 0; i < list.length; i++) if (list[i].slug === slug) return list[i];
+    return list[0] || null;
+  }
+  function listen(n){
+    var r = reciter();
+    if (!r || !window.PLAYER) return;
+    if (!r.mb[n - 1]) return;
+    window.PLAYER.play(r.server + ('00' + n).slice(-3) + '.mp3', 'سورة ' + Q.surahs[n - 1].name, r.name);
+  }
+  function syncChips(){
+    var st = window.PLAYER ? window.PLAYER.state() : null;
+    var curN = st && st.url ? parseInt(st.url.slice(-7, -4), 10) : 0;
+    sgrid.querySelectorAll('.sqp').forEach(function(b){
+      b.classList.toggle('on', parseInt(b.getAttribute('data-play-s'), 10) === curN && st.playing);
+    });
+  }
+  document.addEventListener('player:state', syncChips);
+  sgrid.addEventListener('click', function(e){
+    var b = e.target.closest('.sqp');
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    listen(parseInt(b.getAttribute('data-play-s'), 10));
+  });
 
   /* ---------- search ---------- */
   var flat = null;
@@ -156,6 +195,10 @@
       indexView.style.display = '';
     }
   }
+  document.getElementById('playSurah').addEventListener('click', function(){
+    var m = location.hash.match(/s=(\d+)/);
+    if (m) listen(parseInt(m[1], 10));
+  });
   document.getElementById('back').addEventListener('click', function(e){
     e.preventDefault(); location.hash = ''; route();
   });

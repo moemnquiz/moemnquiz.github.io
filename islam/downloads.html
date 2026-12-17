@@ -201,6 +201,21 @@
     pickReciter(b.getAttribute('data-r'));
   });
 
+  function markPlaying(n){
+    listEl.querySelectorAll('.dlrow').forEach(function(row){
+      var b = row.querySelector('[data-play]');
+      if (!b) return;
+      var on = parseInt(b.getAttribute('data-play'), 10) === n && window.PLAYER && window.PLAYER.state().playing;
+      b.textContent = on ? 'إيقاف' : 'تشغيل';
+      row.classList.toggle('playing', on);
+    });
+  }
+  document.addEventListener('player:state', function(){
+    var st = window.PLAYER ? window.PLAYER.state() : null;
+    var n = st && cur && st.url.indexOf(cur.server) === 0 ? parseInt(st.url.slice(-7, -4), 10) : 0;
+    markPlaying(n);
+  });
+
   function stopAudio(){
     if (audio) { audio.pause(); audio.src = ''; audio = null; }
     if (playingBtn) { playingBtn.textContent = 'تشغيل'; playingBtn = null; }
@@ -217,6 +232,7 @@
     if (b.hasAttribute('data-play')) {
       if (window.PLAYER) {
         window.PLAYER.play(url(cur, n), 'سورة ' + s.name, cur.name);
+        markPlaying(n);
         return;
       }
       if (playingBtn === b) { stopAudio(); return; }
