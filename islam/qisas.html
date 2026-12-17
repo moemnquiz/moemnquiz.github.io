@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f5132">
+<title>قصص الأنبياء</title>
+<link rel="stylesheet" href="app.css">
+<style>
+  .story{padding:12px 0;border-bottom:1px solid var(--line)}
+  .story:last-child{border:0}
+  .story h3{margin:0 0 4px;font-size:16px;color:var(--green)}
+  .story .sm{font-size:12.5px;color:var(--muted);margin-bottom:8px}
+  .story .body{display:none}
+  .story.open .body{display:block}
+  .story .part{margin-bottom:10px}
+  .story .ref{font-size:11.5px;color:#b08d4f;margin-bottom:4px}
+  .story .ay{font-size:18px;line-height:2.05;margin:0 0 4px;text-align:justify}
+  .story .ay .num{color:#b08d4f;font-size:12.5px;margin:0 4px}
+  .story .tbtn{border:1px solid var(--line);background:#fff;color:var(--green);border-radius:9px;
+    padding:6px 12px;font-size:13px;font-family:inherit}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <h1>قصص الأنبياء</h1>
+    <p>من القرآن الكريم</p>
+  </div>
+</header>
+<nav class="nav" id="nav"></nav>
+<main class="wrap">
+
+  <section class="card">
+    <div class="small">
+      القصص هنا بنص القرآن الكريم فقط، من مصحف تنزيل (tanzil.net) بدون تعديل، وكل مقطع مكتوب فوقه
+      اسم السورة وأرقام الآيات. مفيش تفاصيل من كتب أخرى ولا زيادات من عندي.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>القصص</h2>
+    <div id="list"></div>
+  </section>
+
+</main>
+<footer>
+  <div class="credit">صنع بواسطة مؤمن</div>
+  <div>القرآن: tanzil.net</div>
+</footer>
+<script src="app.js"></script>
+<script src="qisas-data.js"></script>
+<script>
+(function(){
+  var ar = window.APP.toAr;
+  document.getElementById('list').innerHTML = window.QISAS.map(function(st, i){
+    var body = st.parts.map(function(p){
+      var ays = p.ayahs.map(function(a, k){
+        return '<p class="ay">' + a + ' <span class="num">﴿' + ar(p.from + k) + '﴾</span></p>';
+      }).join('');
+      return '<div class="part"><div class="ref">سورة ' + p.surah + ' — ' + ar(p.from) + ' إلى ' + ar(p.to) + '</div>' + ays + '</div>';
+    }).join('');
+    return '<div class="story" data-i="' + i + '">' +
+      '<h3>' + st.title + '</h3><div class="sm">' + st.sum + '</div>' +
+      '<button class="tbtn">اقرأ من القرآن</button>' +
+      '<div class="body">' + body + '</div></div>';
+  }).join('');
+  document.getElementById('list').addEventListener('click', function(e){
+    var b = e.target.closest('.tbtn');
+    if (!b) return;
+    var s = b.closest('.story');
+    s.classList.toggle('open');
+    b.textContent = s.classList.contains('open') ? 'إخفاء' : 'اقرأ من القرآن';
+  });
+})();
+</script>
+</body>
+</html>
