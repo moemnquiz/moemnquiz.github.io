@@ -35,6 +35,7 @@
     '<div class="mini-row mini-acts">' +
       '<button class="mbtn sm" id="mBack">↺ ١٥</button>' +
       '<button class="mbtn sm" id="mFwd">↻ ١٥</button>' +
+      '<button class="mbtn sm" id="mDl" aria-label="تحميل السورة">⭳ تحميل</button>' +
     '</div>';
   document.body.appendChild(bar);
 
@@ -124,6 +125,27 @@
   });
   bar.querySelector('#mClose').addEventListener('click', function () {
     audio.pause(); bar.classList.remove('on');
+  });
+  bar.querySelector('#mDl').addEventListener('click', function () {
+    if (!st.url) return;
+    var nm = (st.name || 'سورة') + (st.reciter ? ' - ' + st.reciter : '') + '.mp3';
+    var b = bar.querySelector('#mDl');
+    b.textContent = '...';
+    fetch(st.url).then(function (r) {
+      if (!r.ok) throw new Error('bad');
+      return r.blob();
+    }).then(function (blob) {
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = nm;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
+      b.textContent = '✓ تم';
+      setTimeout(function () { b.textContent = '⭳ تحميل'; }, 4000);
+    }).catch(function () {
+      b.textContent = '⭳ تحميل';
+      window.open(st.url, '_blank');
+    });
   });
   bar.querySelector('#mBack').addEventListener('click', function () {
     audio.currentTime = Math.max(0, audio.currentTime - 15); paint();
