@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f5132">
+<title>موقع مؤمن الإسلامي</title>
+<meta name="description" content="مواقيت الصلاة، القرآن الكريم، الأذكار، الأدعية، أسماء الله الحسنى، سبحة رقمية">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <h1>موقع مؤمن الإسلامي</h1>
+    <p>مواقيت الصلاة · القرآن · الأذكار · الأدعية · أسماء الله الحسنى</p>
+    <div class="bism">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+  </div>
+</header>
+<nav class="nav" id="nav"></nav>
+<main class="wrap">
+
+  <section class="card hero">
+    <div class="hij" id="hijri">—</div>
+    <div class="greg" id="greg">—</div>
+  </section>
+
+  <section class="card">
+    <h2>الصلاة القادمة</h2>
+    <div class="nextbox">
+      <div>
+        <div class="nm" id="pname">—</div>
+        <div class="count" id="pcount">—</div>
+      </div>
+      <div class="tm" id="ptime">—</div>
+    </div>
+    <div class="muted small" id="ploc" style="margin-top:8px"></div>
+    <div class="row" style="margin-top:10px">
+      <a class="btn" href="prayer.html">كل المواقيت</a>
+      <a class="btn ghost" href="quran.html">اقرأ القرآن</a>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn ghost" id="installBtn" style="display:none">أضف الموقع على الشاشة</button>
+    </div>
+  </section>
+
+  <section class="grid">
+    <a class="tile" href="prayer.html"><b>مواقيت الصلاة</b><span>محسوبة لموقعك</span></a>
+    <a class="tile" href="quran.html"><b>القرآن الكريم</b><span>١١٤ سورة كاملة</span></a>
+    <a class="tile" href="downloads.html"><b>تحميل السور</b><span>mp3 لكل السور</span></a>
+    <a class="tile" href="athkar.html"><b>أذكار الصباح والمساء</b><span>مع عدد التكرار</span></a>
+    <a class="tile" href="duas.html"><b>أدعية</b><span>من القرآن والسنة</span></a>
+    <a class="tile" href="names.html"><b>أسماء الله الحسنى</b><span>٩٩ اسمًا بمعانيها</span></a>
+    <a class="tile" href="qibla.html"><b>اتجاه القبلة</b><span>بوصلة للكعبة</span></a>
+    <a class="tile" href="radio.html"><b>إذاعة القرآن</b><span>بث مباشر ٢٤ ساعة</span></a>
+    <a class="tile" href="tasbih.html"><b>السبحة الرقمية</b><span>عدّاد يعمل بدون نت</span></a>
+  </section>
+
+  <section class="card">
+    <h2>تطبيق أندرويد</h2>
+    <div class="muted small">نزّل التطبيق وثبّته على الموبايل، بيفتح الموقع على طول من غير متصفح.</div>
+    <div class="row" style="margin-top:10px">
+      <a class="btn" href="app/islam.apk" download>تنزيل التطبيق (APK)</a>
+    </div>
+    <div class="muted small" style="margin-top:8px">لو الأندرويد رفض التثبيت، اسمح بـ«تثبيت من مصدر غير معروف» للتطبيق ده.</div>
+  </section>
+
+</main>
+<footer>
+  <div class="credit">صنع بواسطة مؤمن</div>
+  <div>نص القرآن الكريم: مشروع تنزيل (tanzil.net) — برخصة المشاع الإبداعي</div>
+</footer>
+<script src="site-data.js"></script>
+<script src="app.js"></script>
+<script>
+(function(){
+  var A = window.APP;
+  var now = new Date();
+  document.getElementById('hijri').textContent = A.hijri(now);
+  document.getElementById('greg').textContent = A.gregorian(now);
+
+  var saved = A.get('loc', null);
+  var loc = saved || { lat: 30.0444, lon: 31.2357, label: 'القاهرة', src: 'default' };
+  var locText = saved
+    ? (saved.src === 'gps' ? 'الموقع: ' + saved.label + ' (من الجهاز)' : 'المدينة: ' + saved.label)
+    : 'المدينة: القاهرة (اختر مدينتك من صفحة المواقيت)';
+  document.getElementById('ploc').textContent = locText;
+
+  function tick(){
+    var c = A.countdown(loc.lat, loc.lon);
+    document.getElementById('pname').textContent = c.name + (c.tomorrow ? ' (غدًا)' : '');
+    document.getElementById('ptime').textContent = c.time;
+    document.getElementById('pcount').textContent = 'باقي ' + c.text;
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
