@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f5132">
+<title>تفسير القرآن</title>
+<link rel="stylesheet" href="app.css">
+<style>
+  .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+  .bar select,.bar button{border:1px solid var(--line);background:#fff;color:var(--green);
+    border-radius:10px;padding:8px 10px;font-size:13.5px;font-family:inherit}
+  .bar select{flex:1;min-width:140px}
+  .titem{padding:10px 0;border-bottom:1px solid var(--line)}
+  .titem:last-child{border:0}
+  .titem .ay{font-size:19px;line-height:2.05;margin:0 0 6px}
+  .titem .ay .num{color:#b08d4f;font-size:13px;margin:0 4px}
+  .titem .tf{display:none;background:var(--soft);border-radius:10px;padding:10px;margin-top:6px;
+    font-size:14.5px;line-height:1.95;white-space:pre-wrap}
+  .titem.open .tf{display:block}
+  .titem .src{display:block;margin-top:8px;font-size:11.5px;color:var(--muted)}
+  .titem .tbtn{border:1px solid var(--line);background:#fff;color:var(--green);border-radius:9px;
+    padding:5px 10px;font-size:12.5px;font-family:inherit}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <h1>تفسير القرآن</h1>
+    <p>اضغط على أي آية تشوف تفسيرها</p>
+  </div>
+</header>
+<nav class="nav" id="nav"></nav>
+<main class="wrap">
+
+  <section class="card">
+    <div class="bar">
+      <select id="surahSel"></select>
+      <select id="bookSel">
+        <option value="ar-tafsir-ibn-kathir">تفسير ابن كثير</option>
+        <option value="ar-tafsir-al-tabari">تفسير الطبري</option>
+        <option value="ar-tafsir-muyassar">التفسير الميسر</option>
+      </select>
+    </div>
+    <div class="muted small" id="hint">النص القرآني من مصحف تنزيل، والتفسير بيتحمّل من مكتبة تفسير مفتوحة (tafsir_api) عند الضغط على الآية.</div>
+  </section>
+
+  <section class="card">
+    <div id="list"></div>
+  </section>
+
+</main>
+<footer>
+  <div class="credit">صنع بواسطة مؤمن</div>
+  <div>القرآن: tanzil.net · التفسير: ابن كثير / الطبري / الميسر</div>
+</footer>
+<script src="site-data.js"></script>
+<script src="quran-data.js"></script>
+<script src="app.js"></script>
+<script>
+(function(){
+  var ar = window.APP.toAr;
+  var BASE = 'https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/';
+  var NAMES = {
+    'ar-tafsir-ibn-kathir': 'تفسير ابن كثير',
+    'ar-tafsir-al-tabari': 'تفسير الطبري',
+    'ar-tafsir-muyassar': 'التفسير الميسر'
+  };
+  var surahSel = document.getElementById('surahSel');
+  var bookSel = document.getElementById('bookSel');
+  var listEl = document.getElementById('list');
+  var hint = document.getElementById('hint');
+  var Q = window.QURAN;
+
+  surahSel.innerHTML = Q.surahs.map(function(s, i){
+    return '<option value="' + (i + 1) + '">' + (i + 1) + '. سورة ' + s.name + '</option>';
+  }).join('');
+
+  function render(){
+    var n = parseInt(surahSel.value, 10);
+    var s = Q.surahs[n - 1];
+    listEl.innerHTML = s.ayahs.map(function(a, i){
+      return '<div class="titem" data-a="' + (i + 1) + '">' +
+        '<p class="ay">' + a + ' <span class="num">﴿' + ar(i + 1) + '﴾</span></p>' +
+        '<button class="tbtn">التفسير</button>' +
+        '<div class="tf"></div>' +
+      '</div>';
+    }).join('');
+    hint.textContent = 'سورة ' + s.name + ' · ' + ar(s.count) + ' آية — اضغط «التفسير» تحت أي آية.';
+  }
+
+  listEl.addEventListener('click', function(e){
+    var b = e.target.closest('.tbtn');
+    if (!b) return;
+    var item = b.closest('.titem');
+    if (item.classList.contains('open')) {
+      item.classList.remove('open');
+      b.textContent = 'التفسير';
+      return;
+    }
+    var n = parseInt(surahSel.value, 10);
+    var a = parseInt(item.getAttribute('data-a'), 10);
+    var box = item.querySelector('.tf');
+    var book = bookSel.value;
+    if (box.getAttribute('data-loaded') === book) {
+      item.classList.add('open'); b.textContent = 'إخفاء'; return;
+    }
+    box.textContent = 'بيتحمّل…';
+    item.classList.add('open'); b.textContent = 'إخفاء';
+    fetch(BASE + book + '/' + n + '/' + a + '.json')
+      .then(function(r){ if (!r.ok) throw new Error('bad'); return r.json(); })
+      .then(function(j){
+        var t = (j.text || '').trim();
+        box.innerHTML = '';
+        box.appendChild(document.createTextNode(t));
+        var src = document.createElement('span');
+        src.className = 'src';
+        src.textContent = NAMES[book] + ' — سورة ' + Q.surahs[n - 1].name + '، الآية ' + ar(a);
+        box.appendChild(src);
+        box.setAttribute('data-loaded', book);
+      })
+      .catch(function(){
+        box.textContent = 'مش قادر أجيب التفسير دلوقتي. اتأكد من النت وجرّب تاني.';
+      });
+  });
+
+  surahSel.addEventListener('change', render);
+  bookSel.addEventListener('change', function(){
+    listEl.querySelectorAll('.titem').forEach(function(it){
+      it.classList.remove('open');
+      var b = it.querySelector('.tbtn'); if (b) b.textContent = 'التفسير';
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>
