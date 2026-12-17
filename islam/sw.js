@@ -1,5 +1,5 @@
 /* Offline shell for موقع مؤمن الإسلامي. Media (mp3/mp4) is never cached. */
-var CACHE = 'moemn-islam-v3';
+var CACHE = 'moemn-islam-v4';
 var SHELL = [
   './', 'index.html', 'prayer.html', 'quran.html', 'athkar.html', 'duas.html',
   'names.html', 'tasbih.html', 'downloads.html', 'offline.html',
