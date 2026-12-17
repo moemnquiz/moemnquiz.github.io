@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f5132">
+<title>تحميل السور</title>
+<link rel="stylesheet" href="app.css">
+<style>
+  .recsearch{margin:2px 0 8px}
+  .recsearch input{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;
+    padding:11px 12px;font-size:14.5px;font-family:inherit;background:#fff;color:var(--green)}
+  .recsearch input::placeholder{color:#9aa8a0}
+  .recs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:2px 0 6px}
+  .rec{display:flex;align-items:center;justify-content:center;gap:5px;border:1px solid var(--line);
+    background:#fff;color:var(--green);border-radius:12px;padding:10px 6px;font-size:13.5px;
+    font-family:inherit;cursor:pointer;line-height:1.35;min-height:44px}
+  .rec.on{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+  .rec .tick{visibility:hidden;font-size:12px}
+  .rec.on .tick{visibility:visible}
+  @media (max-width:340px){ .recs{grid-template-columns:1fr} }
+  .filters{display:flex;gap:8px;margin-top:2px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);background:#fff;color:var(--green);border-radius:999px;
+    padding:6px 12px;font-size:13px;font-family:inherit;cursor:pointer}
+  .chip.on{background:#eef6ef;border-color:#bcd8c6;font-weight:700}
+  .dlrow{display:flex;align-items:center;gap:9px;padding:9px 2px;border-bottom:1px solid var(--line)}
+  .dlrow .no{flex:0 0 34px;width:34px;height:34px;border-radius:10px;background:var(--soft);
+    color:var(--green);display:grid;place-items:center;font-size:13px;font-weight:700}
+  .dlrow .nm{flex:1;min-width:0}
+  .dlrow .nm b{display:block;font-size:15px;line-height:1.5}
+  .dlrow .nm small{color:var(--muted);font-size:11.5px}
+  .dlrow .acts{display:flex;gap:6px;flex:0 0 auto}
+  .mini{border:1px solid var(--line);background:#fff;color:var(--green);border-radius:10px;
+    padding:7px 10px;font-size:13px;font-family:inherit;cursor:pointer;white-space:nowrap}
+  .mini.solid{background:var(--green);color:#fff;border-color:var(--green)}
+  .nowplaying{position:sticky;top:44px;z-index:15;margin:0 0 8px;background:#eef6ef;
+    border:1px solid #bcd8c6;border-radius:12px;padding:8px 10px;font-size:13px;color:var(--green);
+    display:none;align-items:center;justify-content:space-between;gap:8px}
+  .nowplaying.on{display:flex}
+  .vidgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .vcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;text-align:center}
+  .vcard video{width:100%;aspect-ratio:9/16;border-radius:10px;background:#000;display:block}
+  .vcard .cap{font-size:13.5px;font-weight:700;color:var(--green);margin-top:6px}
+  .vcard .sub{font-size:11px;color:var(--muted);margin:2px 0 6px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <h1>تحميل السور</h1>
+    <p>اختار الشيخ واسمَع أو نزّل أي سورة</p>
+  </div>
+</header>
+<nav class="nav" id="nav"></nav>
+<main class="wrap">
+
+  <section class="card">
+    <h2>الشيوخ <span class="muted small" id="recCount"></span></h2>
+    <div class="recsearch"><input id="recQ" type="search" placeholder="دوّر على الشيخ بالاسم…" autocomplete="off" inputmode="search"></div>
+    <div class="recs" id="recs"></div>
+    <div class="muted small" id="recInfo"></div>
+    <div class="small" style="margin-top:8px">
+      الملفات تُشغَّل وتُنزَّل مباشرة من سيرفرات <b>mp3quran.net</b>، وليست مخزّنة في الموقع.
+    </div>
+    <div class="row" style="margin-top:10px"><a class="mini" href="#videos">↓ فيديوهات السور</a></div>
+  </section>
+
+  <section class="card">
+    <h2>السور</h2>
+    <div class="filters">
+      <button class="chip on" id="fAll">كل السور</button>
+      <button class="chip" id="fFam">السور المشهورة</button>
+    </div>
+    <div class="nowplaying" id="np">
+      <span id="npName"></span>
+      <button class="mini" id="npStop">إيقاف</button>
+    </div>
+    <div id="list" style="margin-top:8px"></div>
+  </section>
+
+  <section class="card" id="videos">
+    <h2>فيديوهات السور</h2>
+    <div class="small">
+      مقاطع عمودية ٧٢٠×١٢٨٠ بصوت الشيخ <b>ياسر الدوسري</b>، والنص العثماني بيتبدّل مع كل آية في وقت تلاوتها. كل مقطع أقل من ٤ م.ب.
+    </div>
+    <div class="vidgrid" id="vidgrid"></div>
+  </section>
+
+</main>
+<footer>
+  <div class="credit">صنع بواسطة مؤمن</div>
+  <div>الصوت: mp3quran.net</div>
+</footer>
+<script src="site-data.js"></script>
+<script src="reciters-data.js"></script>
+<script src="app.js"></script>
+<script>
+(function(){
+  var A = window.APP;
+  var FAMOUS = [36, 55, 67, 56, 18, 19, 20, 15, 32, 57, 29, 31, 44, 59, 78];
+  var listEl = document.getElementById('list');
+  var recsEl = document.getElementById('recs');
+  var infoEl = document.getElementById('recInfo');
+  var np = document.getElementById('np'), npName = document.getElementById('npName');
+  var cur = null, famOnly = false, audio = null, playingKey = null, playingBtn = null;
+
+  function pad(n){ return ('00' + n).slice(-3); }
+  function arNum(v){ return String(v).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }).replace('.', '٫'); }
+  function fmtMB(mb){
+    if (!mb) return '—';
+    if (mb >= 1024) return arNum((mb / 1024).toFixed(1)) + ' جيجا';
+    return arNum(mb.toFixed(1)) + ' م.ب';
+  }
+  function ayahWord(n){
+    if (n === 1) return 'آية واحدة';
+    if (n === 2) return 'آيتان';
+    if (n >= 3 && n <= 10) return arNum(n) + ' آيات';
+    return arNum(n) + ' آية';
+  }
+  function url(rec, n){ return rec.server + pad(n) + '.mp3'; }
+
+  function pickReciter(slug){
+    var r = window.RECITERS.filter(function(x){ return x.slug === slug; })[0] || window.RECITERS[0];
+    cur = r;
+    A.set('reciter', r.slug);
+    if (('#' + location.hash) !== '#r=' + r.slug) {
+      history.replaceState(null, '', '#r=' + r.slug);
+    }
+    var marked = false;
+    recsEl.querySelectorAll('.rec').forEach(function(b){
+      var on = b.getAttribute('data-r') === r.slug;
+      b.classList.toggle('on', on);
+      if (on) marked = true;
+    });
+    if (!marked && document.getElementById('recQ').value) {
+      document.getElementById('recQ').value = '';
+      renderRecs();
+    }
+    var total = r.mb.reduce(function(a,b){ return a + (b || 0); }, 0);
+    var totTxt = total >= 1024 ? arNum((total / 1024).toFixed(1)) + ' جيجا' : arNum(Math.round(total)) + ' م.ب';
+    var have = r.mb.filter(function(x){ return x > 0; }).length;
+    infoEl.textContent = 'الشيخ ' + r.name + ' · ' + arNum(have) + (have === 114 ? ' سورة كاملة' : ' سورة متاحة') +
+      ' · حوالي ' + totTxt;
+    renderList();
+
+  }
+
+  function renderList(){
+    var rows = famOnly
+      ? FAMOUS.map(function(n){ return window.SURAHS[n - 1]; })
+      : window.SURAHS.slice();
+    listEl.innerHTML = rows.map(function(s){
+      var mb = cur.mb[s.n - 1] || 0;
+      var acts = mb
+        ? '<div class="acts">' +
+            '<button class="mini" data-play="' + s.n + '">تشغيل</button>' +
+            '<button class="mini solid" data-dl="' + s.n + '">تحميل</button>' +
+          '</div>'
+        : '<div class="acts"><span class="mini" style="border-style:dashed;color:#9aa8a0">غير متوفر</span></div>';
+      return '<div class="dlrow"' + (mb ? '' : ' style="opacity:.62"') + '>' +
+        '<div class="no">' + s.n + '</div>' +
+        '<div class="nm"><b>' + s.name + '</b><small>' + ayahWord(s.count) + ' · ' +
+          fmtMB(mb) + '</small></div>' + acts + '</div>';
+    }).join('');
+    if (playingKey && playingBtn) {
+      var still = listEl.querySelector('[data-play="' + playingKey + '"]');
+      if (still) { still.textContent = 'إيقاف'; playingBtn = still; } else { playingBtn = null; }
+    }
+  }
+
+  function normAr(v){
+    return String(v).replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+      .replace(/\s+/g, ' ').trim();
+  }
+  var recQ = document.getElementById('recQ');
+  function renderRecs(){
+    var q = normAr(recQ.value || '');
+    var hits = window.RECITERS.filter(function(r){
+      return !q || normAr(r.name).indexOf(q) >= 0;
+    });
+    recsEl.innerHTML = hits.length
+      ? hits.map(function(r){
+          return '<button class="rec" data-r="' + r.slug + '"><span class="tick">✓</span><span>' +
+            r.name + '</span></button>';
+        }).join('')
+      : '<div class="muted small" style="grid-column:1/-1;padding:8px 2px">مفيش شيخ بالاسم ده</div>';
+    if (cur) {
+      recsEl.querySelectorAll('.rec').forEach(function(b){
+        b.classList.toggle('on', b.getAttribute('data-r') === cur.slug);
+      });
+    }
+    document.getElementById('recCount').textContent = '(' + arNum(hits.length) + ' شيوخ)';
+  }
+  renderRecs();
+  recQ.addEventListener('input', renderRecs);
+  recsEl.addEventListener('click', function(e){
+    var b = e.target.closest('button');
+    if (!b) return;
+    stopAudio();
+    pickReciter(b.getAttribute('data-r'));
+  });
+
+  function stopAudio(){
+    if (audio) { audio.pause(); audio.src = ''; audio = null; }
+    if (playingBtn) { playingBtn.textContent = 'تشغيل'; playingBtn = null; }
+    playingKey = null;
+    np.classList.remove('on');
+  }
+  document.getElementById('npStop').addEventListener('click', stopAudio);
+
+  listEl.addEventListener('click', function(e){
+    var b = e.target.closest('button');
+    if (!b) return;
+    var n = parseInt(b.getAttribute('data-play') || b.getAttribute('data-dl'), 10);
+    var s = window.SURAHS[n - 1];
+    if (b.hasAttribute('data-play')) {
+      if (window.PLAYER) {
+        window.PLAYER.play(url(cur, n), 'سورة ' + s.name, cur.name);
+        return;
+      }
+      if (playingBtn === b) { stopAudio(); return; }
+      stopAudio();
+      audio = new Audio(url(cur, n));
+      audio.preload = 'none';
+      audio.play().catch(function(){ stopAudio(); window.open(url(cur, n), '_blank'); });
+      b.textContent = 'إيقاف';
+      playingBtn = b; playingKey = n;
+      npName.textContent = 'بيشتغل: ' + s.name + ' — ' + cur.name;
+      np.classList.add('on');
+      audio.addEventListener('ended', stopAudio);
+    } else {
+      download(s, n);
+    }
+  });
+
+  function download(s, n){
+    var u = url(cur, n), name = 'سورة-' + s.name + ' - ' + cur.name + '.mp3';
+    var mb = cur.mb[n - 1] || 0;
+    if (mb > 12) { window.open(u, '_blank'); return; }
+    fetch(u).then(function(r){
+      if (!r.ok) throw new Error('bad');
+      return r.blob();
+    }).then(function(blob){
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 60000);
+    }).catch(function(){ window.open(u, '_blank'); });
+  }
+
+  document.getElementById('fAll').addEventListener('click', function(){
+    famOnly = false;
+    this.classList.add('on');
+    document.getElementById('fFam').classList.remove('on');
+    renderList();
+  });
+  document.getElementById('fFam').addEventListener('click', function(){
+    famOnly = true;
+    this.classList.add('on');
+    document.getElementById('fAll').classList.remove('on');
+    renderList();
+  });
+
+  var VIDEOS = [
+    [1, 'الفاتحة', '٥٤ ثانية'],
+    [93, 'الضحى', '٥٤ ثانية'],
+    [94, 'الشرح', '٣٣ ثانية'],
+    [95, 'التين', '٤٣ ثانية'],
+    [97, 'القدر', '٥٥ ثانية'],
+    [98, 'البينة', '٢ دقيقة و٧ ثانية'],
+    [99, 'الزلزلة', '١ دقيقة'],
+    [100, 'العاديات', '٥٥ ثانية'],
+    [101, 'القارعة', '٥٦ ثانية'],
+    [102, 'التكاثر', '٤٨ ثانية'],
+    [103, 'العصر', '٢٤ ثانية'],
+    [105, 'الفيل', '٣١ ثانية'],
+    [106, 'قريش', '٢٦ ثانية'],
+    [107, 'الماعون', '٣٣ ثانية'],
+    [108, 'الكوثر', '١٩ ثانية'],
+    [109, 'الكافرون', '٤٢ ثانية'],
+    [110, 'النصر', '٢٦ ثانية'],
+    [111, 'المسد', '٣٠ ثانية'],
+    [112, 'الإخلاص', '١٧ ثانية'],
+    [113, 'الفلق', '٢٧ ثانية'],
+    [114, 'الناس', '٤٢ ثانية']
+  ];
+  document.getElementById('vidgrid').innerHTML = VIDEOS.map(function(v){
+    var f = 'videos/' + pad(v[0]) + '.mp4';
+    return '<div class="vcard"><video controls preload="none" playsinline src="' + f + '"></video>' +
+      '<div class="cap">سورة ' + v[1] + '</div>' +
+      '<div class="sub">ياسر الدوسري · ' + v[2] + ' دقيقة</div>' +
+      '<a class="mini" href="' + f + '" download>تنزيل الفيديو</a></div>';
+  }).join('');
+
+  var fromHash = (location.hash.match(/r=([a-z0-9-]+)/) || [])[1];
+  pickReciter(fromHash || A.get('reciter', window.RECITERS[0].slug));
+  window.addEventListener('hashchange', function(){
+    var h = (location.hash.match(/r=([a-z0-9-]+)/) || [])[1];
+    if (h && (!cur || h !== cur.slug)) { stopAudio(); pickReciter(h); }
+  });
+})();
+</script>
+</body>
+</html>
