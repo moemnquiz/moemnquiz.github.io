@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.moemnquiz.islam",
+        "sha256_cert_fingerprints": ["22:C5:FD:32:D8:76:61:FD:98:5B:04:CF:57:03:FA:56:0E:91:3B:37:49:01:41:5D:BC:F9:53:0E:47:8C:A1:77"]
+      }
+    }]
