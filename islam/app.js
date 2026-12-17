@@ -208,12 +208,12 @@
     document.head.appendChild(m);
     if (!document.getElementById('playerCss')) {
       var pc = document.createElement('link');
-      pc.id = 'playerCss'; pc.rel = 'stylesheet'; pc.href = base + 'player.css';
+      pc.id = 'playerCss'; pc.rel = 'stylesheet'; pc.href = base + 'player.css?v=5';
       document.head.appendChild(pc);
     }
     if (!window.PLAYER && !document.getElementById('playerJs')) {
       var pj = document.createElement('script');
-      pj.id = 'playerJs'; pj.src = base + 'player.js';
+      pj.id = 'playerJs'; pj.src = base + 'player.js?v=5';
       document.body.appendChild(pj);
     }
     if ('serviceWorker' in navigator && location.protocol === 'https:') {
