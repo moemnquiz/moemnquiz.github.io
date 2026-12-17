@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f5132">
+<title>تلاوات نادرة</title>
+<link rel="stylesheet" href="app.css">
+<style>
+  .rrow{display:flex;align-items:center;gap:9px;padding:9px 2px;border-bottom:1px solid var(--line)}
+  .rrow:last-child{border:0}
+  .rrow .nm{flex:1;min-width:0}
+  .rrow .nm b{display:block;font-size:15px;line-height:1.5}
+  .rrow .nm small{color:var(--muted);font-size:11.5px}
+  .rrow.on{background:#eef6ef;border-radius:10px}
+  .npbar{position:sticky;top:44px;z-index:15;display:none;align-items:center;justify-content:space-between;
+    gap:8px;background:#eef6ef;border:1px solid #bcd8c6;border-radius:12px;padding:8px 10px;
+    font-size:13px;color:var(--green);margin-bottom:8px}
+  .npbar.on{display:flex}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <h1>تلاوات نادرة</h1>
+    <p>تسجيلات قديمة وخاشعة</p>
+  </div>
+</header>
+<nav class="nav" id="nav"></nav>
+<main class="wrap">
+
+  <section class="card">
+    <div class="small">
+      تسجيلات لمشاهير القراء من الأجيال القديمة، كلها بصوت القارئ نفسه وبنفس السورة المكتوبة.
+      الملفات بتُشغَّل وتُنزَّل مباشرة من سيرفرات <b>mp3quran.net</b>.
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="npbar" id="bar">
+      <span id="barName">—</span>
+      <button class="mini" id="stopBtn">إيقاف</button>
+    </div>
+    <div id="list"></div>
+  </section>
+
+</main>
+<footer>
+  <div class="credit">صنع بواسطة مؤمن</div>
+  <div>الصوت: mp3quran.net</div>
+</footer>
+<script src="app.js"></script>
+<script src="rare-data.js"></script>
+<script>
+(function(){
+  var ar = window.APP.toAr;
+  var listEl = document.getElementById('list');
+  var bar = document.getElementById('bar');
+  var barName = document.getElementById('barName');
+  var audio = null, curRow = null, curIdx = -1;
+
+  function fmt(mb){
+    if (mb >= 1024) return ar((mb / 1024).toFixed(1)) + ' جيجا';
+    return ar(mb.toFixed(1)) + ' م.ب';
+  }
+
+  listEl.innerHTML = window.RARE.map(function(r, i){
+    return '<div class="rrow" data-i="' + i + '">' +
+      '<div class="nm"><b>' + r.rec + ' — سورة ' + r.surah + '</b>' +
+      '<small>' + fmt(r.mb) + '</small></div>' +
+      '<div class="acts">' +
+        '<button class="mini" data-play="' + i + '">تشغيل</button>' +
+        '<a class="mini solid" href="' + r.url + '" download>تحميل</a>' +
+      '</div></div>';
+  }).join('');
+
+  function stop(){
+    if (audio) { audio.pause(); audio.src = ''; audio = null; }
+    if (curRow) { curRow.classList.remove('on'); var b = curRow.querySelector('[data-play]'); if (b) b.textContent = 'تشغيل'; }
+    curRow = null; curIdx = -1;
+    bar.classList.remove('on');
+  }
+
+  function play(i){
+    if (curIdx === i) { stop(); return; }
+    stop();
+    var r = window.RARE[i];
+    audio = new Audio(r.url);
+    audio.preload = 'none';
+    audio.play().catch(stop);
+    audio.addEventListener('ended', stop);
+    curIdx = i;
+    curRow = listEl.querySelector('[data-i="' + i + '"]');
+    if (curRow) { curRow.classList.add('on'); curRow.querySelector('[data-play]').textContent = 'إيقاف'; }
+    barName.textContent = 'بيشتغل: ' + r.rec + ' — سورة ' + r.surah;
+    bar.classList.add('on');
+  }
+
+  listEl.addEventListener('click', function(e){
+    var b = e.target.closest('[data-play]');
+    if (!b) return;
+    play(parseInt(b.getAttribute('data-play'), 10));
+  });
+  document.getElementById('stopBtn').addEventListener('click', stop);
+})();
+</script>
+</body>
+</html>
