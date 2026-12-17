@@ -1,5 +1,5 @@
 /* Offline shell for موقع مؤمن الإسلامي. Media (mp3/mp4) is never cached. */
-var CACHE = 'moemn-islam-v4';
+var CACHE = 'moemn-islam-v5';
 var SHELL = [
   './', 'index.html', 'prayer.html', 'quran.html', 'athkar.html', 'duas.html',
   'names.html', 'tasbih.html', 'downloads.html', 'offline.html',
@@ -30,8 +30,8 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(req.url);
   if (url.origin !== location.origin) return;            // mp3quran / everyayah: straight to network
   if (/\.(mp3|mp4)$/i.test(url.pathname)) return;        // never cache audio or video
-  if (/\.(html|webmanifest)$/i.test(url.pathname) || url.pathname.endsWith('/')) {
-    e.respondWith(fetch(req).then(function (r) {
+  if (req.mode === 'navigate' || /\.(html|webmanifest)$/i.test(url.pathname) || url.pathname.endsWith('/')) {
+    e.respondWith(fetch(new Request(req, { cache: 'reload' })).then(function (r) {
       var copy = r.clone();
       caches.open(CACHE).then(function (c) { c.put(req, copy); });
       return r;
