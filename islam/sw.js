@@ -1,15 +1,20 @@
 /* Offline shell for موقع مؤمن الإسلامي. Media (mp3/mp4) is never cached. */
-var CACHE = 'moemn-islam-v2';
+var CACHE = 'moemn-islam-v3';
 var SHELL = [
   './', 'index.html', 'prayer.html', 'quran.html', 'athkar.html', 'duas.html',
   'names.html', 'tasbih.html', 'downloads.html', 'offline.html',
-  'app.css', 'app.js', 'site-data.js', 'athkar-data.js', 'duas-data.js', 'names-data.js',
+  'qibla.html', 'ruqya.html', 'hadith.html', 'tafsir.html', 'qisas.html', 'rare.html', 'radio.html',
+  'app.css', 'app.js', 'player.js', 'player.css', 'site-data.js',
+  'athkar-data.js', 'duas-data.js', 'names-data.js', 'ruqya-data.js', 'hadith-data.js',
+  'qisas-data.js', 'rare-data.js',
   'icons/icon-32.png', 'icons/icon-192.png', 'manifest.webmanifest'
 ];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
-    return c.addAll(SHELL.map(function (u) { return new Request(u, { cache: 'reload' }); }));
+    return Promise.all(SHELL.map(function (u) {
+      return c.add(new Request(u, { cache: 'reload' })).catch(function () {});
+    }));
   }).catch(function () {}).then(function () { return self.skipWaiting(); }));
 });
 
