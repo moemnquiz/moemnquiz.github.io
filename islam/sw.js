@@ -1,5 +1,5 @@
 /* Offline shell for موقع مؤمن الإسلامي. Media (mp3/mp4) is never cached. */
-var CACHE = 'moemn-islam-v1';
+var CACHE = 'moemn-islam-v2';
 var SHELL = [
   './', 'index.html', 'prayer.html', 'quran.html', 'athkar.html', 'duas.html',
   'names.html', 'tasbih.html', 'downloads.html', 'offline.html',
@@ -33,6 +33,15 @@ self.addEventListener('fetch', function (e) {
     }).catch(function () {
       return caches.match(req).then(function (m) { return m || caches.match('offline.html'); });
     }));
+    return;
+  }
+  var isCode = /\.(js|css)$/i.test(url.pathname);
+  if (isCode) {
+    e.respondWith(fetch(req).then(function (r) {
+      var copy = r.clone();
+      caches.open(CACHE).then(function (c) { c.put(req, copy); });
+      return r;
+    }).catch(function () { return caches.match(req); }));
     return;
   }
   e.respondWith(caches.match(req).then(function (m) {
