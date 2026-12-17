@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f5132">
+<title>سورة الحديد — كل الشيوخ</title>
+<link rel="stylesheet" href="app.css">
+<style>
+  .note{background:#eef6ef;border:1px solid #bcd8c6;border-radius:12px;padding:10px 12px;
+    font-size:13.5px;line-height:1.7;color:#14532d;margin-bottom:12px}
+  .strow{cursor:pointer;-webkit-tap-highlight-color:rgba(15,81,50,.12);display:flex;align-items:center;
+    gap:10px;padding:11px 4px;border-bottom:1px solid var(--line)}
+  .strow:last-child{border:0}
+  .strow .dot{flex:0 0 34px;width:34px;height:34px;border-radius:10px;background:var(--soft);
+    color:var(--green);display:grid;place-items:center;font-size:15px}
+  .strow .nm{flex:1;min-width:0}
+  .strow .nm b{display:block;font-size:15px;line-height:1.5}
+  .strow .nm small{color:var(--muted);font-size:11.5px}
+  .strow.on{background:#eef6ef;border-radius:10px}
+  .strow.on .dot{background:var(--green);color:#fff}
+  .strow.off{opacity:.5}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <h1>سورة الحديد — كل الشيوخ</h1>
+    <p>اسم الشيخ اللي صوته زي الفيديو</p>
+  </div>
+</header>
+<nav class="nav" id="nav"></nav>
+<main class="wrap">
+  <div class="note">دوس على أي شيخ واسمع أول ١٠ ثواني، ولما تلاقي الصوت اللي زي الفيديو قولي اسمه.</div>
+  <section class="card">
+    <div id="list"></div>
+  </section>
+</main>
+<script src="site-data.js"></script>
+<script src="reciters-data.js"></script>
+<script src="app.js"></script>
+<script>
+(function(){
+  var N = 57;                       // سورة الحديد
+  var listEl = document.getElementById('list');
+  var rows = window.RECITERS || [];
+  var cur = -1;
+
+  listEl.innerHTML = rows.map(function(r, i){
+    var mb = (r.mb && r.mb[N-1]) || 0;
+    return '<div class="strow' + (mb ? '' : ' off') + '" data-i="' + i + '">' +
+      '<div class="dot">▶</div>' +
+      '<div class="nm"><b>' + r.name + '</b><small>' +
+        (mb ? mb.toFixed(1) + ' م.ب' : 'غير متوفر') + '</small></div>' +
+    '</div>';
+  }).join('');
+
+  function mark(i){
+    listEl.querySelectorAll('.strow').forEach(function(row){
+      var on = +row.getAttribute('data-i') === i;
+      row.classList.toggle('on', on);
+      var d = row.querySelector('.dot');
+      if (d) d.textContent = on ? '❚❚' : '▶';
+    });
+  }
+
+  listEl.addEventListener('click', function(e){
+    var row = e.target.closest('.strow[data-i]');
+    if (!row) return;
+    var i = +row.getAttribute('data-i');
+    var r = rows[i];
+    if (!r || !r.mb || !r.mb[N-1]) return;
+    if (!window.PLAYER) return;
+    var url = (r.urls && r.urls[56]) ? r.urls[56] : r.server + '057.mp3';
+    cur = i;
+    window.PLAYER.play(url, 'سورة الحديد', r.name);
+    mark(i);
+  });
+
+  document.addEventListener('player:state', function(ev){
+    var d = ev.detail || {};
+    if (cur >= 0 && !d.playing) { /* keep highlight, audio may be buffering */ }
+  });
+})();
+</script>
+</body>
+</html>
