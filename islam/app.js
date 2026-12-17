@@ -217,7 +217,10 @@
       document.body.appendChild(pj);
     }
     if ('serviceWorker' in navigator && location.protocol === 'https:') {
-      navigator.serviceWorker.register(base + 'sw.js').catch(function () {});
+      navigator.serviceWorker.register(base + 'sw.js').then(function (reg) {
+        reg.update().catch(function () {});
+        if (reg.waiting) reg.waiting.postMessage('skip');
+      }).catch(function () {});
     }
   }
   installHead();
