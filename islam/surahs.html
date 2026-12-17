@@ -203,15 +203,7 @@
   });
 
   function markPlaying(n){
-    listEl.addEventListener('click', function (e) {
-    if (e.target.closest('[data-play],[data-dl]')) return;
-    var row = e.target.closest('.dlrow[data-row]');
-    if (!row) return;
-    var b = row.querySelector('[data-play]');
-    if (b) b.click();
-  });
-
-  listEl.querySelectorAll('.dlrow').forEach(function(row){
+    listEl.querySelectorAll('.dlrow').forEach(function(row){
       var b = row.querySelector('[data-play]');
       if (!b) return;
       var on = parseInt(b.getAttribute('data-play'), 10) === n && window.PLAYER && window.PLAYER.state().playing;
@@ -232,6 +224,15 @@
     np.classList.remove('on');
   }
   document.getElementById('npStop').addEventListener('click', stopAudio);
+
+  /* tapping anywhere on the row plays that surah */
+  listEl.addEventListener('click', function (e) {
+    if (e.target.closest('[data-play],[data-dl]')) return;
+    var row = e.target.closest('.dlrow[data-row]');
+    if (!row) return;
+    var b = row.querySelector('[data-play]');
+    if (b) b.click();
+  });
 
   listEl.addEventListener('click', function(e){
     var b = e.target.closest('button');
