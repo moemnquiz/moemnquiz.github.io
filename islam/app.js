@@ -216,6 +216,11 @@
       pj.id = 'playerJs'; pj.src = base + 'player.js?v=5';
       document.body.appendChild(pj);
     }
+    if (!window.__adhan && !document.getElementById('adhanJs')) {
+      var aj = document.createElement('script');
+      aj.id = 'adhanJs'; aj.src = base + 'adhan.js?v=1';
+      document.body.appendChild(aj);
+    }
     if ('serviceWorker' in navigator && location.protocol === 'https:') {
       navigator.serviceWorker.register(base + 'sw.js').then(function (reg) {
         reg.update().catch(function () {});
