@@ -35,6 +35,7 @@
   .btn-main{background:var(--gold);border-color:var(--gold);color:#3a2a00;font-weight:700}
   .btn-next{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
   .num{font-family:"Cambria","Georgia",serif;font-weight:700;direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .solv{font-family:"Cambria","Georgia",serif;font-weight:700;font-size:1.05em}
 
   .prog{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted);margin-bottom:8px}
   .bar{height:8px;background:#e6ecf8;border-radius:999px;overflow:hidden;margin-bottom:14px}
@@ -145,7 +146,7 @@
       why:'دور على رقمين ضربهم 6 ومجموعهم 5 ← 2 و 3، فيبقى (x − 2)(x − 3) = 0، وكل عامل بصفر.' },
 
     { kind:'num', title:'أوجد محور التماثل للدالة:', expr:'y = 2x² − 8x + 3',
-      fields:[{label:'x =', ph:'اكتب الرقم'}],
+      fields:[{label:'قيمة x', ph:'اكتب الرقم'}],
       answer:2, show:'x = 2',
       why:'محور التماثل x = −b ÷ 2a = 8 ÷ 4 = 2.' },
 
@@ -334,10 +335,10 @@
     var html = '<div class="box ' + cls + '">' +
                '<span class="head ' + cls + '">' + head + '</span>';
     if(!res.ok){
-      html += '<span class="sol">الإجابة الصح: <span class="num">' + q.show + '</span></span>';
+      html += '<span class="sol">الإجابة الصح: <span class="solv">' + q.show + '</span></span>';
       html += '<span class="why">' + q.why + '</span>';
     } else if(q.kind !== 'num' && q.kind !== 'text'){
-      html += '<span class="sol">الإجابة: <span class="num">' + q.show + '</span></span>';
+      html += '<span class="sol">الإجابة: <span class="solv">' + q.show + '</span></span>';
     }
     if(res.note) html += '<span class="tip">' + res.note + '</span>';
     html += '</div>';
@@ -350,6 +351,7 @@
     var res = grade(q, raws);
     results[idx] = { ok: res.ok, note: res.note, raw: raws.join(' و ') };
     markInputs(q, res.ok);
+    hintBox.className = 'hint hide';
     showFeedback(q, res, raws);
     checkBtn.hidden = true;
     nextBtn.hidden = false;
@@ -378,7 +380,7 @@
         '<span class="mark ' + (r.ok ? 'ok' : 'no') + '">' + (r.ok ? '✓' : '✗') + '</span>' +
         '<span class="qa"><b>' + ar(i + 1) + '. ' + q.title + ' <span class="num">' + q.expr + '</span></b>' +
         '<small>إجابتك: ' + (r.raw && r.raw.trim() ? r.raw : 'سيبتها') + '</small>' +
-        (r.ok ? '' : '<small>الصح: <span class="num">' + q.show + '</span></small>') +
+        (r.ok ? '' : '<small>الصح: <span class="solv">' + q.show + '</span></small>') +
         '</span></li>';
     }
     rlist.innerHTML = html;
