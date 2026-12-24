@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار رياضيات بيصحح نفسه، تالتة إعدادي الترم الأول</title>
+<meta name="description" content="اختبار ٨ أسئلة على الدالة التربيعية وأصفار كثيرات الحدود وقوانين الأسس، تحط إجابتك وهو يصححلك على طول ويقولك الصح ليه. تالتة إعدادي الترم الأول.">
+<style>
+  :root{
+    --ink:#15213b; --muted:#5b6b8c; --line:#dfe5f2;
+    --brand:#2a3f7e; --brand2:#3f5fb0;
+    --gold:#f5a524; --gold-bg:#fff8e6;
+    --green:#1f8a4c; --green-bg:#e9f7ee;
+    --red:#c0392b; --red-bg:#fdecea;
+    --bg:#eef2fa; --card:#ffffff;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI","Tahoma",system-ui,-apple-system,"Noto Naskh Arabic",sans-serif;
+    font-size:17px; line-height:1.85; padding:14px 12px 40px;
+  }
+  .wrap{max-width:680px;margin:0 auto}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 18px;margin:0 0 14px;box-shadow:0 2px 10px rgba(20,35,80,.05)}
+  h1{font-size:23px;line-height:1.5;margin:6px 0 6px}
+  h2{font-size:19px;margin:0 0 10px}
+  p{margin:8px 0}
+  .top{background:linear-gradient(160deg,#2a3f7e,#3f5fb0);color:#fff;border:none}
+  .top .kicker{font-size:13px;opacity:.9;letter-spacing:.2px}
+  .top h1{color:#fff;margin-top:8px}
+  .top .sub{font-size:14px;opacity:.92;margin-top:4px}
+  button{font-family:inherit;font-size:16px;cursor:pointer;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:11px 14px}
+  button:active{transform:scale(.98)}
+  .btn-main{background:var(--gold);border-color:var(--gold);color:#3a2a00;font-weight:700}
+  .btn-next{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+  .num{font-family:"Cambria","Georgia",serif;font-weight:700;direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+  .prog{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted);margin-bottom:8px}
+  .bar{height:8px;background:#e6ecf8;border-radius:999px;overflow:hidden;margin-bottom:14px}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2a3f7e,#3f5fb0);border-radius:999px;transition:width .3s}
+
+  .qh{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .qn{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:32px;border-radius:10px;background:var(--brand);color:#fff;font-weight:800;font-size:17px;padding:0 6px}
+  .qt{font-size:18px;line-height:1.9}
+  .qt .f{display:block;margin:10px 0 4px;text-align:center;font-size:22px;font-family:"Cambria","Georgia",serif;font-weight:700;direction:ltr;unicode-bidi:isolate}
+
+  .ans{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
+  .fld{flex:1 1 130px;min-width:118px}
+  .fld label{display:block;font-size:13.5px;color:var(--muted);margin-bottom:4px}
+  .inp{width:100%;font-family:inherit;font-size:19px;padding:11px 10px;border:1.5px solid var(--line);border-radius:12px;text-align:center;background:#fff;color:var(--ink);direction:ltr}
+  .inp:focus{outline:none;border-color:var(--brand2);box-shadow:0 0 0 3px rgba(63,95,176,.15)}
+  .inp.good{border-color:var(--green);background:var(--green-bg)}
+  .inp.bad{border-color:var(--red);background:var(--red-bg)}
+
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .btns button{flex:1 1 130px}
+  .hint{background:var(--gold-bg);border:1px solid #f3d9a4;border-radius:14px;padding:10px 12px;font-size:15px;margin-top:14px}
+  .hint.hide{display:none}
+
+  .fb{margin-top:14px}
+  .fb .box{border-radius:12px;padding:11px 12px;font-size:16px}
+  .fb .ok{background:var(--green-bg);border:1px solid #bfe6cd}
+  .fb .no{background:var(--red-bg);border:1px solid #f3c3bd}
+  .fb .head{font-weight:800}
+  .fb .head.ok{color:#14603a}
+  .fb .head.no{color:#8e2418}
+  .fb .sol{display:block;margin-top:6px}
+  .fb .why{display:block;margin-top:6px;font-size:15px;color:var(--muted)}
+  .fb .tip{display:block;margin-top:6px;font-size:15px;color:#8a5b00;background:var(--gold-bg);border:1px solid #f3d9a4;border-radius:10px;padding:7px 10px}
+
+  .score{text-align:center;padding-top:4px}
+  .score .big{font-size:46px;font-weight:800;color:var(--brand);line-height:1.2}
+  .score .big small{font-size:20px;color:var(--muted);font-weight:700}
+  .score .msg{font-size:17px;margin-top:8px}
+  .rlist{list-style:none;padding:0;margin:14px 0 0}
+  .rlist li{display:flex;gap:8px;align-items:flex-start;border-bottom:1px dashed var(--line);padding:9px 0}
+  .rlist li:last-child{border-bottom:none}
+  .rlist .mark{flex:0 0 22px;font-weight:800;font-size:18px}
+  .rlist .mark.ok{color:var(--green)}
+  .rlist .mark.no{color:var(--red)}
+  .rlist .qa{flex:1;min-width:0;font-size:15px}
+  .rlist .qa b{display:block;font-size:15.5px}
+  .rlist .qa small{display:block;color:var(--muted);font-size:13.5px}
+
+  .back{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+  .back a{display:inline-block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 14px;color:var(--brand);font-weight:700;font-size:15px}
+  .back a.gold{background:var(--gold);border-color:var(--gold);color:#3a2a00}
+  .foot{text-align:center;color:var(--muted);font-size:14px;margin-top:18px}
+  @media(min-width:720px){ body{font-size:18px;padding:24px} h1{font-size:27px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="card top">
+    <div class="kicker">الرياضيات • الصف الثالث الإعدادي • الترم الأول</div>
+    <h1>اختبار سريع: ٨ أسئلة</h1>
+    <div class="sub">الدالة التربيعية • أصفار كثيرات الحدود • قوانين الأسس</div>
+  </div>
+
+  <div class="card" id="quizCard">
+    <div class="prog"><span id="progText">سؤال ١ من ٨</span><span id="progScore"></span></div>
+    <div class="bar"><i id="barFill"></i></div>
+    <div id="qBox"></div>
+    <div class="btns">
+      <button class="btn-main" id="checkBtn" type="button">صحّح</button>
+      <button class="btn-next" id="nextBtn" type="button" hidden>السؤال اللي بعده</button>
+    </div>
+    <div class="hint" id="hintBox">اكتب إجابتك في الخانة ودوس «صحّح». لو مش عارف سيبها فاضية وكمّل، وهتشوف الحل في الآخر.</div>
+    <div class="fb" id="fb" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="card" id="resultCard" hidden>
+    <div class="score">
+      <div class="big"><span id="scoreNum">٠</span><small> / ٨</small></div>
+      <div class="msg" id="scoreMsg"></div>
+    </div>
+    <ul class="rlist" id="rlist"></ul>
+    <div class="btns">
+      <button class="btn-main" id="againBtn" type="button">جرّب تاني من الأول</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>محتاج تراجع؟</h2>
+    <div class="back">
+      <a class="gold" href="lesson-3.html">درس الدالة التربيعية</a>
+      <a href="lesson-4.html">درس أصفار الدوال</a>
+      <a href="index.html">كل دروس الرياضيات</a>
+    </div>
+  </div>
+
+  <div class="foot">صنع بواسطة مؤمن · الرياضيات • الصف الثالث الإعدادي • الترم الأول</div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var QS = [
+    { kind:'set', title:'حل المعادلة:', expr:'x² − 5x + 6 = 0',
+      fields:[{label:'الإجابة الأولى', ph:'اكتب الرقم'},{label:'الإجابة التانية', ph:'اكتب الرقم'}],
+      answer:[2,3], show:'x = 2 أو x = 3',
+      why:'دور على رقمين ضربهم 6 ومجموعهم 5 ← 2 و 3، فيبقى (x − 2)(x − 3) = 0، وكل عامل بصفر.' },
+
+    { kind:'num', title:'أوجد محور التماثل للدالة:', expr:'y = 2x² − 8x + 3',
+      fields:[{label:'x =', ph:'اكتب الرقم'}],
+      answer:2, show:'x = 2',
+      why:'محور التماثل x = −b ÷ 2a = 8 ÷ 4 = 2.' },
+
+    { kind:'pair', title:'أوجد رأس المنحنى:', expr:'y = x² + 4x + 1',
+      fields:[{label:'x', ph:'اكتب الرقم'},{label:'y', ph:'اكتب الرقم'}],
+      answer:[-2,-3], show:'الرأس = (−2 , −3)',
+      why:'x = −b ÷ 2a = −4 ÷ 2 = −2، وبعدين نعوّض في الدالة: y = 4 − 8 + 1 = −3.' },
+
+    { kind:'num', title:'بسّط:', expr:'(2³)² ÷ 2⁴',
+      fields:[{label:'الإجابة', ph:'اكتب الرقم'}],
+      answer:4, show:'4',
+      why:'(2³)² = 2⁶ = 64، و 2⁴ = 16، و 64 ÷ 16 = 4. (أو 2⁶ ÷ 2⁴ = 2² = 4)' },
+
+    { kind:'set', title:'حل المعادلة:', expr:'x² − 9 = 0',
+      fields:[{label:'الإجابة الأولى', ph:'اكتب الرقم'},{label:'الإجابة التانية', ph:'اكتب الرقم'}],
+      answer:[3,-3], show:'x = 3 أو x = −3',
+      why:'x² = 9 ← x = 3 أو x = −3، لأن 3² = 9 و (−3)² = 9 كمان.' },
+
+    { kind:'set', title:'أوجد أصفار الدالة:', expr:'f(x) = x² − x − 12',
+      fields:[{label:'الإجابة الأولى', ph:'اكتب الرقم'},{label:'الإجابة التانية', ph:'اكتب الرقم'}],
+      answer:[4,-3], show:'x = 4 أو x = −3',
+      why:'رقمين ضربهم −12 ومجموعهم −1 ← 4 و −3، فيبقى (x − 4)(x + 3) = 0.' },
+
+    { kind:'text', title:'بسّط:', expr:'(3x²)(4x³)',
+      fields:[{label:'الإجابة', ph:'مثال: 12x5'}],
+      answer:'12x5', show:'12x⁵',
+      why:'3 × 4 = 12، و x² × x³ = x⁵، لأن الأسس بتتجمع في الضرب.' },
+
+    { kind:'num', title:'إذا كان x + y = 7 و xy = 10، أوجد قيمة:', expr:'x² + y²',
+      fields:[{label:'الإجابة', ph:'اكتب الرقم'}],
+      answer:29, show:'29',
+      why:'x² + y² = (x + y)² − 2xy = 49 − 20 = 29.' }
+  ];
+
+  var TOTAL = QS.length;
+  var idx = 0;
+  var results = [];   /* {ok:bool, note:string, raw:string} لكل سؤال */
+
+  var qBox = document.getElementById('qBox');
+  var fb = document.getElementById('fb');
+  var hintBox = document.getElementById('hintBox');
+  var checkBtn = document.getElementById('checkBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var progText = document.getElementById('progText');
+  var progScore = document.getElementById('progScore');
+  var barFill = document.getElementById('barFill');
+  var quizCard = document.getElementById('quizCard');
+  var resultCard = document.getElementById('resultCard');
+  var scoreNum = document.getElementById('scoreNum');
+  var scoreMsg = document.getElementById('scoreMsg');
+  var rlist = document.getElementById('rlist');
+  var againBtn = document.getElementById('againBtn');
+
+  function ar(n){
+    return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; });
+  }
+
+  /* توحيد الكتابة: أرقام عربي، إشارات سالب مختلفة، علامات الاتجاه، المسافات */
+  function norm(s){
+    s = String(s == null ? '' : s);
+    s = s.replace(/[\u0660-\u0669]/g, function(d){ return String(d.charCodeAt(0) - 0x0660); });
+    s = s.replace(/[\u06F0-\u06F9]/g, function(d){ return String(d.charCodeAt(0) - 0x06F0); });
+    s = s.replace(/[\u2070\u00B9\u00B2\u00B3\u2074-\u2079]/g, function(d){
+      return String('⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(d));
+    });
+    s = s.replace(/[\u200e\u200f\u061c\u202a-\u202e\u2066-\u2069]/g, '');
+    s = s.replace(/[\u2212\u2013\u2014\u2012\u2011\uFE63]/g, '-');
+    s = s.replace(/[\u00D7\u00B7\u2219\u22C5]/g, '*');
+    s = s.replace(/\u066B/g, '.').replace(/\u060C/g, ',');
+    s = s.replace(/\s+/g, '');
+    return s.toLowerCase();
+  }
+
+  function toNum(raw){
+    var s = norm(raw);
+    if(!s) return null;
+    s = s.replace(/^(?:f\(x\)|x|y|\u0633|\u0635)=/, '');
+    s = s.replace(/=/g, '');
+    s = s.replace(/^\+/, '').replace(/^\(/, '').replace(/\)$/, '');
+    if(!/^-?\d+(?:\.\d+)?$/.test(s)) return null;
+    return parseFloat(s);
+  }
+
+  /* خانة واحدة ممكن فيها إجابتين: "2 و 3" أو "2,3" أو "3-2" مش مدعومة */
+  function values(raws){
+    var out = [];
+    for(var i = 0; i < raws.length; i++){
+      var s = norm(raws[i]);
+      if(!s) continue;
+      var parts = s.split(/\u0623\u0648|[,;\/]|\u0648/);
+      for(var j = 0; j < parts.length; j++){
+        if(!parts[j]) continue;
+        var v = toNum(parts[j]);
+        if(v !== null) out.push(v);
+      }
+    }
+    return out;
+  }
+
+  function eq(a, b){ return Math.abs(a - b) < 1e-9; }
+
+  function grade(q, raws){
+    if(q.kind === 'text'){
+      var s = norm(raws[0]).replace(/[*^]/g, '').replace(/\u0633/g, 'x');
+      return { ok: s === q.answer, note: '' };
+    }
+    var v = values(raws);
+    if(q.kind === 'num'){
+      return { ok: v.length === 1 && eq(v[0], q.answer), note: '' };
+    }
+    if(q.kind === 'set'){
+      if(v.length !== q.answer.length) return { ok:false, note:'' };
+      var a = v.slice().sort(function(m, n){ return m - n; });
+      var b = q.answer.slice().sort(function(m, n){ return m - n; });
+      for(var i = 0; i < a.length; i++){ if(!eq(a[i], b[i])) return { ok:false, note:'' }; }
+      return { ok:true, note:'' };
+    }
+    if(q.kind === 'pair'){
+      if(v.length !== 2) return { ok:false, note:'' };
+      if(eq(v[0], q.answer[0]) && eq(v[1], q.answer[1])) return { ok:true, note:'' };
+      if(eq(v[0], q.answer[1]) && eq(v[1], q.answer[0])){
+        return { ok:true, note:'خد بالك: الرأس (−2 , −3) معناها x = −2 و y = −3.' };
+      }
+      return { ok:false, note:'' };
+    }
+    return { ok:false, note:'' };
+  }
+
+  function render(){
+    var q = QS[idx];
+    progText.textContent = 'سؤال ' + ar(idx + 1) + ' من ' + ar(TOTAL);
+    var done = results.filter(function(r){ return r && r.ok; }).length;
+    progScore.textContent = results.length ? 'صح ' + ar(done) : '';
+    barFill.style.width = Math.round((idx / TOTAL) * 100) + '%';
+
+    var html = '<div class="qh"><span class="qn">' + ar(idx + 1) + '</span></div>';
+    html += '<div class="qt">' + q.title + '<span class="f">' + q.expr + '</span></div>';
+    html += '<div class="ans">';
+    for(var i = 0; i < q.fields.length; i++){
+      var f = q.fields[i];
+      html += '<div class="fld"><label for="a' + i + '">' + f.label + '</label>' +
+              '<input class="inp" id="a' + i + '" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="' + f.ph + '"></div>';
+    }
+    html += '</div>';
+    qBox.innerHTML = html;
+
+    fb.innerHTML = '';
+    checkBtn.hidden = false;
+    checkBtn.textContent = 'صحّح';
+    nextBtn.hidden = true;
+    nextBtn.textContent = (idx === TOTAL - 1) ? 'شوف درجتك' : 'السؤال اللي بعده';
+    hintBox.className = 'hint' + (idx === 0 ? '' : ' hide');
+
+    var first = document.getElementById('a0');
+    if(first) first.focus();
+  }
+
+  function readInputs(){
+    var out = [];
+    for(var i = 0; i < QS[idx].fields.length; i++){
+      var el = document.getElementById('a' + i);
+      out.push(el ? el.value : '');
+    }
+    return out;
+  }
+
+  function markInputs(q, ok){
+    for(var i = 0; i < q.fields.length; i++){
+      var el = document.getElementById('a' + i);
+      if(!el) continue;
+      el.classList.add(ok ? 'good' : 'bad');
+      el.readOnly = true;
+    }
+  }
+
+  function showFeedback(q, res, raws){
+    var answered = raws.join('').trim().length > 0;
+    var head, cls;
+    if(res.ok){
+      cls = 'ok';
+      head = '✓ صح، إجابة مظبوطة';
+    } else {
+      cls = 'no';
+      head = answered ? '✗ غلط' : '✗ سيبتها فاضية';
+    }
+    var html = '<div class="box ' + cls + '">' +
+               '<span class="head ' + cls + '">' + head + '</span>';
+    if(!res.ok){
+      html += '<span class="sol">الإجابة الصح: <span class="num">' + q.show + '</span></span>';
+      html += '<span class="why">' + q.why + '</span>';
+    } else if(q.kind !== 'num' && q.kind !== 'text'){
+      html += '<span class="sol">الإجابة: <span class="num">' + q.show + '</span></span>';
+    }
+    if(res.note) html += '<span class="tip">' + res.note + '</span>';
+    html += '</div>';
+    fb.innerHTML = html;
+  }
+
+  function onCheck(){
+    var q = QS[idx];
+    var raws = readInputs();
+    var res = grade(q, raws);
+    results[idx] = { ok: res.ok, note: res.note, raw: raws.join(' و ') };
+    markInputs(q, res.ok);
+    showFeedback(q, res, raws);
+    checkBtn.hidden = true;
+    nextBtn.hidden = false;
+    var done = results.filter(function(r){ return r && r.ok; }).length;
+    progScore.textContent = 'صح ' + ar(done);
+    barFill.style.width = Math.round(((idx + 1) / TOTAL) * 100) + '%';
+    nextBtn.focus();
+  }
+
+  function showResult(){
+    var correct = results.filter(function(r){ return r && r.ok; }).length;
+    scoreNum.textContent = ar(correct);
+    var msg;
+    if(correct === TOTAL) msg = 'تمام يا بطل، كلهم صح 👏 جاهز للامتحان كده.';
+    else if(correct >= 6) msg = 'حلو أوي، غلطة أو اتنين بس. راجع اللي تحت وهتبقى تمام.';
+    else if(correct >= 4) msg = 'نص نص. راجع القوانين اللي تحت وجرّب تاني، هتفرق معاك.';
+    else if(correct >= 1) msg = 'لسه محتاج مراجعة. اقرأ الحلول اللي تحت بهدوء وجرّب تاني.';
+    else msg = 'متزعلش خالص. اقرأ الحلول اللي تحت وجرّب تاني، المرة الجاية أحسن.';
+    scoreMsg.textContent = msg;
+
+    var html = '';
+    for(var i = 0; i < TOTAL; i++){
+      var q = QS[i];
+      var r = results[i] || { ok:false, raw:'' };
+      html += '<li>' +
+        '<span class="mark ' + (r.ok ? 'ok' : 'no') + '">' + (r.ok ? '✓' : '✗') + '</span>' +
+        '<span class="qa"><b>' + ar(i + 1) + '. ' + q.title + ' <span class="num">' + q.expr + '</span></b>' +
+        '<small>إجابتك: ' + (r.raw && r.raw.trim() ? r.raw : 'سيبتها') + '</small>' +
+        (r.ok ? '' : '<small>الصح: <span class="num">' + q.show + '</span></small>') +
+        '</span></li>';
+    }
+    rlist.innerHTML = html;
+    quizCard.hidden = true;
+    resultCard.hidden = false;
+    resultCard.scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+
+  checkBtn.addEventListener('click', onCheck);
+  nextBtn.addEventListener('click', function(){
+    if(idx === TOTAL - 1){ showResult(); return; }
+    idx++;
+    render();
+  });
+  againBtn.addEventListener('click', function(){
+    idx = 0; results = [];
+    resultCard.hidden = true; quizCard.hidden = false;
+    render();
+    window.scrollTo({ top:0, behavior:'smooth' });
+  });
+  qBox.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); if(!checkBtn.hidden) onCheck(); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' && !checkBtn.hidden && !nextBtn.hidden && document.activeElement === nextBtn) nextBtn.click();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
